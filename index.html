@@ -1835,7 +1835,7 @@
         const voice = cfg.voiceName || 'Vindemiatrix';
         const chunks = splitIntoSpeechChunks(clean);
 
-        if (cfg.scriptUrl && ctx && chunks.length) {
+      if (false && cfg.scriptUrl && ctx && chunks.length) {
           let currentIdx = 0;
           try {
             const firstKey = `${voice}::${chunks[0]}`;
