@@ -2011,6 +2011,7 @@ if (cfg.scriptUrl && ctx && chunks.length) {
             Department: item.Department || base.Department || '',
             Gender: (item.Gender === 'female' || item.Gender === 'male') ? item.Gender : (base.Gender || 'male'),
             Avatar_Style: AVATAR_STYLES.some(s => s.id === item.Avatar_Style) ? item.Avatar_Style : (base.Avatar_Style || 'suit')
+            Avatar_URL: String(item.Avatar_URL || base.Avatar_URL || '').trim()
           });
         });
         return Array.from(map.values());
@@ -2068,6 +2069,12 @@ if (cfg.scriptUrl && ctx && chunks.length) {
       // 5. CARTOON / PIXEL-ART SVG AVATAR RENDERER
       // =========================================================================
       function buildDeskSVG(agent, suffix, large = false) {
+        const avatarUrl = String(agent.Avatar_URL || '').trim();
+        if (avatarUrl) {
+          const w = large ? '116px' : '86px';
+          const h = large ? '106px' : '78px';
+          return `<img src="${esc(avatarUrl)}" alt="${esc(agent.Name)}" style="width:${w}; height:${h}; object-fit:cover; border-radius:16px; border:2px solid rgba(129,140,248,0.6); display:block; margin:0 auto; background:#0f172a;" />`;
+        }
         const gender = agent.Gender === 'female' ? 'female' : 'male';
         const style = agent.Avatar_Style || 'suit';
         const uid = `${agent.Agent_ID}_${suffix}`.replace(/[^a-zA-Z0-9_]/g, '');
