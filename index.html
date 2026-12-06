@@ -2597,7 +2597,7 @@ if (cfg.scriptUrl && ctx && chunks.length) {
           const owner = (state.agents.find(a => a.Agent_ID === t.Agent) || {}).Name || t.Agent;
           const wa = String(t.WhatsApp_Draft || '').trim();
           const waLink = wa ? `https://wa.me/?text=${encodeURIComponent(wa)}` : '';
-
+          const rep = String(t.Agent_Response || '').trim();
           return `
             <div class="task-card ${done ? 'is-done' : ''}">
               <div class="task-top">
@@ -2611,6 +2611,12 @@ if (cfg.scriptUrl && ctx && chunks.length) {
                   </div>
                 </div>
               </div>
+              ${rep ? `
+                <div class="form-section" style="padding:0.65rem; background:rgba(79,70,229,0.12); border-color:rgba(129,140,248,0.4);">
+                  <p style="margin:0; font-size:0.74rem; font-weight:800; color:#a5b4fc;">تقرير وحل الوكيل:</p>
+                  <p style="margin:0; font-size:0.8rem; color:#f1f5f9; white-space:pre-line; line-height:1.6;">${esc(rep)}</p>
+                </div>
+              ` : ''}
               ${wa ? `
                 <div class="wa-box">
                   <p style="margin:0; font-size:0.74rem; font-weight:800; color:#6ee7b7;">💬 مسودة واتساب جاهزة:</p>
