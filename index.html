@@ -1493,19 +1493,26 @@
       // =========================================================================
       // 2. CONFIGURATION & SINGLETON RUNTIME STATE
       // =========================================================================
+      const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwO3aHq5wwCjepe-Wo5L7p8OtXAz6zvR4938eWP_hEEnIQQFBZLe6TfUCkTQs97qIT84w/exec';
+
       function loadConfig() {
         const defaults = {
-          scriptUrl: '',
+          scriptUrl: DEFAULT_SCRIPT_URL,
           pin: '1397',
           voiceName: 'Vindemiatrix',
           playbackRate: 1.05,
-          autoSpeak: true
+          autoSpeak: true,
+          forceDemo: false
         };
         try {
           const raw = localStorage.getItem(CFG_STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            return { ...defaults, ...parsed };
+            const merged = { ...defaults, ...parsed };
+            if (!merged.scriptUrl && !merged.forceDemo) {
+              merged.scriptUrl = DEFAULT_SCRIPT_URL;
+            }
+            return merged;
           }
         } catch (e) {}
         return defaults;
@@ -1708,9 +1715,12 @@
         });
       }
 
-      function playDecodedBuffer(ctx, buffer, reqId) {
+      async function playDecodedBuffer(ctx, buffer, reqId) {
         if (reqId !== speechReqCounter) return;
-        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        if (ctx.state === 'suspended') {
+          try { await ctx.resume(); } catch (e) {}
+        }
+        if (reqId !== speechReqCounter) return;
 
         const src = ctx.createBufferSource();
         src.buffer = buffer;
@@ -1788,7 +1798,8 @@
             return;
           } catch (err) {
             if (reqId !== speechReqCounter) return;
-            showToast('تعذر الصوت الذكي، تم التحويل للصوت الاحتياطي', 'amber');
+            console.error('Gemini TTS Error:', err);
+            showToast('تعذر الصوت الذكي (' + (err.message || 'خطأ اتصال') + ')، تم التحويل للاحتياطي', 'amber');
             fallbackBrowserSpeech(clean, reqId);
             return;
           }
@@ -1820,10 +1831,11 @@
       async function callBackend(payload) {
         if (!cfg.scriptUrl) throw new Error('NO_SCRIPT_URL');
 
-        // Send JSON string without Content-Type header -> browser defaults to text/plain;charset=UTF-8
-        // Avoids CORS OPTIONS preflight failure on GitHub Pages -> Google Apps Script
+        // Send JSON string as text/plain;charset=utf-8 to avoid CORS OPTIONS preflight on GAS
         const response = await fetch(cfg.scriptUrl, {
           method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ pin: cfg.pin || '1397', ...payload })
         });
 
@@ -1832,13 +1844,51 @@
         try {
           json = JSON.parse(text);
         } catch (e) {
-          throw new Error('استجابة غير صالحة من السيرفر');
+          throw new Error('استجابة غير صالحة من السيرفر (تأكد من صلاحية النشر Anyone)');
         }
 
         if (!json.ok) {
           throw new Error(json.error || 'خطأ من سيرفر Google Apps Script');
         }
         return json.data;
+      }
+
+      function syncServerData(data) {
+        if (!data) return;
+        const live = data.liveData || data.liveDetails;
+        if (live) {
+          state.liveDetails = { ...state.liveDetails, ...live };
+        }
+        const f = (live && live.factory) || state.liveDetails.factory || {};
+        const o = (live && live.oman) || state.liveDetails.oman || {};
+        const src = data.status || (data.kpis && data.kpis.sources) || {
+          factory: !!(live && live.factory),
+          oman: !!(live && live.oman),
+          treasury: !!(live && live.treasury)
+        };
+
+        if (data.kpis) {
+          const k = data.kpis;
+          state.kpis = {
+            ...state.kpis,
+            ...k,
+            compressorHours: k.compressorHours !== undefined
+              ? k.compressorHours
+              : (k.compressorRemainingHours !== undefined ? k.compressorRemainingHours : state.kpis.compressorHours),
+            treasuryHealth: k.treasuryHealth !== undefined
+              ? k.treasuryHealth
+              : (k.healthScore !== undefined ? k.healthScore : state.kpis.treasuryHealth),
+            lowStockCount: k.lowStockCount !== undefined
+              ? k.lowStockCount
+              : (Array.isArray(f.lowStockItems) ? f.lowStockItems.length : state.kpis.lowStockCount),
+            omanOpenInvoices: k.omanOpenInvoices !== undefined
+              ? k.omanOpenInvoices
+              : ((Number(o.dangerCount) || 0) + (Number(o.watchCount) || 0)),
+            sources: src
+          };
+        } else if (data.status) {
+          state.kpis.sources = src;
+        }
       }
 
       async function refreshState(notify = false) {
@@ -1861,12 +1911,7 @@
             state.agents = mergeAgents(data.agents);
           }
           state.tasks = Array.isArray(data.tasks) ? data.tasks : [];
-          if (data.kpis) {
-            state.kpis = { ...state.kpis, ...data.kpis };
-          }
-          if (data.liveDetails) {
-            state.liveDetails = { ...state.liveDetails, ...data.liveDetails };
-          }
+          syncServerData(data);
           renderAll();
           icon.classList.remove('spin');
           if (notify) showToast('تمت المزامنة مع الأنظمة الحية بنجاح', 'emerald');
@@ -2179,9 +2224,7 @@
             result = runLocalDemo(text);
           }
 
-          if (result.kpis) {
-            state.kpis = { ...state.kpis, ...result.kpis };
-          }
+          syncServerData(result);
 
           const added = Array.isArray(result.added_tasks) ? result.added_tasks : [];
           if (added.length > 0) {
@@ -2366,6 +2409,7 @@
       async function saveAndTestSettings() {
         unlockAudio();
         cfg.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
+        cfg.forceDemo = !cfg.scriptUrl;
         cfg.pin = document.getElementById('cfgPin').value.trim() || '1397';
         cfg.voiceName = document.getElementById('cfgVoice').value || 'Vindemiatrix';
         cfg.playbackRate = parseFloat(document.getElementById('cfgSpeed').value) || 1.05;
@@ -2414,7 +2458,7 @@
         btn.disabled = true;
         lbl.textContent = 'جاري تشغيل الصوت...';
 
-        await speakText('أهلاً بك يا دكتور إسلام، صوت مديرة المكتب جاهز ويعمل بوضوح تام.', {
+        await speakText('أهلاً بيك يا دكتور إسلام، صوت مديرة المكتب جاهز وكل الأنظمة شغالة تمام.', {
           force: true,
           cacheIt: false
         });
@@ -2697,6 +2741,7 @@
             break;
           case 'demo-mode':
             cfg.scriptUrl = '';
+            cfg.forceDemo = true;
             saveConfig();
             state.connected = false;
             loadDemoTasks();
