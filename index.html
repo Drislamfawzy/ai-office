@@ -1178,6 +1178,10 @@
             <span>📊</span>
             <span>تقرير الموقف الشامل</span>
           </button>
+          <button type="button" class="btn btn-emerald" data-action="open-email-modal">
+            <span>✉️</span>
+            <span>إرسال إيميل</span>
+          </button>
           <button type="button" class="btn" id="refreshBtn" data-action="refresh-state">
             <span id="refreshIcon">🔄</span>
             <span>تحديث</span>
@@ -1488,7 +1492,41 @@
       <div id="sysModalBody" class="modal-body"></div>
     </div>
   </div>
+<!-- MODAL 4: SEND OFFICIAL EMAIL VIA CHIEF OF STAFF -->
+  <div id="emailModal" class="modal-backdrop" data-backdrop="emailModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">✉️ إرسال إيميل عبر مديرة المكتب</h2>
+        <button type="button" class="modal-close" data-action="close-modal" data-modal="emailModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-section">
+          <p class="section-heading">إرسال رسمي بعد موافقتك المباشرة فقط</p>
+          <div>
+            <label class="field-label" for="emailToInput">إلى (اتركه فارغاً للإرسال التلقائي للإيميل في الخلية Q3)</label>
+            <input type="email" id="emailToInput" class="field-input" dir="ltr" placeholder="اختياري — الافتراضي من الخلية Q3" />
+          </div>
+          <div>
+            <label class="field-label" for="emailSubjectInput">عنوان الإيميل</label>
+            <input type="text" id="emailSubjectInput" class="field-input" placeholder="توجيه من مكتب د. إسلام فوزي" />
+          </div>
+          <div>
+            <label class="field-label" for="emailBodyInput">نص الإيميل</label>
+            <textarea id="emailBodyInput" class="field-input" rows="6" style="font-family:inherit; resize:vertical; line-height:1.6;" placeholder="اكتب نص الإيميل أو الصق المسودة هنا..."></textarea>
+          </div>
+        </div>
 
+        <div id="emailFeedback" class="feedback-box"></div>
+
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-emerald" id="sendEmailSubmitBtn" style="flex:1;" data-action="submit-chief-email">
+            إرسال الإيميل الآن
+          </button>
+          <button type="button" class="btn" data-action="close-modal" data-modal="emailModal">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <!-- Non-blocking Toast Message -->
   <div id="toastBox" class="toast-box">
     <span id="toastDot" class="status-dot online"></span>
@@ -2848,7 +2886,53 @@ if (cfg.scriptUrl && ctx && chunks.length) {
 
         openModal('systemDetailsModal');
       }
+function openEmailModal() {
+        document.getElementById('emailToInput').value = '';
+        document.getElementById('emailSubjectInput').value = '';
+        document.getElementById('emailBodyInput').value = '';
+        const fb = document.getElementById('emailFeedback');
+        fb.className = 'feedback-box';
+        fb.textContent = '';
+        openModal('emailModal');
+      }
 
+      async function submitChiefEmail() {
+        const to = document.getElementById('emailToInput').value.trim();
+        const subject = document.getElementById('emailSubjectInput').value.trim() || 'توجيه من مكتب د. إسلام فوزي';
+        const body = document.getElementById('emailBodyInput').value.trim();
+        const fb = document.getElementById('emailFeedback');
+        const btn = document.getElementById('sendEmailSubmitBtn');
+
+        if (!body) {
+          fb.className = 'feedback-box is-visible err';
+          fb.textContent = 'يرجى كتابة نص الإيميل أولاً.';
+          return;
+        }
+        if (!cfg.scriptUrl) {
+          fb.className = 'feedback-box is-visible err';
+          fb.textContent = 'يجب الربط بـ Google Apps Script أولاً لإرسال الإيميلات.';
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'جاري الإرسال...';
+        fb.className = 'feedback-box';
+
+        try {
+          await callBackend({ action: 'sendChiefEmail', to, subject, body });
+          fb.className = 'feedback-box is-visible ok';
+          fb.textContent = `تم إرسال الإيميل بنجاح إلى: ${to || 'الإيميل المسجل في Q3'}`;
+          showToast('تم إرسال الإيميل عبر مديرة المكتب بنجاح', 'emerald');
+          setTimeout(() => closeModal('emailModal'), 1200);
+        } catch (err) {
+          fb.className = 'feedback-box is-visible err';
+          fb.textContent = err.message || 'تعذر إرسال الإيميل.';
+          showToast(err.message || 'فشل إرسال الإيميل', 'red');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'إرسال الإيميل الآن';
+        }
+      }
       // =========================================================================
       // 10. CENTRALIZED EVENT DELEGATION & GLOBAL HELPERS
       // =========================================================================
@@ -2936,6 +3020,12 @@ if (cfg.scriptUrl && ctx && chunks.length) {
             break;
           case 'open-system-modal':
             openSystemBreakdown(trigger.getAttribute('data-system'));
+            break;
+            case 'open-email-modal':
+            openEmailModal();
+            break;
+          case 'submit-chief-email':
+            submitChiefEmail();
             break;
         }
       });
