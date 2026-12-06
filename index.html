@@ -641,17 +641,20 @@
     }
 
     /* 5 Department Rooms Grid */
-    .departments-grid {
-      display: grid;
-      grid-template-columns: 1fr;
+   .departments-grid {
+      display: flex;
+      flex-wrap: nowrap;
       gap: 1rem;
-    }
-    @media (min-width: 1024px) {
-      .departments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .dept-room.room-wide { grid-column: span 2; }
+      overflow-x: auto;
+      padding-bottom: 0.75rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
     }
 
     .dept-room {
+      flex: 0 0 380px;
+      min-width: 340px;
+      scroll-snap-align: start;
       border-radius: 20px;
       border: 2px solid var(--border-subtle);
       padding: 0.95rem;
