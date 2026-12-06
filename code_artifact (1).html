@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>المكتب الافتراضي الذكي | AI Virtual Office</title>
+
+  <!-- Arabic Typography: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            slateframe: '#0b1120',
+            floorbase: '#131c31',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0b1120;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Architectural Open-Floor Office Texture */
+    .office-blueprint-floor {
+      background-color: #11192c;
+      background-image:
+        radial-gradient(circle at 50% 8%, rgba(251, 191, 36, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 12% 45%, rgba(249, 115, 22, 0.06) 0%, transparent 35%),
+        radial-gradient(circle at 88% 55%, rgba(16, 185, 129, 0.06) 0%, transparent 35%),
+        linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Cozy Carpeted Office Zone */
+    .office-zone {
+      position: relative;
+      border-radius: 1.25rem;
+      border: 2px solid rgba(148, 163, 184, 0.16);
+      box-shadow:
+        0 14px 32px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Individual Cartoon Desk Card */
+    .agent-desk {
+      position: relative;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.92) 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.18);
+      border-radius: 1rem;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .agent-desk:hover {
+      transform: translateY(-3px);
+      border-color: rgba(148, 163, 184, 0.45);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    .agent-desk:active {
+      transform: scale(0.98);
+    }
+
+    /* Active Working State */
+    .agent-desk.agent-working {
+      border-color: #fbbf24 !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45), 0 0 26px rgba(251, 191, 36, 0.32) !important;
+      animation: deskBounce 0.65s ease-in-out infinite;
+    }
+
+    @keyframes deskBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Character Idle Breathing / Bobbing */
+    .svg-body {
+      transform-origin: center bottom;
+      animation: idleBob 3.4s ease-in-out infinite;
+    }
+
+    .agent-working .svg-body {
+      animation: workTyping 0.38s ease-in-out infinite;
+    }
+
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+
+    @keyframes workTyping {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-2.5px) rotate(-1.5deg); }
+      75% { transform: translateY(-1.5px) rotate(1.5deg); }
+    }
+
+    /* Monitor Screen Glow */
+    .monitor-glow {
+      animation: monitorPulse 3s ease-in-out infinite;
+    }
+
+    .agent-working .monitor-glow {
+      animation: monitorActive 0.45s ease-in-out infinite;
+    }
+
+    @keyframes monitorPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.75; }
+    }
+
+    @keyframes monitorActive {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    /* Coffee Steam */
+    .steam-line {
+      animation: steamFloat 2.4s ease-out infinite;
+    }
+    @keyframes steamFloat {
+      0% { opacity: 0; transform: translateY(2px); }
+      45% { opacity: 0.75; }
+      100% { opacity: 0; transform: translateY(-7px); }
+    }
+
+    /* Urgent Pulsing Badge */
+    .badge-urgent {
+      animation: urgentPulse 1.3s ease-in-out infinite;
+    }
+    @keyframes urgentPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+      50% { transform: scale(1.07); box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+    }
+
+    /* Voice Recording Ring */
+    .mic-listening {
+      animation: micPulse 1s ease-in-out infinite;
+    }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8); }
+      50% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+    }
+
+    /* Speech Bubble Pop */
+    .speech-bubble {
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Slide-over Drawer */
+    #agentDrawer {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #agentDrawer.drawer-closed {
+      transform: translateX(-100%);
+    }
+
+    /* Subtle Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+  </style>
+</head>
+
+<body class="flex flex-col min-h-screen selection:bg-amber-400/30 selection:text-amber-100">
+
+  <!-- Demo Mode Invite Banner -->
+  <div id="demoBanner" class="hidden bg-gradient-to-l from-amber-500/20 via-amber-500/15 to-orange-500/20 border-b border-amber-400/30 px-4 py-2 text-center">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-amber-100">
+      <span class="inline-flex items-center gap-1.5 font-bold text-amber-300">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        وضع التجربة التفاعلي
+      </span>
+      <span class="text-slate-200">المكتب يعمل محلياً الآن. لربطه ببياناتك الحية في Google Sheets اضغط</span>
+      <button onclick="openSettingsModal()" class="px-2.5 py-0.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+        ⚙️ الإعدادات
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Live KPI & Controls Bar -->
+  <header class="sticky top-0 z-30 bg-slateframe/95 backdrop-blur-xl border-b border-slate-800/90 shadow-lg shadow-black/40">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 space-y-2.5">
+      <!-- Brand & Action Controls Row -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center shadow-md shadow-orange-500/25 shrink-0 text-slate-950 font-black text-base">
+            AI
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm sm:text-base font-extrabold text-white truncate">المكتب الافتراضي الذكي</h1>
+              <span id="headerConnBadge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                وضع التجربة
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 truncate hidden md:block">غرفة القيادة التنفيذية — 16 وكيلاً ذكياً لخدمة المصنع، عُمان، السفر، والدكتوراه</p>
+          </div>
+        </div>
+
+        <!-- Quick Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="refreshBtn" onclick="syncState(true)" title="تحديث البيانات" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-base transition cursor-pointer">
+            <span id="refreshIcon">🔄</span>
+          </button>
+          <button id="ttsBtn" onclick="toggleTTS()" title="تفعيل أو كتم الصوت" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-base transition cursor-pointer">
+            <span id="ttsIcon">🔊</span>
+          </button>
+          <button onclick="openSettingsModal()" title="إعدادات الربط" class="h-9 sm:h-10 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-100 transition cursor-pointer">
+            <span>⚙️</span>
+            <span class="hidden sm:inline">الإعدادات</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Live KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <!-- KPI 1: Preform 29g -->
+        <div class="rounded-xl bg-gradient-to-l from-orange-500/15 to-slate-900/90 border border-orange-500/25 px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[11px] text-orange-200/80 font-semibold truncate">بريفورم 29 جم</p>
+            <p id="kpi-preform29" class="text-sm sm:text-lg font-extrabold text-white leading-tight">--</p>
+          </div>
+          <span class="text-lg sm:text-xl shrink-0">🧪</span>
+        </div>
+
+        <!-- KPI 2: 1L Bottles -->
+        <div class="rounded-xl bg-gradient-to-l from-sky-500/15 to-slate-900/90 border border-sky-500/25 px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[11px] text-sky-200/80 font-semibold truncate">عبوات اللتر</p>
+            <p id="kpi-bottles1L" class="text-sm sm:text-lg font-extrabold text-white leading-tight">--</p>
+          </div>
+          <span class="text-lg sm:text-xl shrink-0">🧴</span>
+        </div>
+
+        <!-- KPI 3: Oman Due -->
+        <div class="rounded-xl bg-gradient-to-l from-emerald-500/15 to-slate-900/90 border border-emerald-500/25 px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[11px] text-emerald-200/80 font-semibold truncate">مستحق عُمان</p>
+            <p id="kpi-omanDue" class="text-sm sm:text-lg font-extrabold text-white leading-tight">--</p>
+          </div>
+          <span class="text-lg sm:text-xl shrink-0">🇴🇲</span>
+        </div>
+
+        <!-- KPI 4: PhD Countdown -->
+        <div class="rounded-xl bg-gradient-to-l from-amber-500/15 to-slate-900/90 border border-amber-500/25 px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[11px] text-amber-200/80 font-semibold truncate">متبقي للدكتوراه</p>
+            <p id="kpi-phdDaysLeft" class="text-sm sm:text-lg font-extrabold text-white leading-tight">-- يوم</p>
+          </div>
+          <span class="text-lg sm:text-xl shrink-0">🎓</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Open-Floor Cartoon Office Map -->
+  <main class="flex-1 px-2.5 sm:px-5 pt-4 pb-44">
+    <div class="max-w-[1440px] mx-auto rounded-3xl border-4 border-slate-800/95 office-blueprint-floor p-3 sm:p-5 relative overflow-hidden">
+
+      <!-- Fixed SVG Layer for Flying Task Envelopes -->
+      <svg id="flightOverlay" class="pointer-events-none fixed inset-0 w-full h-full z-40" style="overflow: visible;"></svg>
+
+      <!-- ZONE 1: القيادة (Executive Reception - Top Center Highlighted) -->
+      <section class="office-zone bg-gradient-to-b from-indigo-950/70 via-slate-900/85 to-slate-900/90 border-indigo-400/35 p-3.5 sm:p-4 mb-4 sm:mb-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 text-xs font-extrabold">👑 القيادة والاستقبال التنفيذي</span>
+            <span class="text-[11px] text-slate-400 hidden sm:inline">واجهة تواصلك المباشرة لتوزيع المهام ومراقبة الفريق</span>
+          </div>
+          <!-- Decorative Office Plant -->
+          <div class="flex items-center gap-2 text-sm opacity-80 select-none">
+            <span title="نبات مكتبي">🪴</span>
+            <span title="إضاءة المكتب">💡</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+          <!-- Chief Desk Mount -->
+          <div id="mount-chief" class="w-full max-w-xs"></div>
+
+          <!-- Active Speech Bubble from Chief -->
+          <div class="flex-1 w-full max-w-2xl">
+            <div id="chiefBubbleBox" class="speech-bubble relative rounded-2xl bg-slate-900/90 border-2 border-indigo-400/40 p-3.5 sm:p-4 shadow-xl">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-extrabold text-indigo-300 flex items-center gap-1.5">
+                  <span id="chiefStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span id="chiefNameLabel">مديرة المكتب</span>
+                </span>
+                <button onclick="replayChiefSpeech()" title="إعادة قراءة الرد صوتياً" class="px-2 py-0.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/30 text-[11px] font-bold text-indigo-200 transition cursor-pointer">
+                  🔊 استماع
+                </button>
+              </div>
+              <p id="chiefBubbleText" class="text-xs sm:text-sm text-slate-100 leading-relaxed font-medium">
+                أهلاً بك يا دكتور. اضغط زر المايك أو اكتب تعليماتك وسأقوم بفرزها وتوزيعها فوراً على الفريق.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPEN-FLOOR GRID FOR THE 6 SPECIALIST ZONES -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+
+        <!-- ZONE 2: تشغيل المصنع (4 Agents) -->
+        <section class="xl:col-span-7 office-zone bg-gradient-to-br from-orange-950/35 via-slate-900/80 to-slate-900/90 border-orange-400/25 p-3.5 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-orange-500/20 border border-orange-400/35 text-orange-200 text-xs font-extrabold">🏭 تشغيل المصنع</span>
+              <span class="text-[11px] text-slate-400">إنتاج • صيانة • مشتريات • تحميل</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a id="factoryErpLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-2.5 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500/35 border border-orange-400/40 text-orange-200 text-[11px] font-bold transition">
+                فتح نظام المصنع ↗
+              </a>
+              <span class="text-sm opacity-75 select-none">🪴</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div id="mount-prod"></div>
+            <div id="mount-maint"></div>
+            <div id="mount-purch"></div>
+            <div id="mount-logis"></div>
+          </div>
+        </section>
+
+        <!-- ZONE 3: القسم التجاري (2 Agents) -->
+        <section class="xl:col-span-5 office-zone bg-gradient-to-br from-sky-950/35 via-slate-900/80 to-slate-900/90 border-sky-400/25 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/35 text-sky-200 text-xs font-extrabold">📈 القسم التجاري</span>
+              <span class="text-[11px] text-slate-400">مبيعات • تسويق</span>
+            </div>
+            <span class="text-sm opacity-75 select-none">📊</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div id="mount-sales"></div>
+            <div id="mount-mkt"></div>
+          </div>
+        </section>
+
+        <!-- ZONE 4: المالي والقانوني (3 Agents) -->
+        <section class="xl:col-span-6 office-zone bg-gradient-to-br from-emerald-950/30 via-slate-900/80 to-slate-900/90 border-emerald-400/25 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-extrabold">💼 المالي والقانوني</span>
+              <span class="text-[11px] text-slate-400">بنوك • ضرائب • قانونية</span>
+            </div>
+            <span class="text-sm opacity-75 select-none">⚖️</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div id="mount-bank"></div>
+            <div id="mount-tax"></div>
+            <div id="mount-legal" class="col-span-2 sm:col-span-1"></div>
+          </div>
+        </section>
+
+        <!-- ZONE 5: أعمال عُمان (2 Agents) -->
+        <section class="xl:col-span-6 office-zone bg-gradient-to-br from-teal-950/35 via-slate-900/80 to-slate-900/90 border-teal-400/25 p-3.5 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-teal-500/20 border border-teal-400/35 text-teal-200 text-xs font-extrabold">🇴🇲 أعمال عُمان</span>
+              <span class="text-[11px] text-slate-400">حساب الشريك • العروض والتوريدات</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a id="omanErpLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-2.5 py-1 rounded-lg bg-teal-500/20 hover:bg-teal-500/35 border border-teal-400/40 text-teal-200 text-[11px] font-bold transition">
+                فتح نظام عُمان ↗
+              </a>
+              <span class="text-sm opacity-75 select-none">🌴</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div id="mount-oman_acc"></div>
+            <div id="mount-oman_ops"></div>
+          </div>
+        </section>
+
+        <!-- ZONE 6: مكتب الدكتوراه (Calm Isolated Academic Corner - 2 Agents) -->
+        <section class="xl:col-span-6 office-zone bg-gradient-to-br from-amber-950/35 via-stone-900/85 to-slate-900/95 border-amber-400/30 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/35 text-amber-200 text-xs font-extrabold">🎓 مكتب الدكتوراه (ركن هادئ)</span>
+              <span class="text-[11px] text-amber-200/60">الكتابة النظرية • الإحصاء والبحث</span>
+            </div>
+            <span class="text-sm opacity-80 select-none">📚</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div id="mount-phd_th"></div>
+            <div id="mount-phd_st"></div>
+          </div>
+        </section>
+
+        <!-- ZONE 7: مكتب السفر (2 Agents) -->
+        <section class="xl:col-span-6 office-zone bg-gradient-to-br from-violet-950/35 via-slate-900/80 to-slate-900/90 border-violet-400/25 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-violet-500/20 border border-violet-400/35 text-violet-200 text-xs font-extrabold">✈️ مكتب السفر</span>
+              <span class="text-[11px] text-slate-400">الحجوزات والمواعيد • مصروفات السفر</span>
+            </div>
+            <span class="text-sm opacity-80 select-none">🌍</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div id="mount-trv_bk"></div>
+            <div id="mount-trv_ex"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- VOICE-FIRST INTERACTION BAR (FIXED AT BOTTOM) -->
+  <div class="fixed bottom-0 inset-x-0 z-30 px-2.5 sm:px-5 pb-3 pt-4 bg-gradient-to-t from-slateframe via-slateframe/95 to-transparent">
+    <div class="max-w-4xl mx-auto rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-slate-700/90 shadow-2xl shadow-black/80 p-2.5 sm:p-3 space-y-2">
+      <!-- Quick Command Chips -->
+      <div class="flex items-center justify-between gap-2 flex-wrap px-1">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button onclick="sendQuickCommand('تقرير سريع')" class="px-2.5 py-1 rounded-full bg-indigo-500/15 hover:bg-indigo-500/30 border border-indigo-400/30 text-[11px] font-bold text-indigo-200 transition cursor-pointer">
+            📊 تقرير سريع
+          </button>
+          <button onclick="sendQuickCommand('المهام العاجلة')" class="px-2.5 py-1 rounded-full bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-[11px] font-bold text-rose-200 transition cursor-pointer">
+            🔴 المهام العاجلة
+          </button>
+          <button onclick="fillDemoSample()" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-300 transition cursor-pointer">
+            ✨ مثال جاهز
+          </button>
+        </div>
+        <span id="voiceStatusLabel" class="text-[11px] text-slate-400 hidden sm:inline">تحدث لمديرة المكتب بالعامية</span>
+      </div>
+
+      <!-- Main Mic + Input + Send Row -->
+      <div class="flex items-center gap-2">
+        <!-- Prominent Microphone Button -->
+        <button id="micBtn" onclick="toggleVoice()" title="اضغط للتحدث بالعامية المصرية" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white shadow-lg shadow-rose-600/35 flex items-center justify-center shrink-0 transition cursor-pointer">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+          </svg>
+        </button>
+
+        <!-- Text Box -->
+        <input
+          id="commandInput"
+          type="text"
+          placeholder="تحدث أو اكتب تعليماتك لمديرة المكتب..."
+          class="flex-1 min-w-0 bg-slate-800/80 border border-slate-700/80 focus:border-indigo-400 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none transition"
+          onkeydown="if(event.key === 'Enter') handleProcessInput()"
+        />
+
+        <!-- Send Button -->
+        <button id="sendBtn" onclick="handleProcessInput()" class="h-12 px-4 sm:px-5 rounded-xl bg-gradient-to-l from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-indigo-600/30 flex items-center gap-1.5 shrink-0 transition cursor-pointer">
+          <span id="sendBtnText">إرسال</span>
+          <svg id="sendSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AGENT INTERACTION DRAWER BACKDROP -->
+  <div id="drawerBackdrop" onclick="closeDrawer()" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-sm"></div>
+
+  <!-- AGENT INTERACTION SLIDE-OVER DRAWER (2 TABS: المهام / تخصيص الموظف) -->
+  <aside id="agentDrawer" class="drawer-closed fixed top-0 bottom-0 left-0 z-50 w-full max-w-md bg-slate-950/98 backdrop-blur-2xl border-r border-slate-700/80 shadow-2xl flex flex-col">
+    <!-- Drawer Header -->
+    <div class="p-4 border-b border-slate-800 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="drawerAvatarPreview" class="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-700 flex items-end justify-center overflow-hidden shrink-0"></div>
+        <div class="min-w-0">
+          <h2 id="drawerAgentName" class="text-base font-extrabold text-white truncate">الوكيل</h2>
+          <p id="drawerAgentRole" class="text-xs text-slate-400 truncate">الدور الوظيفي</p>
+        </div>
+      </div>
+      <button onclick="closeDrawer()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer shrink-0">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 2 Tabs -->
+    <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-900/60 p-1.5 gap-1.5">
+      <button id="drawerTabTasks" onclick="switchDrawerTab('tasks')" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer">
+        📋 المهام
+      </button>
+      <button id="drawerTabCustomize" onclick="switchDrawerTab('customize')" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer">
+        🎨 تخصيص الموظف
+      </button>
+    </div>
+
+    <!-- Drawer Content Body -->
+    <div id="drawerBody" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+  </aside>
+
+  <!-- SETTINGS MODAL (⚙️) -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <h3 class="text-base sm:text-lg font-extrabold text-white">⚙️ إعدادات الربط بالسيرفر</h3>
+          <span id="modalConnBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span>
+        </div>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-4 overflow-y-auto">
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1.5">رابط Google Apps Script Web App</label>
+          <input id="inpApiUrl" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-400 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none" />
+          <p class="text-[11px] text-slate-400 mt-1">الرابط الذي نسخته بعد خطوة Deploy كـ Web App في شيت المكتب.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1.5">رمز الدخول (Access PIN)</label>
+          <input id="inpPin" type="password" dir="ltr" placeholder="1234" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-400 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-800">
+          <div>
+            <label class="block text-xs font-bold text-orange-300 mb-1.5">رابط واجهة المصنع (اختياري)</label>
+            <input id="inpFactoryUrl" type="url" dir="ltr" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-orange-400 text-xs text-white placeholder-slate-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-teal-300 mb-1.5">رابط واجهة عُمان (اختياري)</label>
+            <input id="inpOmanUrl" type="url" dir="ltr" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-teal-400 text-xs text-white placeholder-slate-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="settingsFeedback" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+
+        <div class="flex flex-col sm:flex-row gap-2 pt-2">
+          <button id="saveSettingsBtn" onclick="saveAndSyncSettings()" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-l from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">
+            💾 حفظ واختبار الاتصال
+          </button>
+          <button onclick="resetToDemoMode()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-bold transition cursor-pointer">
+            وضع التجربة
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900/95 border border-slate-600 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2">
+    <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toastText">تم بنجاح</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT CATALOG & LOCAL STORAGE CONFIGURATION
+    // =========================================================================
+    const DEFAULT_AGENTS = [
+      { Agent_ID: 'chief',    Name: 'مديرة المكتب',     Role: 'رئيسة الفريق والفرز',     Department: 'القيادة',          Gender: 'female', Avatar_Style: 'executive' },
+      { Agent_ID: 'prod',     Name: 'وكيل الإنتاج',      Role: 'مراقبة الإنتاج',          Department: 'تشغيل المصنع',     Gender: 'male',   Avatar_Style: 'engineer' },
+      { Agent_ID: 'maint',    Name: 'وكيل الصيانة',      Role: 'مواعيد الصيانة',          Department: 'تشغيل المصنع',     Gender: 'male',   Avatar_Style: 'engineer' },
+      { Agent_ID: 'purch',    Name: 'وكيل المشتريات',    Role: 'متابعة الخامات',          Department: 'تشغيل المصنع',     Gender: 'male',   Avatar_Style: 'suit' },
+      { Agent_ID: 'logis',    Name: 'وكيل التحميل',      Role: 'التحميل واللوجستيات',     Department: 'تشغيل المصنع',     Gender: 'male',   Avatar_Style: 'engineer' },
+      { Agent_ID: 'sales',    Name: 'وكيل المبيعات',     Role: 'العملاء والطلبيات',       Department: 'التجاري',          Gender: 'male',   Avatar_Style: 'suit' },
+      { Agent_ID: 'mkt',      Name: 'وكيل التسويق',      Role: 'الحملات والسوق',          Department: 'التجاري',          Gender: 'female', Avatar_Style: 'suit' },
+      { Agent_ID: 'bank',     Name: 'وكيل البنوك',       Role: 'البنوك والائتمان',        Department: 'المالي والقانوني', Gender: 'male',   Avatar_Style: 'suit' },
+      { Agent_ID: 'tax',      Name: 'وكيل الضرائب',      Role: 'الملف الضريبي',           Department: 'المالي والقانوني', Gender: 'male',   Avatar_Style: 'suit' },
+      { Agent_ID: 'legal',    Name: 'وكيل القانونية',    Role: 'العقود والتراخيص',        Department: 'المالي والقانوني', Gender: 'female', Avatar_Style: 'executive' },
+      { Agent_ID: 'oman_acc', Name: 'وكيل حسابات عُمان', Role: 'حساب الشريك والتحويلات',  Department: 'أعمال عُمان',      Gender: 'male',   Avatar_Style: 'omani' },
+      { Agent_ID: 'oman_ops', Name: 'وكيل توريدات عُمان',Role: 'العروض والجهات',          Department: 'أعمال عُمان',      Gender: 'male',   Avatar_Style: 'omani' },
+      { Agent_ID: 'phd_th',   Name: 'وكيل النظري',       Role: 'الكتابة النظرية',         Department: 'الدكتوراه',        Gender: 'female', Avatar_Style: 'academic' },
+      { Agent_ID: 'phd_st',   Name: 'وكيل الإحصاء',      Role: 'الإحصاء والبحث',          Department: 'الدكتوراه',        Gender: 'male',   Avatar_Style: 'academic' },
+      { Agent_ID: 'trv_bk',   Name: 'وكيل الحجوزات',     Role: 'مواعيد وتذاكر السفر',     Department: 'السفر',            Gender: 'female', Avatar_Style: 'travel' },
+      { Agent_ID: 'trv_ex',   Name: 'وكيل مصروفات السفر',Role: 'مصروفات الرحلات',         Department: 'السفر',            Gender: 'male',   Avatar_Style: 'travel' }
+    ];
+
+    const AVATAR_STYLES = [
+      { id: 'executive', label: 'تنفيذي رسمي' },
+      { id: 'engineer',  label: 'مهندس عمليات' },
+      { id: 'suit',      label: 'أعمال كلاسيكي' },
+      { id: 'omani',     label: 'زي عُماني' },
+      { id: 'academic',  label: 'باحث أكاديمي' },
+      { id: 'travel',    label: 'مكتب سفر' }
+    ];
+
+    const DEMO_STORAGE_KEY = 'office_demo_state_v2';
+
+    const appConfig = {
+      apiUrl: localStorage.getItem('office_api_url') || '',
+      pin: localStorage.getItem('office_pin') || '1234',
+      factoryErpUrl: localStorage.getItem('factory_erp_url') || '',
+      omanErpUrl: localStorage.getItem('oman_erp_url') || '',
+      ttsEnabled: localStorage.getItem('tts_enabled') !== 'false'
+    };
+
+    let appState = {
+      connected: false,
+      agents: JSON.parse(JSON.stringify(DEFAULT_AGENTS)),
+      tasks: [],
+      travel: [],
+      phd: [],
+      kpis: {
+        preform29: '48,500',
+        bottles1L: '14,200',
+        omanDue: '1,850 ر.ع',
+        phdDaysLeft: computeDefaultPhdDays()
+      },
+      lastChiefReply: 'أهلاً بك يا دكتور. اضغط زر المايك أو اكتب تعليماتك وسأقوم بفرزها وتوزيعها فوراً على الفريق.'
+    };
+
+    let activeDrawerAgentId = null;
+    let activeDrawerTab = 'tasks';
+    let draftEdit = null;
+    let recognition = null;
+    let isListening = false;
+
+    function computeDefaultPhdDays() {
+      const target = new Date('2027-01-05');
+      return Math.max(0, Math.ceil((target - new Date()) / 86400000));
+    }
+
+    // =========================================================================
+    // 2. DEMO STATE PERSISTENCE
+    // =========================================================================
+    function loadDemoState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY));
+        if (saved && Array.isArray(saved.agents) && Array.isArray(saved.tasks)) {
+          appState.agents = mergeAgents(saved.agents);
+          appState.tasks = saved.tasks;
+          if (saved.kpis) appState.kpis = saved.kpis;
+          return;
+        }
+      } catch (e) {}
+
+      // Initial welcoming demo tasks so the user immediately sees badges & drawers in action
+      const today = new Date().toISOString().slice(0, 10);
+      appState.tasks = [
+        {
+          ID: 'DEMO_1', Date: today, Department: 'تشغيل المصنع', Agent: 'logis', Priority: 'عاجل',
+          Task: 'تأكيد جاهزية أوردر عميل القاهرة قبل خروج عربية التحميل الساعة 4',
+          WhatsApp_Draft: 'مساء الخير، تأكيد سريع على جاهزية أوردر القاهرة قبل الساعة 2 لأن عربية التحميل تتحرك الساعة 4.',
+          Status: 'Pending'
+        },
+        {
+          ID: 'DEMO_2', Date: today, Department: 'أعمال عُمان', Agent: 'oman_ops', Priority: 'عاجل',
+          Task: 'إرسال عرض السعر المحدث ومتابعة فاتورة التوريد السابقة',
+          WhatsApp_Draft: 'السلام عليكم، مرفق عرض السعر المحدث، ونرجو الإفادة بموقف فاتورة التوريد السابقة.',
+          Status: 'Pending'
+        },
+        {
+          ID: 'DEMO_3', Date: today, Department: 'الدكتوراه', Agent: 'phd_th', Priority: 'متوسط',
+          Task: 'مراجعة 3 صفحات في فصل الإطار النظري قبل مقابلة المشرف',
+          WhatsApp_Draft: '',
+          Status: 'Pending'
+        }
+      ];
+      saveDemoState();
+    }
+
+    function saveDemoState() {
+      try {
+        localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify({
+          agents: appState.agents,
+          tasks: appState.tasks,
+          kpis: appState.kpis
+        }));
+      } catch (e) {}
+    }
+
+    function mergeAgents(incoming) {
+      const map = new Map(DEFAULT_AGENTS.map(a => [a.Agent_ID, { ...a }]));
+      (incoming || []).forEach(a => {
+        if (a && a.Agent_ID) {
+          const base = map.get(a.Agent_ID) || {};
+          map.set(a.Agent_ID, {
+            Agent_ID: a.Agent_ID,
+            Name: a.Name || base.Name || a.Agent_ID,
+            Role: a.Role || base.Role || '',
+            Department: a.Department || base.Department || '',
+            Gender: (a.Gender === 'female' || a.Gender === 'male') ? a.Gender : (base.Gender || 'male'),
+            Avatar_Style: AVATAR_STYLES.some(s => s.id === a.Avatar_Style) ? a.Avatar_Style : (base.Avatar_Style || 'suit')
+          });
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    // =========================================================================
+    // 3. BACKEND API CONTRACT (STRICT CORS-SAFE POST)
+    // =========================================================================
+    async function postToBackend(payload) {
+      if (!appConfig.apiUrl) throw new Error('DEMO_MODE');
+      const res = await fetch(appConfig.apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ pin: appConfig.pin || '1234', ...payload })
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        throw new Error(data.error || 'فشل الاتصال بالسيرفر');
+      }
+      return data.data;
+    }
+
+    async function syncState(showNotification = false) {
+      const icon = document.getElementById('refreshIcon');
+      icon.classList.add('inline-block', 'animate-spin');
+
+      if (!appConfig.apiUrl) {
+        appState.connected = false;
+        loadDemoState();
+        renderAll();
+        icon.classList.remove('animate-spin');
+        if (showNotification) showToast('تم تحديث وضع التجربة', 'amber');
+        return true;
+      }
+
+      try {
+        const data = await postToBackend({ action: 'getState' });
+        appState.connected = true;
+        appState.agents = mergeAgents(data.agents);
+        appState.tasks = Array.isArray(data.tasks) ? data.tasks : [];
+        appState.travel = Array.isArray(data.travel) ? data.travel : [];
+        appState.phd = Array.isArray(data.phd) ? data.phd : [];
+        if (data.kpis) {
+          appState.kpis = {
+            preform29: data.kpis.preform29 ?? '--',
+            bottles1L: data.kpis.bottles1L ?? '--',
+            omanDue: data.kpis.omanDue ?? '--',
+            phdDaysLeft: data.kpis.phdDaysLeft ?? computeDefaultPhdDays()
+          };
+        }
+        renderAll();
+        if (showNotification) showToast('تمت المزامنة مع Google Sheets بنجاح', 'emerald');
+        icon.classList.remove('animate-spin');
+        return true;
+      } catch (err) {
+        appState.connected = false;
+        renderConnectionBadges();
+        showToast(err.message || 'تعذر الاتصال بالسيرفر', 'red');
+        icon.classList.remove('animate-spin');
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 4. EXPRESSIVE CARTOON SVG CHARACTER GENERATOR (6 STYLES x 2 GENDERS)
+    // =========================================================================
+    function buildCartoonDeskSVG(agent, uidSuffix = '') {
+      const gender = agent.Gender === 'female' ? 'female' : 'male';
+      const style = agent.Avatar_Style || 'suit';
+      const uid = `${agent.Agent_ID}_${uidSuffix}`.replace(/[^a-zA-Z0-9_]/g, '');
+
+      // Palette per style
+      const palettes = {
+        executive: { outfit: '#312e81', outfit2: '#1e1b4b', accent: '#f59e0b', screen: '#818cf8' },
+        engineer:  { outfit: '#1d4ed8', outfit2: '#1e3a8a', accent: '#f97316', screen: '#fb923c' },
+        suit:      { outfit: '#334155', outfit2: '#0f172a', accent: '#38bdf8', screen: '#38bdf8' },
+        omani:     { outfit: gender === 'male' ? '#f8fafc' : '#111827', outfit2: '#cbd5e1', accent: '#14b8a6', screen: '#2dd4bf' },
+        academic:  { outfit: '#78350f', outfit2: '#451a03', accent: '#fbbf24', screen: '#fcd34d' },
+        travel:    { outfit: '#5b21b6', outfit2: '#3b0764', accent: '#38bdf8', screen: '#a78bfa' }
+      };
+      const pal = palettes[style] || palettes.suit;
+      const skin = gender === 'female' ? '#f3c7a8' : '#e4b18e';
+      const skinShadow = gender === 'female' ? '#d9a482' : '#c68f6a';
+
+      // Headwear / Hair / Accessories
+      let headTop = '';
+      let facialExtra = '';
+      let chestExtra = '';
+      let deskProp = '';
+
+      if (style === 'omani') {
+        if (gender === 'male') {
+          // Omani Massar (Turban) + Dishdasha Furakha
+          headTop = `
+            <path d="M40 44 C39 27 49 21 60 21 C71 21 81 27 80 44 C73 39 47 39 40 44 Z" fill="#0f766e"/>
+            <path d="M42 36 Q60 31 78 36" stroke="#fbbf24" stroke-width="2" fill="none"/>
+            <path d="M44 30 Q60 26 76 30" stroke="#99f6e4" stroke-width="1.2" fill="none" opacity="0.7"/>
+          `;
+          facialExtra = `<path d="M48 56 C50 64 55 67 60 67 C65 67 70 64 72 56 C69 61 65 63 60 63 C55 63 51 61 48 56 Z" fill="#1e1b18" opacity="0.85"/>`;
+          chestExtra = `<line x1="60" y1="73" x2="60" y2="88" stroke="#94a3b8" stroke-width="2"/><circle cx="60" cy="89" r="2" fill="#64748b"/>`;
+        } else {
+          // Omani formal headscarf (Shayla) with gold trim
+          headTop = `
+            <path d="M38 50 C38 28 48 22 60 22 C72 22 82 28 82 50 C82 68 77 77 60 79 C43 77 38 68 38 50 Z" fill="#0f172a"/>
+            <path d="M42 38 Q60 30 78 38" stroke="#fbbf24" stroke-width="2" fill="none"/>
+          `;
+        }
+      } else if (style === 'engineer') {
+        // Safety Helmet + Reflective Vest
+        if (gender === 'female') {
+          headTop = `
+            <path d="M40 50 C40 31 49 25 60 25 C71 25 80 31 80 50 C80 68 75 76 60 78 C45 76 40 68 40 50 Z" fill="#334155"/>
+            <path d="M39 39 C40 24 49 20 60 20 C71 20 80 24 81 39 Z" fill="#facc15"/>
+            <rect x="36" y="37" width="48" height="4" rx="2" fill="#eab308"/>
+            <rect x="55" y="21" width="10" height="16" rx="3" fill="#fde047" opacity="0.7"/>
+          `;
+        } else {
+          headTop = `
+            <path d="M39 39 C40 24 49 20 60 20 C71 20 80 24 81 39 Z" fill="#f97316"/>
+            <rect x="36" y="37" width="48" height="4" rx="2" fill="#ea580c"/>
+            <rect x="55" y="21" width="10" height="16" rx="3" fill="#fdba74" opacity="0.65"/>
+          `;
+        }
+        chestExtra = `
+          <rect x="40" y="81" width="12" height="4" rx="1.5" fill="#fde047"/>
+          <rect x="68" y="81" width="12" height="4" rx="1.5" fill="#fde047"/>
+          <polygon points="54,72 66,72 60,86" fill="#e2e8f0"/>
+        `;
+      } else if (style === 'academic') {
+        // Glasses + Academic Collar + Book Icon on desk
+        if (gender === 'female') {
+          headTop = `
+            <path d="M39 50 C39 28 48 22 60 22 C72 22 81 28 81 50 C81 67 76 76 60 78 C44 76 39 67 39 50 Z" fill="#92400e"/>
+          `;
+        } else {
+          headTop = `
+            <path d="M43 45 C43 29 51 24 60 24 C70 24 77 30 77 45 C72 37 67 35 60 35 C53 35 48 37 43 45 Z" fill="#334155"/>
+          `;
+        }
+        facialExtra = `
+          <rect x="47" y="45" width="10" height="7" rx="2.5" fill="rgba(255,255,255,0.18)" stroke="#f8fafc" stroke-width="1.5"/>
+          <rect x="63" y="45" width="10" height="7" rx="2.5" fill="rgba(255,255,255,0.18)" stroke="#f8fafc" stroke-width="1.5"/>
+          <line x1="57" y1="48.5" x2="63" y2="48.5" stroke="#f8fafc" stroke-width="1.5"/>
+        `;
+        chestExtra = `<polygon points="53,72 67,72 60,87" fill="#fef3c7"/>`;
+        deskProp = `
+          <!-- Mini Book on Desk -->
+          <g transform="translate(15, 89)">
+            <rect x="0" y="2" width="15" height="9" rx="1.5" fill="#d97706"/>
+            <rect x="2" y="0" width="11" height="9" rx="1" fill="#fef3c7"/>
+            <line x1="7.5" y1="0" x2="7.5" y2="9" stroke="#b45309" stroke-width="1"/>
+          </g>
+        `;
+      } else if (style === 'travel') {
+        // Headset + Scarf + Globe badge
+        if (gender === 'female') {
+          headTop = `
+            <path d="M39 50 C39 28 48 22 60 22 C72 22 81 28 81 50 C81 67 76 76 60 78 C44 76 39 67 39 50 Z" fill="#4c1d95"/>
+          `;
+          chestExtra = `<path d="M47 73 Q60 85 73 73 L70 86 Q60 92 50 86 Z" fill="#38bdf8"/>`;
+        } else {
+          headTop = `
+            <path d="M43 45 C43 29 51 24 60 24 C70 24 77 30 77 45 C72 37 67 35 60 35 C53 35 48 37 43 45 Z" fill="#1e1b18"/>
+          `;
+          chestExtra = `<polygon points="54,72 66,72 60,86" fill="#e0f2fe"/>`;
+        }
+        // Concierge Headset
+        facialExtra = `
+          <path d="M41 47 C41 25 79 25 79 47" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+          <rect x="38" y="44" width="5" height="9" rx="2" fill="#38bdf8"/>
+          <rect x="77" y="44" width="5" height="9" rx="2" fill="#38bdf8"/>
+          <path d="M78 52 Q74 60 65 59" fill="none" stroke="#cbd5e1" stroke-width="1.4"/>
+        `;
+        deskProp = `
+          <!-- Mini Globe -->
+          <g transform="translate(17, 86)">
+            <circle cx="6" cy="6" r="6" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
+            <path d="M2 5 Q6 3 10 6 M3 9 Q6 7 9 9" stroke="#34d399" stroke-width="1.5" fill="none"/>
+            <rect x="4" y="12" width="4" height="2" fill="#94a3b8"/>
+          </g>
+        `;
+      } else if (style === 'executive') {
+        if (gender === 'female') {
+          headTop = `
+            <path d="M38 50 C38 27 48 21 60 21 C72 21 82 27 82 50 C82 68 77 77 60 79 C43 77 38 68 38 50 Z" fill="#4338ca"/>
+            <path d="M42 36 Q60 30 78 36" stroke="#c7d2fe" stroke-width="1.4" fill="none" opacity="0.6"/>
+          `;
+          chestExtra = `<circle cx="48" cy="82" r="2.2" fill="#fbbf24"/>`;
+        } else {
+          headTop = `
+            <path d="M43 45 C43 28 50 23 60 23 C70 23 77 29 77 45 C72 36 67 34 60 34 C53 34 48 36 43 45 Z" fill="#18181b"/>
+          `;
+          facialExtra = `<path d="M48 56 C50 63 55 66 60 66 C65 66 70 63 72 56 C69 60 65 62 60 62 C55 62 51 60 48 56 Z" fill="#27272a" opacity="0.65"/>`;
+          chestExtra = `
+            <polygon points="53,72 67,72 60,90" fill="#ffffff"/>
+            <polygon points="58,74 62,74 61.5,90 60,93 58.5,90" fill="#f59e0b"/>
+          `;
+        }
+      } else {
+        // 'suit' corporate
+        if (gender === 'female') {
+          headTop = `
+            <path d="M39 50 C39 28 48 22 60 22 C72 22 81 28 81 50 C81 67 76 76 60 78 C44 76 39 67 39 50 Z" fill="#1e293b"/>
+          `;
+          chestExtra = `<polygon points="54,72 66,72 60,86" fill="#e2e8f0"/>`;
+        } else {
+          headTop = `
+            <path d="M43 45 C43 29 50 24 60 24 C70 24 77 29 77 45 C72 37 67 35 60 35 C53 35 48 37 43 45 Z" fill="#1e1b18"/>
+          `;
+          chestExtra = `
+            <polygon points="53,72 67,72 60,90" fill="#f8fafc"/>
+            <polygon points="58,74 62,74 61.5,90 60,93 58.5,90" fill="#0ea5e9"/>
+          `;
+        }
+      }
+
+      // Default Desk Prop (Warm Coffee Cup with Steam) if no custom prop
+      if (!deskProp) {
+        deskProp = `
+          <g transform="translate(92, 87)">
+            <path class="steam-line" d="M4 -2 Q2 -6 5 -9" stroke="#cbd5e1" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <rect x="0" y="0" width="9" height="10" rx="2" fill="#f1f5f9"/>
+            <path d="M9 2.5 Q12 2.5 12 5 Q12 7.5 9 7.5" fill="none" stroke="#cbd5e1" stroke-width="1.4"/>
+          </g>
+        `;
+      }
+
+      // Face shape (drawn cleanly in front of headscarf if female)
+      const faceRadiusX = gender === 'female' ? 14 : 16;
+      const faceRadiusY = gender === 'female' ? 16.5 : 18;
+
+      return `
+        <svg viewBox="0 0 120 112" class="w-24 h-24 sm:w-28 sm:h-24 overflow-visible mx-auto select-none">
+          <defs>
+            <linearGradient id="deskWood_${uid}" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#5c3a21"/>
+              <stop offset="50%" stop-color="#8c5a34"/>
+              <stop offset="100%" stop-color="#5c3a21"/>
+            </linearGradient>
+            <radialGradient id="monGlow_${uid}" cx="50%" cy="100%" r="70%">
+              <stop offset="0%" stop-color="${pal.screen}" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="${pal.screen}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Office Chair Back -->
+          <rect x="32" y="42" width="56" height="52" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+
+          <!-- Animated Character Group -->
+          <g class="svg-body">
+            <!-- Shoulders & Outfit -->
+            <path d="M27 100 C29 77 41 69 60 69 C79 69 91 77 93 100 Z" fill="${pal.outfit}"/>
+            ${chestExtra}
+            <!-- Neck -->
+            <rect x="54" y="61" width="12" height="12" rx="4" fill="${skinShadow}"/>
+            <!-- Back layer for female hijab/shayla -->
+            ${gender === 'female' ? headTop : ''}
+            <!-- Face -->
+            <ellipse cx="60" cy="48" rx="${faceRadiusX}" ry="${faceRadiusY}" fill="${skin}"/>
+            <!-- Male hair/helmet/massar on top -->
+            ${gender === 'male' ? headTop : ''}
+            <!-- Eyes & Smile -->
+            <circle cx="53" cy="48" r="2" fill="#0f172a"/>
+            <circle cx="67" cy="48" r="2" fill="#0f172a"/>
+            <circle cx="53.6" cy="47.3" r="0.6" fill="#ffffff"/>
+            <circle cx="67.6" cy="47.3" r="0.6" fill="#ffffff"/>
+            <path d="M56 56 Q60 59.5 64 56" stroke="#854d38" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            ${facialExtra}
+          </g>
+
+          <!-- Monitor Screen Glow -->
+          <ellipse class="monitor-glow" cx="60" cy="95" rx="34" ry="16" fill="url(#monGlow_${uid})"/>
+
+          <!-- Cartoon Desk Top -->
+          <rect x="8" y="96" width="104" height="9" rx="3.5" fill="url(#deskWood_${uid})"/>
+          <rect x="13" y="105" width="94" height="7" rx="2" fill="#0f172a" opacity="0.85"/>
+
+          <!-- Desk Props -->
+          ${deskProp}
+
+          <!-- Glowing Laptop / Monitor Back -->
+          <path d="M40 97 L44 76 Q45 73 48 73 L72 73 Q75 73 76 76 L80 97 Z" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
+          <circle cx="60" cy="85" r="2.3" fill="${pal.screen}" opacity="0.9"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 5. RENDER FLOORPLAN, DESKS, KPIS & LINKS
+    // =========================================================================
+    function renderAll() {
+      renderConnectionBadges();
+      renderKPIs();
+      renderErpLinks();
+      renderAllDesks();
+      updateChiefBubbleUI();
+      updateTTSButtonUI();
+    }
+
+    function renderConnectionBadges() {
+      const demoBanner = document.getElementById('demoBanner');
+      const headerBadge = document.getElementById('headerConnBadge');
+      const modalBadge = document.getElementById('modalConnBadge');
+
+      if (appConfig.apiUrl && appState.connected) {
+        demoBanner.classList.add('hidden');
+        headerBadge.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35';
+        headerBadge.textContent = '● متصل بالسيرفر';
+        if (modalBadge) {
+          modalBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+          modalBadge.textContent = 'متصل بالسيرفر';
+        }
+      } else {
+        demoBanner.classList.remove('hidden');
+        headerBadge.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/35';
+        headerBadge.textContent = '● وضع التجربة';
+        if (modalBadge) {
+          modalBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40';
+          modalBadge.textContent = 'وضع التجربة';
+        }
+      }
+    }
+
+    function renderKPIs() {
+      document.getElementById('kpi-preform29').textContent = appState.kpis.preform29 ?? '--';
+      document.getElementById('kpi-bottles1L').textContent = appState.kpis.bottles1L ?? '--';
+      document.getElementById('kpi-omanDue').textContent = appState.kpis.omanDue ?? '--';
+      const days = appState.kpis.phdDaysLeft ?? '--';
+      document.getElementById('kpi-phdDaysLeft').textContent = `${days} يوم`;
+    }
+
+    function renderErpLinks() {
+      const fLink = document.getElementById('factoryErpLink');
+      const oLink = document.getElementById('omanErpLink');
+      if (appConfig.factoryErpUrl) {
+        fLink.href = appConfig.factoryErpUrl;
+        fLink.classList.remove('hidden');
+      } else {
+        fLink.classList.add('hidden');
+      }
+      if (appConfig.omanErpUrl) {
+        oLink.href = appConfig.omanErpUrl;
+        oLink.classList.remove('hidden');
+      } else {
+        oLink.classList.add('hidden');
+      }
+    }
+
+    function getPendingTasksForAgent(agentId) {
+      if (agentId === 'chief') {
+        return appState.tasks.filter(t => t.Status !== 'Done');
+      }
+      return appState.tasks.filter(t => t.Agent === agentId && t.Status !== 'Done');
+    }
+
+    function renderAllDesks() {
+      appState.agents.forEach(agent => {
+        const mount = document.getElementById(`mount-${agent.Agent_ID}`);
+        if (!mount) return;
+
+        const pending = getPendingTasksForAgent(agent.Agent_ID);
+        const hasUrgent = pending.some(t => t.Priority === 'عاجل');
+        const count = pending.length;
+
+        let badgeHtml = '';
+        if (count > 0) {
+          badgeHtml = `
+            <span class="absolute -top-2 -left-2 z-20 min-w-[24px] h-6 px-1.5 rounded-full flex items-center justify-center text-[11px] font-black shadow-lg ${hasUrgent ? 'bg-red-500 text-white badge-urgent border border-red-200' : 'bg-indigo-500 text-white border border-indigo-300'}">
+              ${count}
+            </span>
+          `;
+        }
+
+        const isChief = agent.Agent_ID === 'chief';
+        mount.innerHTML = `
+          <div id="desk-${agent.Agent_ID}" onclick="openDrawer('${agent.Agent_ID}')" class="agent-desk p-2.5 text-center ${isChief ? 'border-indigo-400/50 bg-indigo-950/50' : ''}">
+            ${badgeHtml}
+            ${buildCartoonDeskSVG(agent, 'floor')}
+            <div class="mt-1">
+              <p class="text-xs font-extrabold text-white truncate leading-snug">${escapeHtml(agent.Name)}</p>
+              <p class="text-[10px] text-slate-400 truncate">${escapeHtml(agent.Role)}</p>
+            </div>
+          </div>
+        `;
+      });
+
+      const chief = appState.agents.find(a => a.Agent_ID === 'chief');
+      if (chief) {
+        document.getElementById('chiefNameLabel').textContent = chief.Name;
+      }
+    }
+
+    function updateChiefBubbleUI(customMsg = null, isThinking = false) {
+      const textEl = document.getElementById('chiefBubbleText');
+      const dotEl = document.getElementById('chiefStatusDot');
+      textEl.textContent = customMsg || appState.lastChiefReply;
+      if (isThinking) {
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping';
+      } else {
+        dotEl.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      }
+    }
+
+    // =========================================================================
+    // 6. FLYING TASK PACKET ANIMATION
+    // =========================================================================
+    function animateFlyingEnvelope(targetAgentId, priority) {
+      return new Promise(resolve => {
+        const fromEl = document.getElementById('desk-chief');
+        const toEl = document.getElementById(`desk-${targetAgentId}`);
+        const svg = document.getElementById('flightOverlay');
+        if (!fromEl || !toEl || !svg || targetAgentId === 'chief') return resolve();
+
+        const r1 = fromEl.getBoundingClientRect();
+        const r2 = toEl.getBoundingClientRect();
+        const x1 = r1.left + r1.width / 2;
+        const y1 = r1.top + r1.height / 2;
+        const x2 = r2.left + r2.width / 2;
+        const y2 = r2.top + r2.height / 2;
+        const cx = (x1 + x2) / 2;
+        const cy = Math.min(y1, y2) - 85;
+        const color = priority === 'عاجل' ? '#ef4444' : '#fbbf24';
+
+        // Dashed flight trail
+        const trail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        trail.setAttribute('d', `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`);
+        trail.setAttribute('fill', 'none');
+        trail.setAttribute('stroke', color);
+        trail.setAttribute('stroke-width', '2.5');
+        trail.setAttribute('stroke-dasharray', '6 6');
+        trail.setAttribute('opacity', '0.6');
+        svg.appendChild(trail);
+
+        // Glowing envelope icon
+        const env = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        env.innerHTML = `
+          <circle r="15" fill="${color}" opacity="0.3"/>
+          <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#ffffff" stroke="${color}" stroke-width="2"/>
+          <path d="M-10 -7 L0 1 L10 -7" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>
+        `;
+        svg.appendChild(env);
+
+        const duration = 760;
+        const start = performance.now();
+
+        function frame(now) {
+          const t = Math.min((now - start) / duration, 1);
+          const ease = 1 - Math.pow(1 - t, 3);
+          const inv = 1 - ease;
+          const x = inv * inv * x1 + 2 * inv * ease * cx + ease * ease * x2;
+          const y = inv * inv * y1 + 2 * inv * ease * cy + ease * ease * y2;
+          const sc = 1 + Math.sin(t * Math.PI) * 0.3;
+          env.setAttribute('transform', `translate(${x}, ${y}) scale(${sc})`);
+
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            env.remove();
+            trail.remove();
+            const targetDesk = document.getElementById(`desk-${targetAgentId}`);
+            if (targetDesk) {
+              targetDesk.classList.add('agent-working');
+              setTimeout(() => targetDesk.classList.remove('agent-working'), 2400);
+            }
+            resolve();
+          }
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    // =========================================================================
+    // 7. PROCESS VOICE / TEXT COMMAND (LIVE + DEMO ROUTER)
+    // =========================================================================
+    function sendQuickCommand(cmd) {
+      document.getElementById('commandInput').value = cmd;
+      handleProcessInput();
+    }
+
+    function fillDemoSample() {
+      document.getElementById('commandInput').value =
+        'راجع صيانة الكمبريسور بكرة، وأكد تحميل أوردر القاهرة الساعة 4، وابعت عرض سعر عُمان النهاردة، واحجز تذكرة طيران مسقط الأسبوع الجاي، واكتب ملاحظة للإحصاء في الدكتوراه';
+      document.getElementById('commandInput').focus();
+    }
+
+    async function handleProcessInput() {
+      const input = document.getElementById('commandInput');
+      const text = input.value.trim();
+      if (!text) {
+        showToast('اكتب تعليماتك أو اضغط زر المايك أولاً', 'amber');
+        return;
+      }
+
+      const sendBtn = document.getElementById('sendBtn');
+      const sendText = document.getElementById('sendBtnText');
+      const spinner = document.getElementById('sendSpinner');
+      const chiefDesk = document.getElementById('desk-chief');
+
+      sendBtn.disabled = true;
+      sendText.textContent = 'جاري الفرز...';
+      spinner.classList.remove('hidden');
+      if (chiefDesk) chiefDesk.classList.add('agent-working');
+      updateChiefBubbleUI('جاري الفرز والتوزيع...', true);
+
+      try {
+        let result;
+        if (appConfig.apiUrl) {
+          result = await postToBackend({ action: 'processInput', text });
+          appState.connected = true;
+        } else {
+          await new Promise(r => setTimeout(r, 750));
+          result = runDemoRouter(text);
+        }
+
+        if (result.kpis) {
+          appState.kpis = { ...appState.kpis, ...result.kpis };
+          renderKPIs();
+        }
+
+        const added = Array.isArray(result.added_tasks) ? result.added_tasks : [];
+        if (added.length > 0) {
+          appState.tasks = [...added, ...appState.tasks];
+          if (!appConfig.apiUrl) saveDemoState();
+        }
+
+        appState.lastChiefReply = result.chief_reply || 'تم فرز وتوزيع المهام على الفريق بنجاح.';
+        updateChiefBubbleUI(appState.lastChiefReply, false);
+        speakArabic(appState.lastChiefReply);
+
+        input.value = '';
+        renderAllDesks();
+
+        // Trigger flying packets from chief to every assigned agent
+        if (added.length > 0) {
+          await Promise.all(
+            added.map((t, idx) =>
+              new Promise(res => setTimeout(() => animateFlyingEnvelope(t.Agent, t.Priority).then(res), idx * 170))
+            )
+          );
+          showToast(`تم توزيع ${added.length} مهام على الوكلاء`, 'emerald');
+        }
+      } catch (err) {
+        updateChiefBubbleUI('حدث خطأ أثناء الاتصال بالسيرفر، راجع الإعدادات.', false);
+        showToast(err.message || 'خطأ في الإرسال', 'red');
+      } finally {
+        if (chiefDesk) chiefDesk.classList.remove('agent-working');
+        sendBtn.disabled = false;
+        sendText.textContent = 'إرسال';
+        spinner.classList.add('hidden');
+      }
+    }
+
+    // Smart Local Demo Keyword Router
+    function runDemoRouter(text) {
+      const normalized = text.trim();
+      const pendingAll = appState.tasks.filter(t => t.Status !== 'Done');
+
+      if (/تقرير سريع|ملخص|أخبار الشغل/.test(normalized)) {
+        const urgentCount = pendingAll.filter(t => t.Priority === 'عاجل').length;
+        return {
+          chief_reply: `رصيد بريفورم 29 جرام هو ${appState.kpis.preform29}، وعبوات اللتر ${appState.kpis.bottles1L}، ومستحق عُمان ${appState.kpis.omanDue}، ومتبقي ${appState.kpis.phdDaysLeft} يوم للدكتوراه. لديك ${urgentCount} مهام عاجلة.`,
+          added_tasks: [],
+          kpis: appState.kpis
+        };
+      }
+
+      if (/المهام العاجلة|العاجل/.test(normalized)) {
+        const urgents = pendingAll.filter(t => t.Priority === 'عاجل');
+        const reply = urgents.length
+          ? `لديك ${urgents.length} مهام عاجلة حالياً، أبرزها: ${urgents[0].Task}.`
+          : 'ممتاز يا دكتور، لا توجد أي مهام عاجلة معلقة حالياً.';
+        return { chief_reply: reply, added_tasks: [], kpis: appState.kpis };
+      }
+
+      const parts = normalized.split(/[،,.؛\n]|وكمان|وابعت|واحجز|واكتب|وأكد/).map(s => s.trim()).filter(s => s.length > 3);
+      const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      const added = [];
+
+      const rules = [
+        { rx: /صيانة|كمبريسور|عطل|قطع غيار/, agent: 'maint', dept: 'تشغيل المصنع', wa: true },
+        { rx: /تحميل|عربية|شحن|توصيل/, agent: 'logis', dept: 'تشغيل المصنع', wa: true },
+        { rx: /خامات|مورد|شراء|مشتريات/, agent: 'purch', dept: 'تشغيل المصنع', wa: true },
+        { rx: /إنتاج|وردية|ماكينة|بريفورم|عبوات/, agent: 'prod', dept: 'تشغيل المصنع', wa: true },
+        { rx: /مبيعات|عميل|طلبية/, agent: 'sales', dept: 'التجاري', wa: true },
+        { rx: /تسويق|إعلان|حملة|سوشيال/, agent: 'mkt', dept: 'التجاري', wa: false },
+        { rx: /بنك|شيك|ائتمان|تحويل بنكي/, agent: 'bank', dept: 'المالي والقانوني', wa: false },
+        { rx: /ضرائب|إقرار|فاتورة إلكترونية/, agent: 'tax', dept: 'المالي والقانوني', wa: false },
+        { rx: /عقد|محامي|ترخيص|قانوني/, agent: 'legal', dept: 'المالي والقانوني', wa: false },
+        { rx: /شريك|حساب عُمان|حساب عمان|تحويل عُمان/, agent: 'oman_acc', dept: 'أعمال عُمان', wa: true },
+        { rx: /عُمان|عمان|توريد|عرض سعر/, agent: 'oman_ops', dept: 'أعمال عُمان', wa: true },
+        { rx: /إحصاء|تحليل|استبيان|spss/, agent: 'phd_st', dept: 'الدكتوراه', wa: false },
+        { rx: /دكتوراه|نظري|رسالة|مشرف|فصل|مراجع/, agent: 'phd_th', dept: 'الدكتوراه', wa: false },
+        { rx: /مصروفات سفر|تبديل عملة|فندق مصروف/, agent: 'trv_ex', dept: 'السفر', wa: false },
+        { rx: /تذكرة|طيران|سفر|فندق|حجز|مسقط/, agent: 'trv_bk', dept: 'السفر', wa: false }
+      ];
+
+      (parts.length ? parts : [normalized]).forEach((seg, idx) => {
+        const matched = rules.find(r => r.rx.test(seg)) || { agent: 'prod', dept: 'تشغيل المصنع', wa: false };
+        const priority = /عاجل|النهاردة|اليوم|فوراً|الساعة|بكرة/.test(seg) ? 'عاجل' : 'متوسط';
+        added.push({
+          ID: 'DEMO_' + Date.now() + '_' + idx,
+          Date: now,
+          Department: matched.dept,
+          Agent: matched.agent,
+          Priority: priority,
+          Task: seg,
+          WhatsApp_Draft: matched.wa ? `السلام عليكم، متابعة سريعة بخصوص: ${seg}. يرجى التأكيد.` : '',
+          Status: 'Pending'
+        });
+      });
+
+      const names = [...new Set(added.map(t => (appState.agents.find(a => a.Agent_ID === t.Agent) || {}).Name || t.Agent))];
+      return {
+        chief_reply: `تم تسجيل وتوزيع ${added.length} مهام على: ${names.join('، ')}.`,
+        added_tasks: added,
+        kpis: appState.kpis
+      };
+    }
+
+    // =========================================================================
+    // 8. VOICE RECOGNITION (ar-EG) & ARABIC TEXT-TO-SPEECH (TTS)
+    // =========================================================================
+    function toggleVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('التعرف الصوتي غير مدعوم في هذا المتصفح', 'red');
+        return;
+      }
+
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      const micBtn = document.getElementById('micBtn');
+      const statusLbl = document.getElementById('voiceStatusLabel');
+
+      recognition = new SR();
+      recognition.lang = 'ar-EG';
+      recognition.interimResults = false;
+      recognition.continuous = false;
+
+      recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add('mic-listening');
+        statusLbl.textContent = '🔴 جاري الاستماع... تحدث الآن';
+        statusLbl.className = 'text-[11px] text-rose-400 font-bold';
+        showToast('تحدث الآن إلى مديرة المكتب...', 'amber');
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript || '';
+        if (transcript.trim()) {
+          document.getElementById('commandInput').value = transcript.trim();
+          handleProcessInput();
+        }
+      };
+
+      recognition.onerror = () => {
+        showToast('لم يتم التقاط الصوت، حاول مرة أخرى', 'red');
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        micBtn.classList.remove('mic-listening');
+        statusLbl.textContent = 'تحدث لمديرة المكتب بالعامية';
+        statusLbl.className = 'text-[11px] text-slate-400 hidden sm:inline';
+      };
+
+      recognition.start();
+    }
+
+    function toggleTTS() {
+      appConfig.ttsEnabled = !appConfig.ttsEnabled;
+      localStorage.setItem('tts_enabled', String(appConfig.ttsEnabled));
+      updateTTSButtonUI();
+      if (!appConfig.ttsEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      showToast(appConfig.ttsEnabled ? 'تم تفعيل الرد الصوتي' : 'تم كتم الصوت', 'emerald');
+    }
+
+    function updateTTSButtonUI() {
+      document.getElementById('ttsIcon').textContent = appConfig.ttsEnabled ? '🔊' : '🔇';
+    }
+
+    function replayChiefSpeech() {
+      speakArabic(appState.lastChiefReply, true);
+    }
+
+    function speakArabic(text, force = false) {
+      if ((!appConfig.ttsEnabled && !force) || !('speechSynthesis' in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ar-EG';
+        utter.rate = 1.02;
+
+        const voices = window.speechSynthesis.getVoices();
+        const arabicVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+        const femaleVoice = arabicVoices.find(v => /mariam|laila|salma|zariyah|hoda|amina|noura|female|woman/i.test(v.name));
+        if (femaleVoice) utter.voice = femaleVoice;
+        else if (arabicVoices.length > 0) utter.voice = arabicVoices[0];
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // =========================================================================
+    // 9. AGENT INTERACTION DRAWER (2 TABS: المهام / تخصيص الموظف)
+    // =========================================================================
+    function openDrawer(agentId) {
+      const agent = appState.agents.find(a => a.Agent_ID === agentId);
+      if (!agent) return;
+
+      activeDrawerAgentId = agentId;
+      activeDrawerTab = 'tasks';
+      draftEdit = { ...agent };
+
+      updateDrawerHeader(agent);
+      switchDrawerTab('tasks');
+
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('agentDrawer').classList.remove('drawer-closed');
+    }
+
+    function closeDrawer() {
+      document.getElementById('agentDrawer').classList.add('drawer-closed');
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      activeDrawerAgentId = null;
+    }
+
+    function updateDrawerHeader(agent) {
+      document.getElementById('drawerAgentName').textContent = agent.Name;
+      document.getElementById('drawerAgentRole').textContent = `${agent.Role} • ${agent.Department}`;
+      document.getElementById('drawerAvatarPreview').innerHTML =
+        `<div class="scale-[0.58] origin-bottom">${buildCartoonDeskSVG(agent, 'hdr')}</div>`;
+    }
+
+    function switchDrawerTab(tab) {
+      activeDrawerTab = tab;
+      const t1 = document.getElementById('drawerTabTasks');
+      const t2 = document.getElementById('drawerTabCustomize');
+
+      if (tab === 'tasks') {
+        t1.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow cursor-pointer';
+        t2.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white cursor-pointer';
+        renderDrawerTasksTab();
+      } else {
+        t2.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow cursor-pointer';
+        t1.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white cursor-pointer';
+        renderDrawerCustomizeTab();
+      }
+    }
+
+    function renderDrawerTasksTab() {
+      const body = document.getElementById('drawerBody');
+      const isChief = activeDrawerAgentId === 'chief';
+
+      const list = isChief
+        ? appState.tasks
+        : appState.tasks.filter(t => t.Agent === activeDrawerAgentId);
+
+      // Sort Pending first, Urgent at top
+      const sorted = [...list].sort((a, b) => {
+        if ((a.Status === 'Done') !== (b.Status === 'Done')) return a.Status === 'Done' ? 1 : -1;
+        const pScore = p => (p === 'عاجل' ? 0 : p === 'متوسط' ? 1 : 2);
+        return pScore(a.Priority) - pScore(b.Priority);
+      });
+
+      if (sorted.length === 0) {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 text-center space-y-2">
+            <p class="text-2xl">✨</p>
+            <p class="text-sm font-bold text-slate-200">لا توجد مهام مسجلة هنا حالياً</p>
+            <p class="text-xs text-slate-400">تحدث مع مديرة المكتب بالأسفل لتكليف هذا المكتب بمهام جديدة.</p>
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = sorted.map(task => {
+        const isDone = task.Status === 'Done';
+        const pClass = task.Priority === 'عاجل'
+          ? 'bg-red-500/20 text-red-300 border-red-400/40'
+          : task.Priority === 'متوسط'
+          ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
+          : 'bg-slate-700/60 text-slate-300 border-slate-600';
+
+        const ownerName = (appState.agents.find(a => a.Agent_ID === task.Agent) || {}).Name || task.Agent;
+        const waDraft = (task.WhatsApp_Draft || '').trim();
+        const waUrl = waDraft ? `https://wa.me/?text=${encodeURIComponent(waDraft)}` : '';
+
+        return `
+          <div class="rounded-2xl bg-slate-900/85 border border-slate-800 p-3.5 space-y-2.5 ${isDone ? 'opacity-55' : ''}">
+            <div class="flex items-start gap-3">
+              <input type="checkbox" ${isDone ? 'checked' : ''} onchange="handleToggleTask('${escapeAttr(task.ID)}', this.checked)" class="mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0" />
+              <div class="flex-1 min-w-0">
+                <p class="text-xs sm:text-sm font-semibold text-slate-100 leading-relaxed ${isDone ? 'line-through text-slate-400' : ''}">
+                  ${escapeHtml(task.Task)}
+                </p>
+                <div class="flex items-center flex-wrap gap-1.5 mt-2">
+                  <span class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold ${pClass}">${escapeHtml(task.Priority || 'عادي')}</span>
+                  ${isChief ? `<span class="px-2 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 text-[10px] font-bold">${escapeHtml(ownerName)}</span>` : ''}
+                  ${task.Date ? `<span class="text-[10px] text-slate-500">${escapeHtml(String(task.Date))}</span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            ${waDraft ? `
+              <div class="rounded-xl bg-emerald-950/35 border border-emerald-500/30 p-2.5 space-y-2">
+                <p class="text-[11px] font-bold text-emerald-300">💬 مسودة واتساب جاهزة:</p>
+                <p class="text-xs text-slate-200 leading-relaxed">${escapeHtml(waDraft)}</p>
+                <div class="flex items-center gap-2 pt-1">
+                  <button onclick="copyToClipboard(${JSON.stringify(waDraft).replace(/"/g, '&quot;')})" class="flex-1 py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-[11px] font-bold transition cursor-pointer">
+                    📋 نسخ الرسالة
+                  </button>
+                  <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold text-center transition">
+                    📤 فتح واتساب
+                  </a>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handleToggleTask(taskId, checked) {
+      const newStatus = checked ? 'Done' : 'Pending';
+      const task = appState.tasks.find(t => String(t.ID) === String(taskId));
+      if (!task) return;
+
+      const oldStatus = task.Status;
+      task.Status = newStatus;
+      renderAllDesks();
+      renderDrawerTasksTab();
+
+      if (!appConfig.apiUrl) {
+        saveDemoState();
+        showToast(checked ? 'تم إنجاز المهمة' : 'تمت إعادة المهمة للقائمة', 'emerald');
+        return;
+      }
+
+      try {
+        await postToBackend({ action: 'toggleTask', id: taskId, status: newStatus });
+        showToast('تم تحديث الحالة في الشيت', 'emerald');
+      } catch (err) {
+        task.Status = oldStatus;
+        renderAllDesks();
+        renderDrawerTasksTab();
+        showToast(err.message || 'فشل تحديث المهمة', 'red');
+      }
+    }
+
+    function renderDrawerCustomizeTab() {
+      const body = document.getElementById('drawerBody');
+      if (!draftEdit) return;
+
+      body.innerHTML = `
+        <!-- Live Cartoon Preview -->
+        <div class="rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 p-4 text-center">
+          <div id="customizerLiveSvg" class="scale-110">${buildCartoonDeskSVG(draftEdit, 'preview')}</div>
+          <p class="text-xs text-slate-400 mt-2">معاينة فورية لشكل الموظف على المكتب</p>
+        </div>
+
+        <!-- Edit Name -->
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم الموظف / الوكيل</label>
+          <input id="editAgentName" type="text" value="${escapeAttr(draftEdit.Name)}" oninput="draftEdit.Name = this.value" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-indigo-400 text-sm text-white focus:outline-none" />
+        </div>
+
+        <!-- Gender Toggle -->
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">النوع</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="setDraftGender('male')" class="py-2.5 rounded-xl border text-xs sm:text-sm font-extrabold transition cursor-pointer ${draftEdit.Gender === 'male' ? 'bg-indigo-600/25 border-indigo-400 text-white' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'}">
+              👨 ذكر
+            </button>
+            <button onclick="setDraftGender('female')" class="py-2.5 rounded-xl border text-xs sm:text-sm font-extrabold transition cursor-pointer ${draftEdit.Gender === 'female' ? 'bg-indigo-600/25 border-indigo-400 text-white' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'}">
+              👩 أنثى
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Avatar Styles -->
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-2">الزي والشكل (6 أنماط)</label>
+          <div class="grid grid-cols-2 gap-2">
+            ${AVATAR_STYLES.map(st => {
+              const active = draftEdit.Avatar_Style === st.id;
+              const previewObj = { ...draftEdit, Avatar_Style: st.id };
+              return `
+                <button onclick="setDraftStyle('${st.id}')" class="p-2 rounded-xl border text-center transition cursor-pointer flex flex-col items-center ${active ? 'bg-indigo-600/25 border-indigo-400 ring-2 ring-indigo-500/30' : 'bg-slate-900 border-slate-800 hover:border-slate-600'}">
+                  <div class="w-16 h-16 overflow-hidden flex items-end justify-center">
+                    <div class="scale-[0.6] origin-bottom">${buildCartoonDeskSVG(previewObj, 'st_' + st.id)}</div>
+                  </div>
+                  <span class="text-[11px] font-bold text-slate-200 mt-1">${st.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <button id="saveAgentBtn" onclick="saveAgentCustomization()" class="w-full py-3 rounded-xl bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-sm font-extrabold shadow-lg transition cursor-pointer">
+          💾 حفظ التعديلات
+        </button>
+      `;
+    }
+
+    function setDraftGender(gender) {
+      draftEdit.Gender = gender;
+      renderDrawerCustomizeTab();
+    }
+
+    function setDraftStyle(styleId) {
+      draftEdit.Avatar_Style = styleId;
+      renderDrawerCustomizeTab();
+    }
+
+    async function saveAgentCustomization() {
+      const btn = document.getElementById('saveAgentBtn');
+      const idx = appState.agents.findIndex(a => a.Agent_ID === draftEdit.Agent_ID);
+      if (idx === -1) return;
+
+      const updated = {
+        ...appState.agents[idx],
+        Name: (draftEdit.Name || '').trim() || appState.agents[idx].Name,
+        Gender: draftEdit.Gender,
+        Avatar_Style: draftEdit.Avatar_Style
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'جاري الحفظ...';
+
+      appState.agents[idx] = updated;
+      renderAllDesks();
+      updateDrawerHeader(updated);
+
+      if (!appConfig.apiUrl) {
+        saveDemoState();
+        btn.disabled = false;
+        btn.textContent = '💾 حفظ التعديلات';
+        showToast('تم حفظ شكل الموظف بنجاح', 'emerald');
+        return;
+      }
+
+      try {
+        await postToBackend({
+          action: 'updateAgent',
+          agent: {
+            Agent_ID: updated.Agent_ID,
+            Name: updated.Name,
+            Gender: updated.Gender,
+            Avatar_Style: updated.Avatar_Style
+          }
+        });
+        showToast('تم حفظ التعديلات في Google Sheets', 'emerald');
+      } catch (err) {
+        showToast(err.message || 'تعذر حفظ التعديلات بالسيرفر', 'red');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 حفظ التعديلات';
+      }
+    }
+
+    // =========================================================================
+    // 10. SETTINGS MODAL
+    // =========================================================================
+    function openSettingsModal() {
+      document.getElementById('inpApiUrl').value = appConfig.apiUrl;
+      document.getElementById('inpPin').value = appConfig.pin;
+      document.getElementById('inpFactoryUrl').value = appConfig.factoryErpUrl;
+      document.getElementById('inpOmanUrl').value = appConfig.omanErpUrl;
+      document.getElementById('settingsFeedback').classList.add('hidden');
+      renderConnectionBadges();
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    async function saveAndSyncSettings() {
+      const apiUrl = document.getElementById('inpApiUrl').value.trim();
+      const pin = document.getElementById('inpPin').value.trim() || '1234';
+      const fUrl = document.getElementById('inpFactoryUrl').value.trim();
+      const oUrl = document.getElementById('inpOmanUrl').value.trim();
+      const fb = document.getElementById('settingsFeedback');
+      const btn = document.getElementById('saveSettingsBtn');
+
+      appConfig.apiUrl = apiUrl;
+      appConfig.pin = pin;
+      appConfig.factoryErpUrl = fUrl;
+      appConfig.omanErpUrl = oUrl;
+
+      localStorage.setItem('office_api_url', apiUrl);
+      localStorage.setItem('office_pin', pin);
+      localStorage.setItem('factory_erp_url', fUrl);
+      localStorage.setItem('oman_erp_url', oUrl);
+
+      renderErpLinks();
+
+      if (!apiUrl) {
+        appState.connected = false;
+        loadDemoState();
+        renderAll();
+        fb.className = 'p-3 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30';
+        fb.textContent = 'تم الحفظ. المكتب يعمل حالياً في وضع التجربة.';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'جاري الاختبار والمزامنة...';
+
+      const ok = await syncState(false);
+      btn.disabled = false;
+      btn.textContent = '💾 حفظ واختبار الاتصال';
+
+      if (ok) {
+        fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+        fb.textContent = '✅ تم الاتصال بنجاح ومزامنة جميع الوكلاء والمهام من Google Sheets.';
+        fb.classList.remove('hidden');
+        setTimeout(() => closeSettingsModal(), 1100);
+      } else {
+        fb.className = 'p-3 rounded-xl text-xs font-bold bg-red-500/15 text-red-300 border border-red-400/30';
+        fb.textContent = '❌ تعذر الاتصال. تأكد من رابط الـ Web App، رمز الـ PIN، وأن صلاحية النشر مضبوطة على Anyone.';
+        fb.classList.remove('hidden');
+      }
+    }
+
+    function resetToDemoMode() {
+      document.getElementById('inpApiUrl').value = '';
+      appConfig.apiUrl = '';
+      localStorage.removeItem('office_api_url');
+      appState.connected = false;
+      loadDemoState();
+      renderAll();
+      showToast('تم التحويل إلى وضع التجربة', 'amber');
+      closeSettingsModal();
+    }
+
+    // =========================================================================
+    // 11. UTILITIES (COPY, TOAST, ESCAPE)
+    // =========================================================================
+    function copyToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ رسالة واتساب بنجاح', 'emerald');
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي', 'red');
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimeout = null;
+    function showToast(message, type = 'emerald') {
+      const el = document.getElementById('toast');
+      const dot = document.getElementById('toastDot');
+      const txt = document.getElementById('toastText');
+      txt.textContent = message;
+      dot.className = `w-2.5 h-2.5 rounded-full ${type === 'red' ? 'bg-red-400' : type === 'amber' ? 'bg-amber-400' : 'bg-emerald-400'}`;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    // Boot App
+    window.onload = () => {
+      syncState(false);
+    };
+  </script>
+</body>
+</html>
