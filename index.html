@@ -1606,8 +1606,8 @@
       // =========================================================================
       let audioCtx = null;
       let currentSource = null;
-      let cachedAudioBuffer = null;
-      let cachedAudioKey = '';
+      let currentPlaybackResolve = null;
+      const ttsChunkCache = new Map();
       let speechReqCounter = 0;
 
       function unlockAudio() {
@@ -1667,6 +1667,11 @@
           } catch (e) {}
           currentSource = null;
         }
+        if (currentPlaybackResolve) {
+          const resolveFn = currentPlaybackResolve;
+          currentPlaybackResolve = null;
+          try { resolveFn(); } catch (e) {}
+        }
         if ('speechSynthesis' in window) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
@@ -1715,27 +1720,113 @@
         });
       }
 
-      async function playDecodedBuffer(ctx, buffer, reqId) {
+      // تقسيم النص لجمل قصيرة متتابعة بدون كسر الأرقام العشرية (Sentence Pipeline)
+      function splitIntoSpeechChunks(clean) {
+        if (!clean) return [];
+        // حماية الفاصلة العشرية مثل 37.7 أو 281.8
+        const protectedText = clean.replace(/(\d)\.(\d)/g, '$1__DEC__$2');
+        const rawParts = protectedText.split(/([.؟!؛\n]+)/);
+        const sentences = [];
+
+        for (let i = 0; i < rawParts.length; i += 2) {
+          const body = (rawParts[i] || '').trim();
+          const punct = (rawParts[i + 1] || '').trim();
+          const combined = (body + (punct && punct !== '\n' ? punct : '')).replace(/__DEC__/g, '.').trim();
+          if (combined) sentences.push(combined);
+        }
+
+        if (!sentences.length) return [clean];
+
+        // تقسيم الجمل الطويلة جداً عند الفاصلة العربية لتبدأ أول جملة بسرعة
+        const refined = [];
+        sentences.forEach(s => {
+          if (s.length > 130 && s.indexOf('،') > 20) {
+            const sub = s.split('،').map(p => p.trim()).filter(Boolean);
+            let acc = '';
+            sub.forEach((part, idx) => {
+              const piece = idx < sub.length - 1 ? part + '،' : part;
+              if (!acc) {
+                acc = piece;
+              } else if ((acc.length + piece.length) <= 95) {
+                acc += ' ' + piece;
+              } else {
+                refined.push(acc);
+                acc = piece;
+              }
+            });
+            if (acc) refined.push(acc);
+          } else {
+            refined.push(s);
+          }
+        });
+
+        // دمج الجمل القصيرة جداً مع المجاورة وتثبيت الحد الأقصى عند 4 مقاطع حمايةً للسرعة والكوتة
+        const merged = [];
+        for (let i = 0; i < refined.length; i++) {
+          const cur = refined[i];
+          if (merged.length > 0 && cur.length < 22) {
+            merged[merged.length - 1] += ' ' + cur;
+          } else if (merged.length >= 4) {
+            merged[merged.length - 1] += ' ' + cur;
+          } else {
+            merged.push(cur);
+          }
+        }
+        return merged;
+      }
+
+      async function fetchTtsChunkBuffer(ctx, chunkText, voice, cacheIt) {
+        const key = `${voice}::${chunkText}`;
+        if (cacheIt && ttsChunkCache.has(key)) {
+          return ttsChunkCache.get(key);
+        }
+        const data = await callBackend({ action: 'tts', text: chunkText, voice });
+        const b64 = data && (data.audioBase64 || data.audio || data.base64);
+        if (!b64) throw new Error('لا توجد بيانات صوتية');
+        const buffer = await decodeGeminiAudio(ctx, b64, data.mimeType);
+        if (cacheIt) {
+          if (ttsChunkCache.size >= 40) {
+            const firstKey = ttsChunkCache.keys().next().value;
+            ttsChunkCache.delete(firstKey);
+          }
+          ttsChunkCache.set(key, buffer);
+        }
+        return buffer;
+      }
+
+      async function playBufferAndWait(ctx, buffer, reqId) {
         if (reqId !== speechReqCounter) return;
         if (ctx.state === 'suspended') {
           try { await ctx.resume(); } catch (e) {}
         }
         if (reqId !== speechReqCounter) return;
 
-        const src = ctx.createBufferSource();
-        src.buffer = buffer;
-        src.playbackRate.value = Number(cfg.playbackRate) || 1.05;
-        src.connect(ctx.destination);
-        currentSource = src;
-        setVoiceUI('speaking', '🔊 مديرة المكتب تتحدث الآن...');
+        return new Promise((resolve) => {
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          src.playbackRate.value = Number(cfg.playbackRate) || 1.05;
+          src.connect(ctx.destination);
+          currentSource = src;
+          currentPlaybackResolve = resolve;
+          setVoiceUI('speaking', '🔊 مديرة المكتب تتحدث الآن...');
 
-        src.onended = () => {
-          if (currentSource === src) {
+          src.onended = () => {
+            if (currentSource === src) {
+              currentSource = null;
+            }
+            if (currentPlaybackResolve === resolve) {
+              currentPlaybackResolve = null;
+            }
+            resolve();
+          };
+          try {
+            src.start(0);
+          } catch (e) {
             currentSource = null;
-            setVoiceUI('idle');
+            currentPlaybackResolve = null;
+            resolve();
           }
-        };
-        src.start(0);
+        });
       }
 
       function fallbackBrowserSpeech(text, reqId) {
@@ -1774,33 +1865,55 @@
         stopAllAudio();
         const reqId = ++speechReqCounter;
         const voice = cfg.voiceName || 'Vindemiatrix';
-        const key = `${voice}::${clean}`;
+        const chunks = splitIntoSpeechChunks(clean);
 
-        if (cacheIt && cachedAudioBuffer && cachedAudioKey === key && ctx) {
-          playDecodedBuffer(ctx, cachedAudioBuffer, reqId);
-          return;
-        }
-
-        if (cfg.scriptUrl && ctx) {
-          setVoiceUI('loading', '⏳ جاري تجهيز صوت مديرة المكتب...');
+        if (cfg.scriptUrl && ctx && chunks.length) {
+          let currentIdx = 0;
           try {
-            const data = await callBackend({ action: 'tts', text: clean, voice });
-            if (reqId !== speechReqCounter) return;
-            const b64 = data && (data.audioBase64 || data.audio || data.base64);
-            if (!b64) throw new Error('لا توجد بيانات صوتية');
-            const buffer = await decodeGeminiAudio(ctx, b64, data.mimeType);
-            if (reqId !== speechReqCounter) return;
-            if (cacheIt) {
-              cachedAudioBuffer = buffer;
-              cachedAudioKey = key;
+            const firstKey = `${voice}::${chunks[0]}`;
+            if (!cacheIt || !ttsChunkCache.has(firstKey)) {
+              setVoiceUI('loading', '⏳ جاري تجهيز صوت مديرة المكتب...');
             }
-            playDecodedBuffer(ctx, buffer, reqId);
+
+            let currentPromise = fetchTtsChunkBuffer(ctx, chunks[0], voice, cacheIt);
+
+            for (let i = 0; i < chunks.length; i++) {
+              currentIdx = i;
+              const buffer = await currentPromise;
+              if (reqId !== speechReqCounter) return;
+
+              // تحميل الجملة التالية في الخلفية بالتوازي أثناء نطق الجملة الحالية
+              let nextPromise = null;
+              if (i + 1 < chunks.length) {
+                nextPromise = fetchTtsChunkBuffer(ctx, chunks[i + 1], voice, cacheIt)
+                  .catch(err => ({ __ttsError: err }));
+              }
+
+              await playBufferAndWait(ctx, buffer, reqId);
+              if (reqId !== speechReqCounter) return;
+
+              if (nextPromise) {
+                setVoiceUI('loading', '⏳ متابعة النطق...');
+                const nextRes = await nextPromise;
+                if (reqId !== speechReqCounter) return;
+                if (nextRes && nextRes.__ttsError) {
+                  currentIdx = i + 1;
+                  throw nextRes.__ttsError;
+                }
+                currentPromise = Promise.resolve(nextRes);
+              }
+            }
+
+            if (reqId === speechReqCounter) {
+              setVoiceUI('idle');
+            }
             return;
           } catch (err) {
             if (reqId !== speechReqCounter) return;
-            console.error('Gemini TTS Error:', err);
+            console.error('Gemini TTS Pipeline Error:', err);
             showToast('تعذر الصوت الذكي (' + (err.message || 'خطأ اتصال') + ')، تم التحويل للاحتياطي', 'amber');
-            fallbackBrowserSpeech(clean, reqId);
+            const remainingText = chunks.slice(currentIdx).join(' ');
+            fallbackBrowserSpeech(remainingText || clean, reqId);
             return;
           }
         }
@@ -1809,15 +1922,6 @@
       }
 
       function replayLastVoice() {
-        const ctx = unlockAudio();
-        const clean = cleanSpeechText(state.lastReply);
-        const key = `${cfg.voiceName}::${clean}`;
-        if (cachedAudioBuffer && cachedAudioKey === key && ctx) {
-          stopAllAudio();
-          const reqId = ++speechReqCounter;
-          playDecodedBuffer(ctx, cachedAudioBuffer, reqId);
-          return;
-        }
         speakText(state.lastReply, { force: true, cacheIt: true });
       }
 
@@ -1891,7 +1995,7 @@
         }
       }
 
-      async function refreshState(notify = false) {
+      async function refreshState(notify = false, forceRefresh = false) {
         const icon = document.getElementById('refreshIcon');
         icon.classList.add('spin');
 
@@ -1905,7 +2009,7 @@
         }
 
         try {
-          const data = await callBackend({ action: 'getState' });
+          const data = await callBackend({ action: 'getState', forceRefresh: !!(forceRefresh || notify) });
           state.connected = true;
           if (Array.isArray(data.agents) && data.agents.length) {
             state.agents = mergeAgents(data.agents);
@@ -2430,7 +2534,7 @@
 
         btn.disabled = true;
         btn.textContent = '⏳ جاري الاختبار والمزامنة...';
-        const ok = await refreshState(false);
+        const ok = await refreshState(false, true);
         btn.disabled = false;
         btn.textContent = '💾 حفظ واختبار الاتصال';
 
