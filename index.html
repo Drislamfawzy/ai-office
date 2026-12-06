@@ -1112,6 +1112,29 @@
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
+    /* Mobile Overflow Fix for Chief Hub & Command Bar */
+    .chief-hub,
+    .chief-grid > *,
+    .speech-bubble,
+    .command-dock {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .speech-text {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .chief-hub { padding: 0.75rem; }
+      .speech-bubble { padding: 0.75rem; }
+      .command-dock { padding: 0.55rem; }
+      .command-row { gap: 0.4rem; }
+      .mic-btn { width: 42px; height: 42px; font-size: 1.1rem; }
+      .command-input { height: 42px; padding: 0 0.65rem; font-size: 0.82rem; }
+      .send-btn { height: 42px; padding: 0 0.75rem; font-size: 0.8rem; }
+    }
   </style>
 </head>
 <body>
