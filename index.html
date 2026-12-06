@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>المكتب الافتراضي الذكي | AI Virtual Office</title>
+  <title>المكتب الافتراضي الذكي - د. إسلام فوزي | AI Virtual Office v3</title>
 
   <!-- Arabic Fonts: Cairo & Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -284,12 +284,26 @@
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <h1 class="text-sm sm:text-lg font-black text-white tracking-tight truncate">المكتب الافتراضي الذكي</h1>
+              <h1 class="text-sm sm:text-lg font-black text-white tracking-tight truncate">المكتب الافتراضي الذكي - د. إسلام فوزي</h1>
               <span id="headerConnBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/35 shrink-0">
                 ● تجريبي
               </span>
             </div>
-            <p class="text-[11px] text-slate-400 truncate hidden md:block">غرفة القيادة التفاعلية — المصنع • التجاري • المالي • عُمان • الدكتوراه والسفر</p>
+            <!-- Live System Connection Status Strip -->
+            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <span id="pill-sys-factory" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800/90 text-slate-400 border border-slate-700">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                المصنع (EIPI)
+              </span>
+              <span id="pill-sys-oman" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800/90 text-slate-400 border border-slate-700">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                عُمان (السيف الزاهر)
+              </span>
+              <span id="pill-sys-treasury" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800/90 text-slate-400 border border-slate-700">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                الخزانة والشيكات
+              </span>
+            </div>
           </div>
         </div>
 
@@ -297,11 +311,12 @@
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button onclick="triggerQuickReport()" class="btn-tactile h-10 px-3 sm:px-3.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 border border-indigo-400/50 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer">
             <span>📊</span>
-            <span>تقرير سريع</span>
+            <span>تقرير الموقف الشامل</span>
           </button>
 
-          <button id="refreshBtn" onclick="syncState(true)" title="تحديث البيانات" class="btn-tactile w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 flex items-center justify-center text-base cursor-pointer">
+          <button id="refreshBtn" onclick="syncState(true)" title="تحديث البيانات" class="btn-tactile h-10 px-2.5 sm:px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 flex items-center justify-center gap-1 text-xs sm:text-sm font-bold text-slate-100 cursor-pointer">
             <span id="refreshIcon">🔄</span>
+            <span class="hidden md:inline">تحديث</span>
           </button>
 
           <button onclick="openSettingsModal()" title="الإعدادات" class="btn-tactile h-10 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-slate-100 cursor-pointer">
@@ -311,42 +326,56 @@
         </div>
       </div>
 
-      <!-- 4 Live Stat KPI Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
-        <!-- 1. Preform 29g -->
+      <!-- 5 Live Stat KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+        <!-- 1. Preform 29g + Compressor & OEE -->
         <div class="rounded-xl bg-gradient-to-l from-orange-500/20 via-slate-900/95 to-slate-900/95 border border-orange-400/35 px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
-          <div class="min-w-0">
+          <div class="min-w-0 space-y-0.5">
             <p class="text-[11px] text-orange-200/90 font-bold truncate">بريفورم 29 جم</p>
-            <p id="kpi-preform29" class="text-sm sm:text-lg font-black text-white leading-tight truncate">--</p>
+            <p id="kpi-preform29" class="text-sm sm:text-base font-black text-white leading-tight truncate">--</p>
+            <p id="kpi-sub-factory" class="text-[10px] font-bold text-orange-300/90 truncate">-- س كمبريسور • OEE --%</p>
           </div>
-          <div class="w-9 h-9 rounded-lg bg-orange-500/15 border border-orange-400/30 flex items-center justify-center text-lg shrink-0">🧪</div>
+          <div class="w-8 h-8 rounded-lg bg-orange-500/15 border border-orange-400/30 flex items-center justify-center text-base shrink-0">🧪</div>
         </div>
 
-        <!-- 2. 1L Bottles -->
+        <!-- 2. 1L Bottles + Low Stock Warning -->
         <div class="rounded-xl bg-gradient-to-l from-sky-500/20 via-slate-900/95 to-slate-900/95 border border-sky-400/35 px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
-          <div class="min-w-0">
-            <p class="text-[11px] text-sky-200/90 font-bold truncate">عبوات اللتر</p>
-            <p id="kpi-bottles1L" class="text-sm sm:text-lg font-black text-white leading-tight truncate">--</p>
+          <div class="min-w-0 space-y-0.5">
+            <p class="text-[11px] text-sky-200/90 font-bold truncate">عبوات 1 لتر</p>
+            <p id="kpi-bottles1L" class="text-sm sm:text-base font-black text-white leading-tight truncate">--</p>
+            <p id="kpi-sub-lowstock" class="text-[10px] font-bold text-slate-400 truncate">المخزون مستقر</p>
           </div>
-          <div class="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-lg shrink-0">🧴</div>
+          <div class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-base shrink-0">🧴</div>
         </div>
 
-        <!-- 3. Oman Due -->
+        <!-- 3. Oman Due + Open Invoices -->
         <div class="rounded-xl bg-gradient-to-l from-teal-500/20 via-slate-900/95 to-slate-900/95 border border-teal-400/35 px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
-          <div class="min-w-0">
+          <div class="min-w-0 space-y-0.5">
             <p class="text-[11px] text-teal-200/90 font-bold truncate">مستحق عُمان</p>
-            <p id="kpi-omanDue" class="text-sm sm:text-lg font-black text-white leading-tight truncate">--</p>
+            <p id="kpi-omanDue" class="text-sm sm:text-base font-black text-white leading-tight truncate">-- ر.ع</p>
+            <p id="kpi-sub-oman" class="text-[10px] font-bold text-teal-300/90 truncate">0 فواتير مفتوحة</p>
           </div>
-          <div class="w-9 h-9 rounded-lg bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-lg shrink-0">🇴🇲</div>
+          <div class="w-8 h-8 rounded-lg bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-base shrink-0">🇴🇲</div>
         </div>
 
-        <!-- 4. PhD Countdown -->
-        <div class="rounded-xl bg-gradient-to-l from-amber-500/20 via-slate-900/95 to-slate-900/95 border border-amber-400/35 px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
-          <div class="min-w-0">
-            <p class="text-[11px] text-amber-200/90 font-bold truncate">مقابلة الدكتوراه</p>
-            <p id="kpi-phdDaysLeft" class="text-sm sm:text-lg font-black text-white leading-tight truncate">-- يوم</p>
+        <!-- 4. Treasury Liquidity + Health Score -->
+        <div class="rounded-xl bg-gradient-to-l from-emerald-500/20 via-slate-900/95 to-slate-900/95 border border-emerald-400/35 px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
+          <div class="min-w-0 space-y-0.5">
+            <p class="text-[11px] text-emerald-200/90 font-bold truncate">سيولة الخزانة</p>
+            <p id="kpi-totalLiquidity" class="text-sm sm:text-base font-black text-white leading-tight truncate">-- ج.م</p>
+            <span id="kpi-sub-treasury" class="inline-block px-1.5 py-0.2 rounded text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 truncate">صحة --/100</span>
           </div>
-          <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-lg shrink-0">🎓</div>
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-base shrink-0">🏦</div>
+        </div>
+
+        <!-- 5. PhD Countdown -->
+        <div class="col-span-2 sm:col-span-1 rounded-xl bg-gradient-to-l from-amber-500/20 via-slate-900/95 to-slate-900/95 border border-amber-400/35 px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
+          <div class="min-w-0 space-y-0.5">
+            <p class="text-[11px] text-amber-200/90 font-bold truncate">مقابلة الدكتوراه</p>
+            <p id="kpi-phdDaysLeft" class="text-sm sm:text-base font-black text-white leading-tight truncate">-- يوم</p>
+            <p class="text-[10px] font-bold text-amber-300/80 truncate">العد التنازلي</p>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-base shrink-0">🎓</div>
         </div>
       </div>
     </div>
@@ -417,7 +446,7 @@
                     <span>إعادة الاستماع</span>
                   </button>
                   <button id="stopAudioBtn" onclick="stopAllAudio()" class="hidden btn-tactile px-2.5 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/50 text-xs font-extrabold text-rose-100 flex items-center gap-1 cursor-pointer">
-                    <span>⏹</span>
+                    <span>⏹️</span>
                     <span>إيقاف</span>
                   </button>
                 </div>
@@ -461,13 +490,19 @@
               <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <button onclick="triggerQuickReport()" class="px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/30 border border-indigo-400/35 text-[11px] font-bold text-indigo-200 transition cursor-pointer">
-                    📊 تقرير سريع
+                    📊 تقرير الموقف الشامل
                   </button>
-                  <button onclick="sendQuickCommand('إيه المهام العاجلة النهاردة؟')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/35 text-[11px] font-bold text-rose-200 transition cursor-pointer">
-                    🔴 المهام العاجلة
+                  <button onclick="sendQuickCommand('إيه نواقص المصنع وقطع الغيار وحالة الكمبريسور؟')" class="px-2.5 py-1 rounded-lg bg-orange-500/15 hover:bg-orange-500/30 border border-orange-400/35 text-[11px] font-bold text-orange-200 transition cursor-pointer">
+                    🏭 نواقص المصنع وقطع الغيار
                   </button>
-                  <button onclick="fillSampleOrder()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-slate-300 transition cursor-pointer">
-                    ✨ تجربة توزيع مهام
+                  <button onclick="sendQuickCommand('إيه موقف سيولة الخزانة والبنوك وصندوق MTF والشيكات؟')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/35 text-[11px] font-bold text-emerald-200 transition cursor-pointer">
+                    🏦 موقف سيولة الخزانة
+                  </button>
+                  <button onclick="sendQuickCommand('إيه متأخرات عُمان والفواتير المفتوحة وأرصدة الشركاء؟')" class="px-2.5 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-500/30 border border-teal-400/35 text-[11px] font-bold text-teal-200 transition cursor-pointer">
+                    🇴🇲 متأخرات عُمان
+                  </button>
+                  <button onclick="sendQuickCommand('عرفيني على الفريق ومهام كل واحد باختصار')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-slate-200 transition cursor-pointer">
+                    👥 عرفيني على الفريق
                   </button>
                 </div>
                 <span id="micStatusLabel" class="text-[11px] font-semibold text-slate-400">اضغط المايك للتحدث بالعامية</span>
@@ -665,7 +700,7 @@
 
           <div class="flex flex-col sm:flex-row gap-2 pt-1">
             <button id="saveSettingsBtn" onclick="saveAndTestConnection()" class="btn-tactile flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-l from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-xs sm:text-sm font-black cursor-pointer">
-              💾 حفظ واختبار الاتصال
+              🔌 حفظ واختبار الاتصال
             </button>
             <button onclick="resetToDemoMode()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-bold cursor-pointer">
               وضع التجربة
@@ -686,9 +721,9 @@
             <select id="inpAiVoice" onchange="onVoiceSettingChanged()" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 text-xs sm:text-sm font-bold text-white focus:outline-none cursor-pointer">
               <option value="Vindemiatrix">Vindemiatrix — ناعم وهادئ (الأقرب لصوت مريم)</option>
               <option value="Aoede">Aoede — دافئ وسلس</option>
-              <option value="Sulafat">Sulafat — واثق ودافئ</option>
-              <option value="Leda">Leda — شبابي وواضح</option>
               <option value="Kore">Kore — رسمي وحازم</option>
+              <option value="Leda">Leda — شبابي وواضح</option>
+              <option value="Zephyr">Zephyr — مشرق ومتوازن</option>
             </select>
           </div>
 
@@ -784,12 +819,36 @@
     // Persisted User Settings
     const appConfig = {
       apiUrl: localStorage.getItem('office_api_url') || '',
-      pin: localStorage.getItem('office_pin') || '1234',
+      pin: localStorage.getItem('office_pin') || '1397',
       factoryErpUrl: localStorage.getItem('factory_erp_url') || '',
       omanErpUrl: localStorage.getItem('oman_erp_url') || '',
       aiVoice: localStorage.getItem('office_ai_voice') || 'Vindemiatrix',
       voiceSpeed: parseFloat(localStorage.getItem('office_voice_speed') || '1.05') || 1.05,
       autoSpeak: localStorage.getItem('office_auto_speak') !== 'false'
+    };
+
+    // Runtime Application State
+    let appState = {
+      connected: false,
+      agents: JSON.parse(JSON.stringify(DEFAULT_AGENTS)),
+      tasks: [],
+      travel: [],
+      phd: [],
+      kpis: {
+        preform29: 325000,
+        bottles1L: 104580,
+        compressorHours: 637,
+        oee: 37.7,
+        lowStockCount: 8,
+        omanDue: 281.8,
+        omanOpenInvoices: 3,
+        totalLiquidity: 7190360,
+        treasuryHealth: 85,
+        treasuryStatus: 'safe',
+        phdDaysLeft: computeDefaultPhdDays(),
+        sources: { factory: false, oman: false, treasury: false }
+      },
+      lastChiefReply: 'أهلاً بك يا دكتور إسلام، المكتب جاهز والأنظمة الثلاثة مربوطة وتحت السيطرة. اضغط تقرير الموقف الشامل أو تحدث بالمايك في أي وقت.'
     };
 
     // Runtime Application State
@@ -1145,7 +1204,7 @@
       const response = await fetch(appConfig.apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ pin: appConfig.pin || '1234', ...payload })
+        body: JSON.stringify({ pin: appConfig.pin || '1397', ...payload })
       });
 
       const rawText = await response.text();
@@ -1184,10 +1243,10 @@
         appState.phd = Array.isArray(data.phd) ? data.phd : [];
         if (data.kpis) {
           appState.kpis = {
-            preform29: data.kpis.preform29 ?? '--',
-            bottles1L: data.kpis.bottles1L ?? '--',
-            omanDue: data.kpis.omanDue ?? '--',
-            phdDaysLeft: data.kpis.phdDaysLeft ?? computeDefaultPhdDays()
+            ...appState.kpis,
+            ...data.kpis,
+            phdDaysLeft: data.kpis.phdDaysLeft ?? computeDefaultPhdDays(),
+            sources: data.kpis.sources || { factory: false, oman: false, treasury: false }
           };
         }
         renderAll();
@@ -1526,6 +1585,68 @@
           modalBadge.textContent = 'تجريبي';
         }
       }
+
+      const src = appState.kpis.sources || {};
+      updateSourcePill('pill-sys-factory', 'المصنع (EIPI)', !!src.factory);
+      updateSourcePill('pill-sys-oman', 'عُمان (السيف الزاهر)', !!src.oman);
+      updateSourcePill('pill-sys-treasury', 'الخزانة والشيكات', !!src.treasury);
+    }
+
+    function updateSourcePill(elId, label, isOnline) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (isOnline) {
+        el.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/40';
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>${label}`;
+      } else {
+        el.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800/90 text-slate-400 border border-slate-700';
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>${label}`;
+      }
+    }
+
+    function formatArNum(val) {
+      if (val === null || val === undefined || val === '--' || val === '') return '--';
+      const num = Number(val);
+      if (isNaN(num)) return String(val);
+      return num.toLocaleString('ar-EG');
+    }
+
+    function renderKPIs() {
+      const k = appState.kpis;
+      document.getElementById('kpi-preform29').textContent = formatArNum(k.preform29);
+      const compTxt = k.compressorHours != null ? `${formatArNum(k.compressorHours)} س كمبريسور` : '-- س كمبريسور';
+      const oeeTxt = k.oee != null ? `OEE ${formatArNum(k.oee)}%` : 'OEE --%';
+      document.getElementById('kpi-sub-factory').textContent = `${compTxt} • ${oeeTxt}`;
+
+      document.getElementById('kpi-bottles1L').textContent = formatArNum(k.bottles1L);
+      const lowEl = document.getElementById('kpi-sub-lowstock');
+      const lowCount = Number(k.lowStockCount) || 0;
+      if (lowCount > 0) {
+        lowEl.className = 'text-[10px] font-extrabold text-amber-300 truncate';
+        lowEl.textContent = `⚠️ ${formatArNum(lowCount)} تحت حد الطلب`;
+      } else {
+        lowEl.className = 'text-[10px] font-bold text-emerald-300/90 truncate';
+        lowEl.textContent = '✓ المخزون آمن';
+      }
+
+      const omanVal = formatArNum(k.omanDue);
+      document.getElementById('kpi-omanDue').textContent = omanVal === '--' ? '-- ر.ع' : `${omanVal} ر.ع`;
+      document.getElementById('kpi-sub-oman').textContent = `${formatArNum(k.omanOpenInvoices || 0)} فواتير مفتوحة`;
+
+      const liqVal = formatArNum(k.totalLiquidity);
+      document.getElementById('kpi-totalLiquidity').textContent = liqVal === '--' ? '-- ج.م' : `${liqVal} ج.م`;
+      const healthEl = document.getElementById('kpi-sub-treasury');
+      const hScore = k.treasuryHealth != null ? formatArNum(k.treasuryHealth) : '--';
+      healthEl.textContent = `صحة ${hScore}/100`;
+      if (k.treasuryStatus === 'danger') {
+        healthEl.className = 'inline-block px-1.5 py-0.2 rounded text-[10px] font-extrabold bg-red-500/25 text-red-300 border border-red-400/40 truncate';
+      } else if (k.treasuryStatus === 'warning') {
+        healthEl.className = 'inline-block px-1.5 py-0.2 rounded text-[10px] font-extrabold bg-amber-500/25 text-amber-300 border border-amber-400/40 truncate';
+      } else {
+        healthEl.className = 'inline-block px-1.5 py-0.2 rounded text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 truncate';
+      }
+
+      document.getElementById('kpi-phdDaysLeft').textContent = `${formatArNum(k.phdDaysLeft)} يوم`;
     }
 
     function renderKPIs() {
@@ -1686,7 +1807,7 @@
     // =========================================================================
     function triggerQuickReport() {
       unlockAudioContext();
-      sendQuickCommand('اعطيني تقرير سريع بالمؤشرات الحالية والمهام العاجلة');
+      sendQuickCommand('اعطيني تقرير الموقف الشامل للمصنع وعُمان والخزانة والمهام العاجلة');
     }
 
     function sendQuickCommand(text) {
@@ -2250,7 +2371,7 @@
       unlockAudioContext();
 
       const apiUrl = document.getElementById('inpApiUrl').value.trim();
-      const pin = document.getElementById('inpPin').value.trim() || '1234';
+      const pin = document.getElementById('inpPin').value.trim() || '1397';
       const fUrl = document.getElementById('inpFactoryUrl').value.trim();
       const oUrl = document.getElementById('inpOmanUrl').value.trim();
       const fb = document.getElementById('settingsFeedback');
@@ -2284,11 +2405,12 @@
 
       const ok = await syncState(false);
       btn.disabled = false;
-      btn.textContent = '💾 حفظ واختبار الاتصال';
+      btn.textContent = '🔌 حفظ واختبار الاتصال';
 
       if (ok) {
+        const s = appState.kpis.sources || {};
         fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-200 border border-emerald-400/40';
-        fb.textContent = '✅ تم الاتصال بنجاح ومزامنة المكتب مع Google Sheets.';
+        fb.textContent = `✅ تم الاتصال! المصنع: ${s.factory ? 'متصل' : 'غير مربوط'} | عُمان: ${s.oman ? 'متصل' : 'غير مربوط'} | الخزانة: ${s.treasury ? 'متصل' : 'غير مربوط'}`;
         fb.classList.remove('hidden');
       } else {
         fb.className = 'p-3 rounded-xl text-xs font-bold bg-red-500/15 text-red-200 border border-red-400/40';
