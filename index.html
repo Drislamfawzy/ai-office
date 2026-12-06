@@ -1723,56 +1723,24 @@
       // تقسيم النص لجمل قصيرة متتابعة بدون كسر الأرقام العشرية (Sentence Pipeline)
       function splitIntoSpeechChunks(clean) {
         if (!clean) return [];
-        // حماية الفاصلة العشرية مثل 37.7 أو 281.8
+        const FIRST_CHUNK_MAX = 65;
+        if (clean.length <= FIRST_CHUNK_MAX) return [clean];
+
         const protectedText = clean.replace(/(\d)\.(\d)/g, '$1__DEC__$2');
-        const rawParts = protectedText.split(/([.؟!؛\n]+)/);
-        const sentences = [];
+        let cutIdx = -1;
 
-        for (let i = 0; i < rawParts.length; i += 2) {
-          const body = (rawParts[i] || '').trim();
-          const punct = (rawParts[i + 1] || '').trim();
-          const combined = (body + (punct && punct !== '\n' ? punct : '')).replace(/__DEC__/g, '.').trim();
-          if (combined) sentences.push(combined);
+        const punctMatch = protectedText.slice(25, FIRST_CHUNK_MAX + 15).match(/[.!؟،\n]/);
+        if (punctMatch && punctMatch.index !== undefined) {
+          cutIdx = 25 + punctMatch.index + 1;
+        } else {
+          cutIdx = protectedText.lastIndexOf(' ', FIRST_CHUNK_MAX);
+          if (cutIdx < 20) cutIdx = FIRST_CHUNK_MAX;
         }
 
-        if (!sentences.length) return [clean];
+        const first = protectedText.slice(0, cutIdx).replace(/__DEC__/g, '.').trim();
+        const second = protectedText.slice(cutIdx).replace(/__DEC__/g, '.').trim();
 
-        // تقسيم الجمل الطويلة جداً عند الفاصلة العربية لتبدأ أول جملة بسرعة
-        const refined = [];
-        sentences.forEach(s => {
-          if (s.length > 130 && s.indexOf('،') > 20) {
-            const sub = s.split('،').map(p => p.trim()).filter(Boolean);
-            let acc = '';
-            sub.forEach((part, idx) => {
-              const piece = idx < sub.length - 1 ? part + '،' : part;
-              if (!acc) {
-                acc = piece;
-              } else if ((acc.length + piece.length) <= 95) {
-                acc += ' ' + piece;
-              } else {
-                refined.push(acc);
-                acc = piece;
-              }
-            });
-            if (acc) refined.push(acc);
-          } else {
-            refined.push(s);
-          }
-        });
-
-        // دمج الجمل القصيرة جداً مع المجاورة وتثبيت الحد الأقصى عند 4 مقاطع حمايةً للسرعة والكوتة
-        const merged = [];
-        for (let i = 0; i < refined.length; i++) {
-          const cur = refined[i];
-          if (merged.length > 0 && cur.length < 22) {
-            merged[merged.length - 1] += ' ' + cur;
-          } else if (merged.length >= 4) {
-            merged[merged.length - 1] += ' ' + cur;
-          } else {
-            merged.push(cur);
-          }
-        }
-        return merged;
+        return second ? [first, second] : [first];
       }
 
       async function fetchTtsChunkBuffer(ctx, chunkText, voice, cacheIt) {
