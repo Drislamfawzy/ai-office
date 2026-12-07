@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>المكتب الافتراضي الذكي - د. إسلام فوزي | AI Virtual Office v3</title>
+  <title>المكتب الافتراضي الذكي - د. إسلام فوزي | AI Virtual Office v4.1</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,15 +48,9 @@
       line-height: 1.5;
     }
 
-    body {
-      padding-bottom: calc(2rem + var(--safe-bottom));
-    }
+    body { padding-bottom: calc(2rem + var(--safe-bottom)); }
+    button, input, select, textarea { font-family: inherit; }
 
-    button, input, select {
-      font-family: inherit;
-    }
-
-    /* Demo Banner */
     .demo-banner {
       display: none;
       background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(234, 88, 12, 0.22), rgba(245, 158, 11, 0.18));
@@ -74,7 +68,6 @@
       gap: 0.5rem;
     }
 
-    /* Sticky Executive Header */
     .top-header {
       position: sticky;
       top: 0;
@@ -86,11 +79,7 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    .container {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 0.75rem 1rem;
-    }
+    .container { max-width: 1440px; margin: 0 auto; padding: 0.75rem 1rem; }
 
     .header-top-row {
       display: flex;
@@ -101,1051 +90,287 @@
       margin-bottom: 0.75rem;
     }
 
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      min-width: 0;
-    }
-
+    .brand-box { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
     .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+      width: 44px; height: 44px; border-radius: 14px;
       background: linear-gradient(135deg, #fbbf24, #f97316, #f43f5e);
       border: 2px solid rgba(254, 243, 199, 0.65);
-      color: #090d16;
-      font-weight: 900;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      color: #090d16; font-weight: 900; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       box-shadow: 0 6px 18px rgba(249, 115, 22, 0.3);
     }
 
-    .brand-title-wrap {
-      min-width: 0;
-    }
-
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-    }
-
-    @media (min-width: 640px) {
-      .brand-title { font-size: 1.22rem; }
-    }
+    .brand-title-wrap { min-width: 0; }
+    .brand-title-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .brand-title { margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffffff; }
+    @media (min-width: 640px) { .brand-title { font-size: 1.22rem; } }
 
     .conn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.15rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.15rem 0.6rem; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 800;
+      background: rgba(245, 158, 11, 0.16); color: #fcd34d;
       border: 1px solid rgba(251, 191, 36, 0.4);
     }
     .conn-pill.is-live {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
       border-color: rgba(52, 211, 153, 0.45);
     }
 
-    /* 3 External Systems Status Strip */
-    .systems-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-      margin-top: 0.3rem;
-    }
-
+    .systems-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.3rem; }
     .sys-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.18rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(30, 41, 59, 0.9);
-      color: #cbd5e1;
-      border: 1px solid rgba(71, 85, 105, 0.7);
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-    .sys-pill:hover {
-      transform: translateY(-1px);
-      border-color: #94a3b8;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.18rem 0.65rem; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700;
+      background: rgba(30, 41, 59, 0.9); color: #cbd5e1;
+      border: 1px solid rgba(71, 85, 105, 0.7); cursor: pointer;
     }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #64748b;
-      display: inline-block;
-      transition: background 0.25s ease, box-shadow 0.25s ease;
-    }
-    .status-dot.online {
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981, 0 0 14px rgba(16, 185, 129, 0.6);
-      animation: dotPulse 2s infinite;
-    }
-    .status-dot.offline {
-      background: #ef4444;
-      box-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
-    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; display: inline-block; }
+    .status-dot.online { background: #10b981; box-shadow: 0 0 8px #10b981; animation: dotPulse 2s infinite; }
+    .status-dot.offline { background: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.5); }
+    @keyframes dotPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.65; transform: scale(1.2); } }
 
-    @keyframes dotPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.65; transform: scale(1.2); }
-    }
-
-    /* Header Action Buttons */
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      height: 40px;
-      padding: 0 0.9rem;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      height: 40px; padding: 0 0.9rem; border-radius: 12px;
+      font-size: 0.82rem; font-weight: 800;
       border: 1px solid rgba(148, 163, 184, 0.3);
-      background: #1e293b;
-      color: #f8fafc;
-      cursor: pointer;
+      background: #1e293b; color: #f8fafc; cursor: pointer;
       box-shadow: 0 3px 0 rgba(2, 6, 23, 0.65);
-      transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.12s ease;
-      user-select: none;
+      transition: transform 0.12s ease, background 0.2s ease;
     }
     .btn:hover { background: #293548; }
-    .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(2, 6, 23, 0.65); }
+    .btn:active { transform: translateY(2px); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #7c3aed); border-color: rgba(165, 180, 252, 0.45); color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #059669, #0d9488); border-color: rgba(110, 231, 183, 0.45); color: #fff; }
+    .btn-amber { background: #f59e0b; border-color: #fde68a; color: #090d16; height: 32px; padding: 0 0.7rem; font-size: 0.76rem; }
+    .btn-danger { background: rgba(244, 63, 94, 0.22); border-color: rgba(251, 113, 133, 0.5); color: #fecdd3; height: 34px; padding: 0 0.7rem; font-size: 0.76rem; }
+    .btn-sm { height: 34px; padding: 0 0.75rem; font-size: 0.76rem; }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      border-color: rgba(165, 180, 252, 0.45);
-      color: #ffffff;
-    }
-    .btn-primary:hover { background: linear-gradient(135deg, #4338ca, #6d28d9); }
-
-    .btn-emerald {
-      background: linear-gradient(135deg, #059669, #0d9488);
-      border-color: rgba(110, 231, 183, 0.45);
-      color: #ffffff;
-    }
-    .btn-emerald:hover { background: linear-gradient(135deg, #047857, #0f766e); }
-
-    .btn-amber {
-      background: #f59e0b;
-      border-color: #fde68a;
-      color: #090d16;
-      height: 30px;
-      padding: 0 0.7rem;
-      font-size: 0.76rem;
-    }
-
-    .btn-danger {
-      background: rgba(244, 63, 94, 0.22);
-      border-color: rgba(251, 113, 133, 0.5);
-      color: #fecdd3;
-      height: 34px;
-      padding: 0 0.7rem;
-      font-size: 0.76rem;
-    }
-
-    .btn-sm {
-      height: 34px;
-      padding: 0 0.75rem;
-      font-size: 0.76rem;
-    }
-
-    /* 5 Live KPI Cards Bar */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.55rem;
-    }
-    @media (min-width: 768px) {
-      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (min-width: 1100px) {
-      .kpi-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1100px) { .kpi-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
     .kpi-card {
       background: linear-gradient(145deg, rgba(28, 40, 69, 0.95), rgba(15, 23, 42, 0.98));
-      border: 1.5px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 0.6rem 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      cursor: pointer;
-      text-align: right;
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .kpi-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.35);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      border: 1.5px solid var(--border-subtle); border-radius: 14px; padding: 0.6rem 0.8rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      cursor: pointer; text-align: right;
     }
     .kpi-card.kpi-factory { border-color: rgba(20, 184, 166, 0.4); }
     .kpi-card.kpi-bottles { border-color: rgba(16, 185, 129, 0.4); }
     .kpi-card.kpi-oman { border-color: rgba(245, 158, 11, 0.4); }
     .kpi-card.kpi-treasury { border-color: rgba(59, 130, 246, 0.45); }
     .kpi-card.kpi-phd { border-color: rgba(244, 63, 94, 0.4); grid-column: span 2; }
-    @media (min-width: 768px) {
-      .kpi-card.kpi-phd { grid-column: span 1; }
-    }
+    @media (min-width: 768px) { .kpi-card.kpi-phd { grid-column: span 1; } }
 
     .kpi-info { min-width: 0; flex: 1; }
-    .kpi-label {
-      margin: 0;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .kpi-val {
-      margin: 0.1rem 0;
-      font-size: 1rem;
-      font-weight: 900;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .kpi-sub {
-      margin: 0;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #93c5fd;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .kpi-label { margin: 0; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    .kpi-val { margin: 0.1rem 0; font-size: 1rem; font-weight: 900; color: #ffffff; }
+    .kpi-sub { margin: 0; font-size: 0.68rem; font-weight: 700; color: #93c5fd; }
     .kpi-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0;
     }
 
-    /* Open-Plan Cartoon / Pixel-Art Office Floor */
-    .office-main {
-      max-width: 1440px;
-      margin: 1rem auto 0;
-      padding: 0 0.75rem;
-    }
-
+    .office-main { max-width: 1440px; margin: 1rem auto 0; padding: 0 0.75rem; }
     .pixel-office-floor {
       background-color: #131c33;
       background-image:
         radial-gradient(circle at 50% 4%, rgba(99, 102, 241, 0.18) 0%, transparent 42%),
-        linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.025) 75%),
-        linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.025) 75%),
         linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
         linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 48px 48px, 48px 48px, 24px 24px, 24px 24px;
-      background-position: 0 0, 0 0, 24px 24px, 0 0, 0 0;
-      border: 3px solid rgba(51, 65, 85, 0.9);
-      border-radius: 26px;
-      padding: 1rem;
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      border: 3px solid rgba(51, 65, 85, 0.9); border-radius: 26px; padding: 1rem;
       box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55), 0 20px 45px rgba(0, 0, 0, 0.65);
     }
-    @media (min-width: 640px) {
-      .pixel-office-floor { padding: 1.35rem; }
-    }
 
-    /* Chief of Staff Command Hub */
     .chief-hub {
       background: linear-gradient(160deg, rgba(49, 46, 129, 0.45), rgba(15, 23, 42, 0.95));
-      border: 2px solid rgba(129, 140, 248, 0.45);
-      border-radius: 22px;
-      padding: 1rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 8px 0 rgba(2, 6, 23, 0.55);
+      border: 2px solid rgba(129, 140, 248, 0.45); border-radius: 22px;
+      padding: 1rem; margin-bottom: 1.25rem;
     }
-    @media (min-width: 640px) {
-      .chief-hub { padding: 1.25rem; }
-    }
+    .chief-hub-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.9rem; }
+    .room-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.32rem 0.85rem; border-radius: 12px; font-size: 0.84rem; font-weight: 900; }
+    .voice-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 10px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.35); color: #6ee7b7; font-size: 0.72rem; font-weight: 700; }
 
-    .chief-hub-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.9rem;
-    }
+    .chief-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: center; }
+    @media (min-width: 960px) { .chief-grid { grid-template-columns: 230px 1fr; } }
 
-    .room-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.32rem 0.85rem;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 900;
-    }
+    .chief-avatar-box { position: relative; max-width: 230px; margin: 0 auto; width: 100%; }
+    .sound-ring { position: absolute; inset: -7px; border-radius: 22px; pointer-events: none; opacity: 0; }
+    .chief-avatar-box.is-speaking .sound-ring-1 { border: 2.5px solid rgba(52, 211, 153, 0.85); animation: wavePulse 1.3s ease-out infinite; }
+    .chief-avatar-box.is-loading .sound-ring-1 { border: 2.5px dashed rgba(251, 191, 36, 0.85); animation: wavePulse 1.4s ease-out infinite; }
+    @keyframes wavePulse { 0% { transform: scale(0.96); opacity: 0.95; } 100% { transform: scale(1.12); opacity: 0; } }
 
-    .voice-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 10px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #6ee7b7;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-
-    .chief-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      align-items: center;
-    }
-    @media (min-width: 960px) {
-      .chief-grid { grid-template-columns: 230px 1fr; }
-    }
-
-    .chief-avatar-box {
-      position: relative;
-      max-width: 230px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .sound-ring {
-      position: absolute;
-      inset: -7px;
-      border-radius: 22px;
-      pointer-events: none;
-      opacity: 0;
-    }
-    .chief-avatar-box.is-speaking .sound-ring-1 {
-      border: 2.5px solid rgba(52, 211, 153, 0.85);
-      animation: wavePulse 1.3s ease-out infinite;
-    }
-    .chief-avatar-box.is-speaking .sound-ring-2 {
-      border: 2.5px solid rgba(99, 102, 241, 0.75);
-      animation: wavePulse 1.3s ease-out 0.45s infinite;
-    }
-    .chief-avatar-box.is-loading .sound-ring-1 {
-      border: 2.5px dashed rgba(251, 191, 36, 0.85);
-      animation: wavePulse 1.4s ease-out infinite;
-    }
-
-    @keyframes wavePulse {
-      0% { transform: scale(0.96); opacity: 0.95; }
-      100% { transform: scale(1.12); opacity: 0; }
-    }
-
-    /* Speech Bubble */
     .speech-bubble {
-      background: rgba(15, 23, 42, 0.96);
-      border: 2px solid rgba(129, 140, 248, 0.45);
-      border-radius: 18px;
-      padding: 0.95rem 1.1rem;
-      margin-bottom: 0.75rem;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      background: rgba(15, 23, 42, 0.96); border: 2px solid rgba(129, 140, 248, 0.45);
+      border-radius: 18px; padding: 0.95rem 1.1rem; margin-bottom: 0.75rem;
     }
-
-    .speech-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .speech-author {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.84rem;
-      font-weight: 900;
-      color: #c7d2fe;
-    }
-
-    .voice-pill {
-      display: none;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.15rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      background: rgba(245, 158, 11, 0.2);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.4);
-    }
+    .speech-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .speech-author { display: flex; align-items: center; gap: 0.45rem; font-size: 0.84rem; font-weight: 900; color: #c7d2fe; }
+    .voice-pill { display: none; align-items: center; gap: 0.35rem; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
     .voice-pill.is-active { display: inline-flex; }
-    .voice-pill.is-speaking {
-      background: rgba(16, 185, 129, 0.2);
-      color: #a7f3d0;
-      border-color: rgba(52, 211, 153, 0.45);
-    }
+    .voice-pill.is-speaking { background: rgba(16, 185, 129, 0.2); color: #a7f3d0; border-color: rgba(52, 211, 153, 0.45); }
+    .speech-text { margin: 0; font-size: 0.92rem; font-weight: 600; color: #f1f5f9; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
 
-    .speech-text {
-      margin: 0;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #f1f5f9;
-      line-height: 1.7;
-      white-space: pre-line;
-    }
-
-    /* Command Input Bar */
-    .command-dock {
-      background: rgba(9, 13, 22, 0.88);
-      border: 2px solid rgba(51, 65, 85, 0.9);
-      border-radius: 18px;
-      padding: 0.7rem;
-    }
-
-    .command-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .mic-btn {
-      width: 48px;
-      height: 48px;
+    /* Decision & Learning Action Card */
+    .decision-box {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.75rem;
       border-radius: 14px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1.5px solid rgba(52, 211, 153, 0.4);
+    }
+    .decision-box.is-visible { display: block; }
+    .decision-title { margin: 0 0 0.35rem; font-size: 0.78rem; font-weight: 900; color: #6ee7b7; }
+    .decision-text { margin: 0 0 0.6rem; font-size: 0.84rem; font-weight: 700; color: #f8fafc; }
+    .decision-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .command-dock { background: rgba(9, 13, 22, 0.88); border: 2px solid rgba(51, 65, 85, 0.9); border-radius: 18px; padding: 0.7rem; }
+    .command-row { display: flex; align-items: center; gap: 0.5rem; }
+    .mic-btn {
+      width: 48px; height: 48px; border-radius: 14px;
       border: 2px solid rgba(253, 164, 175, 0.5);
       background: linear-gradient(135deg, #f43f5e, #ea580c);
-      color: #ffffff;
-      font-size: 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      box-shadow: 0 3px 0 rgba(2, 6, 23, 0.65);
-      transition: transform 0.12s ease;
+      color: #ffffff; font-size: 1.25rem;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
-    .mic-btn:active { transform: translateY(2px); }
-    .mic-btn.is-listening {
-      animation: micPulse 1s infinite;
-    }
-    @keyframes micPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.85); }
-      50% { box-shadow: 0 0 0 14px rgba(244, 63, 94, 0); }
-    }
+    .mic-btn.is-listening { animation: micPulse 1s infinite; }
+    @keyframes micPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.85); } 50% { box-shadow: 0 0 0 14px rgba(244, 63, 94, 0); } }
 
     .command-input {
-      flex: 1;
-      min-width: 0;
-      height: 48px;
-      padding: 0 0.9rem;
-      border-radius: 14px;
-      background: #0f172a;
-      border: 2px solid #334155;
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 600;
-      outline: none;
-      transition: border-color 0.2s ease;
+      flex: 1; min-width: 0; height: 48px; padding: 0 0.9rem; border-radius: 14px;
+      background: #0f172a; border: 2px solid #334155; color: #ffffff;
+      font-size: 0.88rem; font-weight: 600; outline: none;
     }
     .command-input:focus { border-color: #818cf8; }
-    .command-input::placeholder { color: #64748b; }
-
     .send-btn {
-      height: 48px;
-      padding: 0 1.15rem;
-      border-radius: 14px;
+      height: 48px; padding: 0 1.15rem; border-radius: 14px;
       border: 1px solid rgba(165, 180, 252, 0.5);
       background: linear-gradient(135deg, #4f46e5, #2563eb);
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      cursor: pointer;
-      flex-shrink: 0;
-      box-shadow: 0 3px 0 rgba(2, 6, 23, 0.65);
-    }
-    .send-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .quick-chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-top: 0.6rem;
+      color: #ffffff; font-size: 0.88rem; font-weight: 900;
+      display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; flex-shrink: 0;
     }
 
-    .chips-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
+    .quick-chips-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.6rem; }
+    .chips-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .chip-btn {
-      padding: 0.28rem 0.68rem;
-      border-radius: 10px;
-      background: rgba(30, 41, 59, 0.95);
-      border: 1px solid rgba(71, 85, 105, 0.8);
-      color: #e2e8f0;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      padding: 0.28rem 0.68rem; border-radius: 10px;
+      background: rgba(30, 41, 59, 0.95); border: 1px solid rgba(71, 85, 105, 0.8);
+      color: #e2e8f0; font-size: 0.74rem; font-weight: 700; cursor: pointer;
     }
-    .chip-btn:hover {
-      background: rgba(79, 70, 229, 0.28);
-      border-color: rgba(129, 140, 248, 0.6);
-      color: #ffffff;
-    }
+    .chip-btn:hover { background: rgba(79, 70, 229, 0.28); border-color: rgba(129, 140, 248, 0.6); color: #ffffff; }
 
-    /* 5 Department Rooms Grid */
-  /* Responsive Department Rooms Grid (Mobile + Desktop) */
-    .departments-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
+    .departments-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
     @media (min-width: 900px) {
-      .departments-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .dept-room.room-wide {
-        grid-column: span 2;
-      }
+      .departments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dept-room.room-wide { grid-column: span 2; }
     }
 
-    .dept-room {
-      min-width: 0;
-      border-radius: 20px;
-      border: 2px solid var(--border-subtle);
-      padding: 0.95rem;
-      box-shadow: 0 6px 0 rgba(2, 6, 23, 0.55);
-    }
+    .dept-room { min-width: 0; border-radius: 20px; border: 2px solid var(--border-subtle); padding: 0.95rem; }
+    .room-teal { background: linear-gradient(155deg, rgba(13, 148, 136, 0.2), rgba(15, 23, 42, 0.92)); border-color: rgba(45, 212, 191, 0.38); }
+    .room-amber { background: linear-gradient(155deg, rgba(217, 119, 6, 0.2), rgba(15, 23, 42, 0.92)); border-color: rgba(251, 191, 36, 0.38); }
+    .room-blue { background: linear-gradient(155deg, rgba(37, 99, 235, 0.2), rgba(15, 23, 42, 0.92)); border-color: rgba(96, 165, 250, 0.38); }
+    .room-purple { background: linear-gradient(155deg, rgba(147, 51, 234, 0.2), rgba(15, 23, 42, 0.92)); border-color: rgba(192, 132, 252, 0.38); }
+    .room-rose { background: linear-gradient(155deg, rgba(225, 29, 72, 0.2), rgba(15, 23, 42, 0.92)); border-color: rgba(251, 113, 133, 0.38); }
 
-    /* Interactive Avatar Animation */
-    .agent-desk img {
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      animation: avatarBreathe 4s ease-in-out infinite;
-    }
-    .chief-avatar-box.is-speaking img {
-      animation: avatarTalk 0.6s ease-in-out infinite alternate;
-      box-shadow: 0 0 22px rgba(52, 211, 153, 0.75);
-      border-color: #34d399 !important;
-    }
-    @keyframes avatarBreathe {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.025); }
-    }
-    @keyframes avatarTalk {
-      0% { transform: scale(1.02) translateY(0); }
-      100% { transform: scale(1.06) translateY(-2px); }
-    }
+    .room-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.8rem; }
+    .agents-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+    @media (max-width: 480px) { .agents-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    .room-teal {
-      background: linear-gradient(155deg, rgba(13, 148, 136, 0.2), rgba(15, 23, 42, 0.92));
-      border-color: rgba(45, 212, 191, 0.38);
-    }
-    .room-amber {
-      background: linear-gradient(155deg, rgba(217, 119, 6, 0.2), rgba(15, 23, 42, 0.92));
-      border-color: rgba(251, 191, 36, 0.38);
-    }
-    .room-blue {
-      background: linear-gradient(155deg, rgba(37, 99, 235, 0.2), rgba(15, 23, 42, 0.92));
-      border-color: rgba(96, 165, 250, 0.38);
-    }
-    .room-purple {
-      background: linear-gradient(155deg, rgba(147, 51, 234, 0.2), rgba(15, 23, 42, 0.92));
-      border-color: rgba(192, 132, 252, 0.38);
-    }
-    .room-rose {
-      background: linear-gradient(155deg, rgba(225, 29, 72, 0.2), rgba(15, 23, 42, 0.92));
-      border-color: rgba(251, 113, 133, 0.38);
-    }
-
-    .room-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .agents-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.65rem;
-    }
-    @media (max-width: 480px) {
-      .agents-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    /* Tactile Agent Desk Card */
     .agent-desk {
       position: relative;
       background: linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98));
-      border: 2px solid rgba(148, 163, 184, 0.25);
-      border-radius: 16px;
-      padding: 0.65rem 0.5rem;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 4px 0 rgba(2, 6, 23, 0.7);
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      user-select: none;
+      border: 2px solid rgba(148, 163, 184, 0.25); border-radius: 16px;
+      padding: 0.65rem 0.5rem; text-align: center; cursor: pointer;
     }
-    .agent-desk:hover {
-      transform: translateY(-3px);
-      border-color: rgba(248, 250, 252, 0.5);
-      box-shadow: 0 7px 0 rgba(2, 6, 23, 0.7), 0 12px 24px rgba(0, 0, 0, 0.5);
-    }
-    .agent-desk:active {
-      transform: translateY(1px);
-      box-shadow: 0 2px 0 rgba(2, 6, 23, 0.7);
-    }
-    .agent-desk.is-chief {
-      border-color: rgba(129, 140, 248, 0.65);
-      background: linear-gradient(180deg, rgba(49, 46, 129, 0.55), rgba(15, 23, 42, 0.98));
-      padding: 0.8rem 0.65rem;
-    }
-
+    .agent-desk.is-chief { border-color: rgba(129, 140, 248, 0.65); background: linear-gradient(180deg, rgba(49, 46, 129, 0.55), rgba(15, 23, 42, 0.98)); padding: 0.8rem 0.65rem; }
     .task-badge {
-      position: absolute;
-      top: -9px;
-      left: -9px;
-      min-width: 24px;
-      height: 24px;
-      padding: 0 6px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f59e0b;
-      color: #090d16;
-      border: 2px solid #fef3c7;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
-      z-index: 5;
+      position: absolute; top: -9px; left: -9px; min-width: 24px; height: 24px; padding: 0 6px;
+      border-radius: 999px; font-size: 0.72rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      background: #f59e0b; color: #090d16; border: 2px solid #fef3c7; z-index: 5;
     }
-    .task-badge.is-urgent {
-      background: #ef4444;
-      color: #ffffff;
-      border-color: #fecaca;
-    }
+    .task-badge.is-urgent { background: #ef4444; color: #ffffff; border-color: #fecaca; }
+    .agent-name { margin: 0.35rem 0 0.1rem; font-size: 0.8rem; font-weight: 900; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .agent-role { margin: 0; font-size: 0.67rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .agent-name {
-      margin: 0.35rem 0 0.1rem;
-      font-size: 0.8rem;
-      font-weight: 900;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .agent-desk.is-chief .agent-name { font-size: 0.92rem; }
-
-    .agent-role {
-      margin: 0;
-      font-size: 0.67rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .svg-body {
-      transform-origin: center bottom;
-      animation: idleFloat 3.4s ease-in-out infinite;
-    }
-    @keyframes idleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
-    }
-
-    /* =========================================================================
-       MODALS — STRICTLY display:none BY DEFAULT SO THEY NEVER BLOCK CLICKS
-       ========================================================================= */
     .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 1rem;
     }
-    .modal-backdrop.is-open {
-      display: flex;
-    }
-
+    .modal-backdrop.is-open { display: flex; }
     .modal-card {
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      background: #0f172a;
-      border: 2px solid #334155;
-      border-radius: 24px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      animation: modalPop 0.2s ease-out;
+      width: 100%; max-width: 580px; max-height: 90vh;
+      background: #0f172a; border: 2px solid #334155; border-radius: 24px;
+      display: flex; flex-direction: column; overflow: hidden;
     }
-    @keyframes modalPop {
-      from { opacity: 0; transform: translateY(12px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    .modal-header { padding: 1rem 1.15rem; background: #162038; border-bottom: 1px solid #334155; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .modal-title { margin: 0; font-size: 1.02rem; font-weight: 900; color: #ffffff; }
+    .modal-close { width: 36px; height: 36px; border-radius: 10px; background: #1e293b; border: 1px solid #475569; color: #cbd5e1; font-size: 1.1rem; font-weight: 900; cursor: pointer; }
+    .modal-body { padding: 1.1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.9rem; }
+    .modal-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0.55rem 0.9rem; background: #11192e; border-bottom: 1px solid #1e293b; }
+    .tab-btn { padding: 0.55rem; border-radius: 12px; border: 1px solid transparent; background: transparent; color: #94a3b8; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+    .tab-btn.is-active { background: #4f46e5; color: #ffffff; }
 
-    .modal-header {
-      padding: 1rem 1.15rem;
-      background: #162038;
-      border-bottom: 1px solid #334155;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .modal-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #1e293b;
-      border: 1px solid #475569;
-      color: #cbd5e1;
-      font-size: 1.1rem;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-close:hover { background: #334155; color: #ffffff; }
-
-    .modal-body {
-      padding: 1.1rem;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .modal-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-      padding: 0.55rem 0.9rem;
-      background: #11192e;
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .tab-btn {
-      padding: 0.55rem;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: #94a3b8;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .tab-btn.is-active {
-      background: #4f46e5;
-      color: #ffffff;
-      border-color: rgba(165, 180, 252, 0.4);
-    }
-
-    /* Form Controls Inside Modals */
-    .form-section {
-      background: #131c33;
-      border: 1px solid #1e293b;
-      border-radius: 16px;
-      padding: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .section-heading {
-      margin: 0;
-      font-size: 0.82rem;
-      font-weight: 900;
-      color: #93c5fd;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #e2e8f0;
-      margin-bottom: 0.3rem;
-    }
-
-    .field-input, .field-select {
-      width: 100%;
-      padding: 0.6rem 0.8rem;
-      border-radius: 12px;
-      background: #0b1120;
-      border: 1.5px solid #334155;
-      color: #ffffff;
-      font-size: 0.85rem;
-      font-weight: 600;
-      outline: none;
-    }
-    .field-input:focus, .field-select:focus { border-color: #6366f1; }
-
-    .feedback-box {
-      display: none;
-      padding: 0.65rem 0.85rem;
-      border-radius: 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
+    .form-section { background: #131c33; border: 1px solid #1e293b; border-radius: 16px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .section-heading { margin: 0; font-size: 0.82rem; font-weight: 900; color: #93c5fd; }
+    .field-label { display: block; font-size: 0.76rem; font-weight: 700; color: #e2e8f0; margin-bottom: 0.3rem; }
+    .field-input, .field-select { width: 100%; padding: 0.6rem 0.8rem; border-radius: 12px; background: #0b1120; border: 1.5px solid #334155; color: #ffffff; font-size: 0.85rem; font-weight: 600; outline: none; }
+    .feedback-box { display: none; padding: 0.65rem 0.85rem; border-radius: 12px; font-size: 0.78rem; font-weight: 700; }
     .feedback-box.is-visible { display: block; }
-    .feedback-box.ok {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #a7f3d0;
-    }
-    .feedback-box.err {
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fecaca;
-    }
+    .feedback-box.ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; }
+    .feedback-box.err { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
 
-    /* Breakdown Lists inside System Details Modal */
-    .metric-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.55rem 0.75rem;
-      border-radius: 12px;
-      background: #131c33;
-      border: 1px solid #1e293b;
-      font-size: 0.82rem;
-    }
+    .metric-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 0.75rem; border-radius: 12px; background: #131c33; border: 1px solid #1e293b; font-size: 0.82rem; }
     .metric-row strong { color: #ffffff; font-weight: 800; }
 
-    .tag-pill {
-      display: inline-block;
-      padding: 0.15rem 0.55rem;
-      border-radius: 8px;
-      font-size: 0.7rem;
-      font-weight: 800;
-    }
+    .tag-pill { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 8px; font-size: 0.7rem; font-weight: 800; }
     .tag-urgent { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.4); }
     .tag-med { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.4); }
     .tag-norm { background: rgba(100, 116, 139, 0.25); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
 
-    /* Task Cards in Agent Modal */
-    .task-card {
-      background: #131c33;
-      border: 1px solid #1e293b;
-      border-radius: 16px;
-      padding: 0.85rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
+    .task-card { background: #131c33; border: 1px solid #1e293b; border-radius: 16px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.6rem; }
     .task-card.is-done { opacity: 0.55; }
+    .task-top { display: flex; align-items: flex-start; gap: 0.65rem; }
+    .check-btn { width: 24px; height: 24px; border-radius: 8px; border: 2px solid #475569; background: #0b1120; color: transparent; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; margin-top: 2px; }
+    .check-btn.is-checked { background: #10b981; border-color: #34d399; color: #090d16; }
 
-    .task-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-    }
+    .wa-box { background: rgba(6, 78, 59, 0.35); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 12px; padding: 0.65rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .wa-actions { display: flex; gap: 0.5rem; }
+    .wa-actions > * { flex: 1; text-align: center; text-decoration: none; }
 
-    .check-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      border: 2px solid #475569;
-      background: #0b1120;
-      color: transparent;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .check-btn.is-checked {
-      background: #10b981;
-      border-color: #34d399;
-      color: #090d16;
-    }
+    .gender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .styles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .choice-card { padding: 0.55rem; border-radius: 12px; background: #0b1120; border: 2px solid #1e293b; color: #cbd5e1; font-size: 0.76rem; font-weight: 800; cursor: pointer; text-align: center; }
+    .choice-card.is-selected { border-color: #6366f1; background: rgba(79, 70, 229, 0.22); color: #ffffff; }
 
-    .wa-box {
-      background: rgba(6, 78, 59, 0.35);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 12px;
-      padding: 0.65rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .wa-actions {
-      display: flex;
-      gap: 0.5rem;
-    }
-    .wa-actions > * {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-    }
-
-    /* Customize Avatar Grid */
-    .gender-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-    }
-    .styles-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-    }
-    .choice-card {
-      padding: 0.55rem;
-      border-radius: 12px;
-      background: #0b1120;
-      border: 2px solid #1e293b;
-      color: #cbd5e1;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-    .choice-card.is-selected {
-      border-color: #6366f1;
-      background: rgba(79, 70, 229, 0.22);
-      color: #ffffff;
-    }
-
-    /* Toast Notification (pointer-events:none so it never blocks clicks) */
     .toast-box {
-      position: fixed;
-      top: 76px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-10px);
-      z-index: 200;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      background: #0f172a;
-      border: 2px solid #475569;
-      border-radius: 14px;
-      padding: 0.6rem 1rem;
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 800;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      max-width: 92vw;
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-10px);
+      z-index: 200; pointer-events: none; opacity: 0; transition: opacity 0.25s ease, transform 0.25s ease;
+      background: #0f172a; border: 2px solid #475569; border-radius: 14px;
+      padding: 0.6rem 1rem; color: #ffffff; font-size: 0.82rem; font-weight: 800;
+      display: flex; align-items: center; gap: 0.5rem; max-width: 92vw;
     }
-    .toast-box.is-shown {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .spin {
-      display: inline-block;
-      animation: spinAnim 0.9s linear infinite;
-    }
-    @keyframes spinAnim {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    /* Mobile Overflow Fix for Chief Hub & Command Bar */
-    .chief-hub,
-    .chief-grid > *,
-    .speech-bubble,
-    .command-dock {
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .speech-text {
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    @media (max-width: 640px) {
-      .chief-hub { padding: 0.75rem; }
-      .speech-bubble { padding: 0.75rem; }
-      .command-dock { padding: 0.55rem; }
-      .command-row { gap: 0.4rem; }
-      .mic-btn { width: 42px; height: 42px; font-size: 1.1rem; }
-      .command-input { height: 42px; padding: 0 0.65rem; font-size: 0.82rem; }
-      .send-btn { height: 42px; padding: 0 0.75rem; font-size: 0.8rem; }
-    }
+    .toast-box.is-shown { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .spin { display: inline-block; animation: spinAnim 0.9s linear infinite; }
+    @keyframes spinAnim { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
 
-  <!-- Demo Notice Banner -->
   <div id="demoBanner" class="demo-banner">
-    <span>⚠️ <strong>وضع العرض التجريبي:</strong> لم يتم ربط رابط Google Apps Script بعد.</span>
-    <button type="button" class="btn btn-amber" data-action="open-settings">⚙️ فتح الإعدادات للربط</button>
+    <span><strong>وضع المعاينة:</strong> لم يتم ربط رابط Google Apps Script بعد.</span>
+    <button type="button" class="btn btn-amber" data-action="open-settings">ربط السيرفر الآن</button>
   </div>
 
-  <!-- Executive Sticky Header -->
   <header class="top-header">
     <div class="container">
       <div class="header-top-row">
@@ -1154,61 +379,46 @@
           <div class="brand-title-wrap">
             <div class="brand-title-row">
               <h1 class="brand-title">المكتب الافتراضي الذكي | د. إسلام فوزي</h1>
-              <span id="connStatusPill" class="conn-pill">● تجريبي</span>
+              <span id="connStatusPill" class="conn-pill">وضع تجريبي</span>
             </div>
             <div class="systems-strip">
               <button type="button" class="sys-pill" data-action="open-system-modal" data-system="factory">
-                <span id="dot-factory" class="status-dot"></span>
-                <span>المصنع</span>
+                <span id="dot-factory" class="status-dot"></span><span>المصنع</span>
               </button>
               <button type="button" class="sys-pill" data-action="open-system-modal" data-system="oman">
-                <span id="dot-oman" class="status-dot"></span>
-                <span>عُمان</span>
+                <span id="dot-oman" class="status-dot"></span><span>عُمان</span>
               </button>
               <button type="button" class="sys-pill" data-action="open-system-modal" data-system="treasury">
-                <span id="dot-treasury" class="status-dot"></span>
-                <span>الخزانة</span>
+                <span id="dot-treasury" class="status-dot"></span><span>الخزانة</span>
               </button>
             </div>
           </div>
         </div>
 
         <div class="header-actions">
-          <button type="button" class="btn btn-primary" data-action="quick-brief">
-            <span>📊</span>
-            <span>تقرير الموقف الشامل</span>
-          </button>
-          <button type="button" class="btn btn-emerald" data-action="open-email-modal">
-            <span>✉️</span>
-            <span>إرسال إيميل</span>
-          </button>
-          <button type="button" class="btn" id="refreshBtn" data-action="refresh-state">
-            <span id="refreshIcon">🔄</span>
-            <span>تحديث</span>
-          </button>
-          <button type="button" class="btn" data-action="open-settings">
-            <span>⚙️</span>
-            <span>الإعدادات</span>
-          </button>
+          <button type="button" class="btn btn-primary" data-action="quick-brief">⚡ الإيجاز اليومي</button>
+          <button type="button" class="btn" data-action="open-sim-modal">🧮 محاكي القرار</button>
+          <button type="button" class="btn btn-emerald" data-action="open-email-modal">✉️ إرسال إيميل</button>
+          <button type="button" class="btn" id="refreshBtn" data-action="refresh-state"><span id="refreshIcon">🔄</span> تحديث</button>
+          <button type="button" class="btn" data-action="open-settings">⚙️ الإعدادات</button>
         </div>
       </div>
 
-      <!-- 5 Live KPI Cards Bar -->
       <div class="kpi-grid">
         <button type="button" class="kpi-card kpi-factory" data-action="open-system-modal" data-system="factory">
           <div class="kpi-info">
             <p class="kpi-label">بريفورم 29 جم</p>
             <p class="kpi-val" id="kpi-preform">--</p>
-            <p class="kpi-sub" id="kpi-preform-sub">OEE --% • -- س كمبريسور</p>
+            <p class="kpi-sub" id="kpi-preform-sub">OEE --% • -- ساعة</p>
           </div>
-          <div class="kpi-icon">🧪</div>
+          <div class="kpi-icon">🏭</div>
         </button>
 
         <button type="button" class="kpi-card kpi-bottles" data-action="open-system-modal" data-system="factory">
           <div class="kpi-info">
             <p class="kpi-label">عبوات 1 لتر</p>
             <p class="kpi-val" id="kpi-bottles">--</p>
-            <p class="kpi-sub" id="kpi-bottles-sub">اضغط للتفاصيل والنواقص</p>
+            <p class="kpi-sub" id="kpi-bottles-sub">الكهرباء والمخزون</p>
           </div>
           <div class="kpi-icon">🧴</div>
         </button>
@@ -1217,7 +427,7 @@
           <div class="kpi-info">
             <p class="kpi-label">مستحقات عُمان</p>
             <p class="kpi-val" id="kpi-oman">-- ر.ع</p>
-            <p class="kpi-sub" id="kpi-oman-sub">تفاصيل الشركاء والمديونيات</p>
+            <p class="kpi-sub" id="kpi-oman-sub">الفواتير المفتوحة</p>
           </div>
           <div class="kpi-icon">🇴🇲</div>
         </button>
@@ -1226,16 +436,16 @@
           <div class="kpi-info">
             <p class="kpi-label">سيولة الخزانة</p>
             <p class="kpi-val" id="kpi-treasury">-- ج.م</p>
-            <p class="kpi-sub" id="kpi-treasury-sub">صحة الخزانة --/100</p>
+            <p class="kpi-sub" id="kpi-treasury-sub">مؤشر الصحة --/100</p>
           </div>
-          <div class="kpi-icon">🏦</div>
+          <div class="kpi-icon">💰</div>
         </button>
 
         <button type="button" class="kpi-card kpi-phd" data-action="open-system-modal" data-system="phd">
           <div class="kpi-info">
-            <p class="kpi-label">مقابلة الدكتوراه</p>
+            <p class="kpi-label">إنجاز الدكتوراه</p>
             <p class="kpi-val" id="kpi-phd">-- يوم</p>
-            <p class="kpi-sub">العد التنازلي للمقابلة</p>
+            <p class="kpi-sub">الهدف 5 يناير 2027</p>
           </div>
           <div class="kpi-icon">🎓</div>
         </button>
@@ -1243,53 +453,54 @@
     </div>
   </header>
 
-  <!-- Main Open-Plan Executive Office Floor -->
   <main class="office-main">
     <div class="pixel-office-floor">
-
-      <!-- Central Chief of Staff Command Hub -->
       <section class="chief-hub">
         <div class="chief-hub-header">
           <span class="room-badge" style="background: rgba(99, 102, 241, 0.22); border: 1px solid rgba(165, 180, 252, 0.45); color: #e0e7ff;">
-            👑 مكتب القيادة المركزية — مديرة المكتب التنفيذية
+            🏛️ مكتب القيادة التنفيذي — مديرة المكتب
           </span>
-          <span id="voiceInfoTag" class="voice-chip">🎙️ صوت: Vindemiatrix (1.05x)</span>
+          <span id="voiceInfoTag" class="voice-chip">🔊 الصوت: ElevenLabs (1.05x)</span>
         </div>
 
         <div class="chief-grid">
-          <!-- Chief Avatar -->
           <div id="chiefAvatarWrapper" class="chief-avatar-box">
             <div class="sound-ring sound-ring-1"></div>
-            <div class="sound-ring sound-ring-2"></div>
             <div id="mount-chief"></div>
           </div>
 
-          <!-- Speech Bubble + Command Input -->
           <div>
             <div class="speech-bubble">
               <div class="speech-header">
                 <div class="speech-author">
                   <span id="chiefDot" class="status-dot online"></span>
-                  <span id="chiefNameDisplay">مديرة المكتب التنفيذية</span>
-                  <span id="voiceStatusPill" class="voice-pill">جاري تجهيز الصوت...</span>
+                  <span id="chiefNameDisplay">مديرة المكتب التنفيذي</span>
+                  <span id="voiceStatusPill" class="voice-pill">جاري التحضير...</span>
                 </div>
                 <div style="display:flex; gap:0.4rem;">
-                  <button type="button" class="btn btn-sm" data-action="replay-voice">🔊 إعادة الاستماع</button>
+                  <button type="button" class="btn btn-sm" data-action="replay-voice">🔊 إعادة الصوت</button>
                   <button type="button" id="stopVoiceBtn" class="btn btn-danger" style="display:none;" data-action="stop-voice">⏹️ إيقاف</button>
                 </div>
               </div>
-              <p id="chiefReplyText" class="speech-text">أهلاً بك يا دكتور إسلام، المكتب جاهز والأنظمة الثلاثة تحت المتابعة. اضغط على «تقرير الموقف الشامل» أو اكتب تعليماتك لتوزيعها على الفريق فوراً.</p>
+              <p id="chiefReplyText" class="speech-text">أهلاً بك يا دكتور إسلام. المكتب الافتراضي جاهز بالبيانات الحية؛ اضغط «الإيجاز اليومي» أو اسألني مباشرة.</p>
+
+              <!-- 1-Click Decision & Self-Learning Feedback Card -->
+              <div id="decisionActionBox" class="decision-box">
+                <p class="decision-title">🎯 القرار الجاهز المقترح (تعلّم ذاتي وتنفيذ فوري):</p>
+                <p id="decisionProposedText" class="decision-text"></p>
+                <div class="decision-actions">
+                  <button type="button" class="btn btn-sm btn-emerald" data-action="decide-feedback" data-status="Approved">✅ اعتماد القرار</button>
+                  <button type="button" class="btn btn-sm" data-action="decide-feedback" data-status="Modified">✏️ تعديل وتوجيه</button>
+                  <button type="button" class="btn btn-sm btn-danger" data-action="decide-feedback" data-status="Rejected">❌ رفض</button>
+                  <button type="button" class="btn btn-sm btn-primary" data-action="email-from-decision">✉️ إرسال كإيميل</button>
+                </div>
+              </div>
             </div>
 
             <div class="command-dock">
               <div class="command-row">
-                <button type="button" id="micBtn" class="mic-btn" title="تحدث بالعربية" data-action="toggle-mic">🎤</button>
-                <input
-                  type="text"
-                  id="commandInput"
-                  class="command-input"
-                  placeholder="اكتب أمرك أو سؤالك لمديرة المكتب (مثال: تقرير الموقف الشامل / عرفيني على الفريق)..."
-                />
+                <button type="button" id="micBtn" class="mic-btn" title="إملاء صوتي" data-action="toggle-mic">🎤</button>
+                <input type="text" id="commandInput" class="command-input" placeholder="اكتب توجيهك أو سؤالك (مثال: كم رصيد الكهرباء؟ / جدول النقلات / إجمالي المرتبات)..." />
                 <button type="button" id="sendBtn" class="send-btn" data-action="send-command">
                   <span id="sendBtnLabel">إرسال 🚀</span>
                 </button>
@@ -1297,28 +508,23 @@
 
               <div class="quick-chips-row">
                 <div class="chips-list">
-                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="تقرير الموقف الشامل">📊 تقرير الموقف الشامل</button>
-                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="عرفيني على الفريق ومهمة كل واحد">👥 عرفيني على الفريق</button>
-                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="موقف السيولة والشيكات">🏦 موقف السيولة والشيكات</button>
-                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="نواقص مخزون المصنع">🏭 نواقص مخزون المصنع</button>
-                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="متابعة مستحقات عُمان">🇴🇲 متابعة مستحقات عُمان</button>
+                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="كم رصيد الكهرباء في مصنع 1 ومصنع 2؟">⚡ رصيد الكهرباء</button>
+                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="ما هو بيان النقلات والتحميل وكراتين الغطاء القادمة؟">🚚 بيان النقلات</button>
+                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="كم إجمالي مرتبات الشهر الحالي والشهر السابق وكم رصيد عهدة المصنع؟">💵 المرتبات والعهدة</button>
+                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="ما موقف السيولة وحد الأمان في الخزانة؟">💰 سيولة الخزانة</button>
+                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="ما موقف مستحقات عُمان وميزان الشركاء؟">🇴🇲 مستحقات عُمان</button>
                 </div>
-                <span id="micHint" style="font-size:0.72rem; color:#94a3b8; font-weight:700;">جاهز للأوامر الصوتية والنصية</span>
+                <span id="micHint" style="font-size:0.72rem; color:#94a3b8; font-weight:700;">اضغط الميكروفون للتحدث</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 5 Color-Coded Department Rooms (15 Specialist Agents) -->
       <div class="departments-grid">
-
-        <!-- 1. قسم الإنتاج والجودة -->
         <section class="dept-room room-teal">
           <div class="room-header">
-            <span class="room-badge" style="background: rgba(20, 184, 166, 0.22); border: 1px solid rgba(94, 234, 212, 0.45); color: #ccfbf1;">
-              🏭 1. قسم الإنتاج والجودة
-            </span>
+            <span class="room-badge" style="background: rgba(20, 184, 166, 0.22); border: 1px solid rgba(94, 234, 212, 0.45); color: #ccfbf1;">🏭 1. المصنع والإنتاج</span>
             <span style="font-size:0.75rem; color:#99f6e4; font-weight:700;">الإنتاج • الجودة • المخزون</span>
           </div>
           <div class="agents-row">
@@ -1328,13 +534,10 @@
           </div>
         </section>
 
-        <!-- 2. قسم التوريدات وعُمان -->
         <section class="dept-room room-amber">
           <div class="room-header">
-            <span class="room-badge" style="background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(253, 230, 138, 0.45); color: #fef3c7;">
-              🇴🇲 2. قسم التوريدات وعُمان
-            </span>
-            <span style="font-size:0.75rem; color:#fde68a; font-weight:700;">الشريك • التحصيل • الشحن</span>
+            <span class="room-badge" style="background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(253, 230, 138, 0.45); color: #fef3c7;">🇴🇲 2. عمليات عُمان</span>
+            <span style="font-size:0.75rem; color:#fde68a; font-weight:700;">الشراكة • التحصيل • التوريد</span>
           </div>
           <div class="agents-row">
             <div id="mount-oman_partner"></div>
@@ -1343,12 +546,9 @@
           </div>
         </section>
 
-        <!-- 3. قسم المالية والخزانة -->
         <section class="dept-room room-blue">
           <div class="room-header">
-            <span class="room-badge" style="background: rgba(59, 130, 246, 0.22); border: 1px solid rgba(147, 197, 253, 0.45); color: #dbeafe;">
-              🏦 3. قسم المالية والخزانة
-            </span>
+            <span class="room-badge" style="background: rgba(59, 130, 246, 0.22); border: 1px solid rgba(147, 197, 253, 0.45); color: #dbeafe;">💰 3. الخزانة والمالية</span>
             <span style="font-size:0.75rem; color:#bfdbfe; font-weight:700;">السيولة • الشيكات • التكاليف</span>
           </div>
           <div class="agents-row">
@@ -1358,13 +558,10 @@
           </div>
         </section>
 
-        <!-- 4. قسم الموارد البشرية والإدارة -->
         <section class="dept-room room-purple">
           <div class="room-header">
-            <span class="room-badge" style="background: rgba(168, 85, 247, 0.22); border: 1px solid rgba(216, 180, 254, 0.45); color: #f3e8ff;">
-              🏛️ 4. قسم الموارد البشرية والإدارة
-            </span>
-            <span style="font-size:0.75rem; color:#e9d5ff; font-weight:700;">الرواتب • العقود • السكرتارية</span>
+            <span class="room-badge" style="background: rgba(168, 85, 247, 0.22); border: 1px solid rgba(216, 180, 254, 0.45); color: #f3e8ff;">⚖️ 4. الموارد البشرية والإدارة</span>
+            <span style="font-size:0.75rem; color:#e9d5ff; font-weight:700;">الرواتب • العقود • السفر</span>
           </div>
           <div class="agents-row">
             <div id="mount-hr_pay"></div>
@@ -1373,13 +570,10 @@
           </div>
         </section>
 
-        <!-- 5. قسم البحث العلمي والتطوير -->
         <section class="dept-room room-rose room-wide">
           <div class="room-header">
-            <span class="room-badge" style="background: rgba(244, 63, 94, 0.22); border: 1px solid rgba(253, 164, 175, 0.45); color: #ffe4e6;">
-              🎓 5. قسم البحث العلمي والتطوير
-            </span>
-            <span style="font-size:0.75rem; color:#fecdd3; font-weight:700;">الدكتوراه • أنظمة ERP • تحليل البيانات</span>
+            <span class="room-badge" style="background: rgba(244, 63, 94, 0.22); border: 1px solid rgba(253, 164, 175, 0.45); color: #ffe4e6;">🎓 5. التطوير والدكتوراه</span>
+            <span style="font-size:0.75rem; color:#fecdd3; font-weight:700;">الدكتوراه • مطور ERP • البيانات</span>
           </div>
           <div class="agents-row">
             <div id="mount-phd_res"></div>
@@ -1387,77 +581,68 @@
             <div id="mount-data_analyst"></div>
           </div>
         </section>
-
       </div>
     </div>
   </main>
 
-  <!-- =========================================================================
-       MODAL 1: SETTINGS & GEMINI AI VOICE ENGINE
-       ========================================================================= -->
+  <!-- MODAL 1: SETTINGS & ELEVENLABS VOICE ENGINE -->
   <div id="settingsModal" class="modal-backdrop" data-backdrop="settingsModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 class="modal-title">⚙️ إعدادات المكتب والصوت الذكي</h2>
+        <h2 class="modal-title">⚙️ إعدادات الربط والصوت (v4.1)</h2>
         <button type="button" class="modal-close" data-action="close-modal" data-modal="settingsModal">✕</button>
       </div>
       <div class="modal-body">
         <div class="form-section">
           <p class="section-heading">🔗 اتصال Google Apps Script</p>
           <div>
-            <label class="field-label" for="cfgScriptUrl">رابط Web App URL الخاص بالمكتب الافتراضي</label>
-            <input type="url" id="cfgScriptUrl" class="field-input" dir="ltr" placeholder="https://script.google.com/macros/s/AKfycbwO3aHq5wwCjepe-Wo5L7p8OtXAz6zvR4938eWP_hEEnIQQFBZLe6TfUCkTQs97qIT84w/exec" />
+            <label class="field-label" for="cfgScriptUrl">رابط Web App URL للمكتب الافتراضي</label>
+            <input type="url" id="cfgScriptUrl" class="field-input" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" />
           </div>
           <div>
-            <label class="field-label" for="cfgPin">رمز الدخول السري (PIN)</label>
+            <label class="field-label" for="cfgPin">كود الدخول (PIN)</label>
             <input type="password" id="cfgPin" class="field-input" dir="ltr" placeholder="1397" />
           </div>
         </div>
 
         <div class="form-section">
-          <p class="section-heading">🎙️ محرك الصوت الذكي الموحّد (Gemini AI TTS)</p>
+          <p class="section-heading">🔊 إعدادات الصوت الذكي (ElevenLabs)</p>
           <div>
-            <label class="field-label" for="cfgVoice">شخصية صوت مديرة المكتب</label>
+            <label class="field-label" for="cfgVoice">اختيار الصوت</label>
             <select id="cfgVoice" class="field-select">
-              <option value="Vindemiatrix">Vindemiatrix — ناعم وهادئ (الأقرب لصوت مريم)</option>
-              <option value="Aoede">Aoede — دافئ وسلس</option>
-              <option value="Leda">Leda — شبابي وواضح</option>
-              <option value="Kore">Kore — رسمي وحازم</option>
-              <option value="Zephyr">Zephyr — مشرق ومتوازن</option>
+              <option value="EXAVITQu4vr4xnSDxMaL">Sarah — صوت أنثوي تنفيذي واضح (افتراضي)</option>
+              <option value="21m00Tcm4TlvDq8ikWAM">Rachel — صوت هادئ ورسمي</option>
+              <option value="XB0fDUnXU5powFXDhCwa">Charlotte — صوت حيوي</option>
+              <option value="pNInz6obpgDQGcFmaJgB">Adam — صوت رجالي رسمي</option>
             </select>
           </div>
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
-              <label class="field-label" for="cfgSpeed" style="margin:0;">سرعة النطق</label>
+              <label class="field-label" for="cfgSpeed" style="margin:0;">سرعة القراءة</label>
               <span id="cfgSpeedLabel" style="font-size:0.78rem; font-weight:900; color:#6ee7b7;" dir="ltr">1.05x</span>
             </div>
-            <input type="range" id="cfgSpeed" min="0.85" max="1.35" step="0.05" value="1.05" style="width:100%; accent-color:#10b981; cursor:pointer;" />
+            <input type="range" id="cfgSpeed" min="0.85" max="1.35" step="0.05" value="1.05" style="width:100%; accent-color:#10b981;" />
           </div>
           <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.82rem; font-weight:700; color:#f1f5f9; cursor:pointer;">
             <input type="checkbox" id="cfgAutoSpeak" checked style="width:18px; height:18px; accent-color:#10b981;" />
-            <span>نطق ردود مديرة المكتب تلقائياً فور وصولها</span>
+            <span>تشغيل النطق الصوتي تلقائياً مع كل رد</span>
           </label>
           <button type="button" class="btn btn-emerald" id="testVoiceBtn" data-action="test-voice">
-            <span>🔊</span>
-            <span id="testVoiceLabel">تجربة الصوت الآن</span>
+            <span id="testVoiceLabel">🔊 اختبار الصوت الآن</span>
           </button>
         </div>
 
         <div id="settingsFeedback" class="feedback-box"></div>
 
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="saveSettingsBtn" style="flex:1;" data-action="save-settings">
-            💾 حفظ واختبار الاتصال
-          </button>
-          <button type="button" class="btn" data-action="demo-mode">وضع التجربة</button>
+          <button type="button" class="btn btn-primary" id="saveSettingsBtn" style="flex:1;" data-action="save-settings">حفظ واختبار الاتصال</button>
+          <button type="button" class="btn" data-action="demo-mode">وضع المعاينة</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================================
-       MODAL 2: AGENT TASKS & AVATAR CUSTOMIZATION
-       ========================================================================= -->
+  <!-- MODAL 2: AGENT TASKS & AVATAR CUSTOMIZATION -->
   <div id="agentModal" class="modal-backdrop" data-backdrop="agentModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1465,24 +650,20 @@
           <div id="agentModalAvatar" style="width:54px; height:54px; border-radius:14px; background:#0b1120; border:1px solid #334155; overflow:hidden; display:flex; align-items:flex-end; justify-content:center; flex-shrink:0;"></div>
           <div style="min-width:0;">
             <h2 class="modal-title" id="agentModalName">اسم الوكيل</h2>
-            <p id="agentModalRole" style="margin:0; font-size:0.75rem; color:#94a3b8; font-weight:700;">الدور والقسم</p>
+            <p id="agentModalRole" style="margin:0; font-size:0.75rem; color:#94a3b8; font-weight:700;">المسمى الوظيفي</p>
           </div>
         </div>
         <button type="button" class="modal-close" data-action="close-modal" data-modal="agentModal">✕</button>
       </div>
-
       <div class="modal-tabs">
-        <button type="button" id="tabTasksBtn" class="tab-btn is-active" data-action="switch-agent-tab" data-tab="tasks">📋 المهام</button>
-        <button type="button" id="tabCustomBtn" class="tab-btn" data-action="switch-agent-tab" data-tab="customize">🎨 تخصيص الشخصية</button>
+        <button type="button" id="tabTasksBtn" class="tab-btn is-active" data-action="switch-agent-tab" data-tab="tasks">📋 المهام والتقارير</button>
+        <button type="button" id="tabCustomBtn" class="tab-btn" data-action="switch-agent-tab" data-tab="customize">🎨 تخصيص المظهر</button>
       </div>
-
       <div id="agentModalBody" class="modal-body"></div>
     </div>
   </div>
 
-  <!-- =========================================================================
-       MODAL 3: SYSTEM LIVE BREAKDOWN DETAILS (FACTORY / OMAN / TREASURY / PHD)
-       ========================================================================= -->
+  <!-- MODAL 3: SYSTEM LIVE BREAKDOWN DETAILS -->
   <div id="systemDetailsModal" class="modal-backdrop" data-backdrop="systemDetailsModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1492,122 +673,125 @@
       <div id="sysModalBody" class="modal-body"></div>
     </div>
   </div>
-<!-- MODAL 4: SEND OFFICIAL EMAIL VIA CHIEF OF STAFF -->
+
+  <!-- MODAL 4: SEND OFFICIAL EMAIL VIA CHIEF OF STAFF -->
   <div id="emailModal" class="modal-backdrop" data-backdrop="emailModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 class="modal-title">✉️ إرسال إيميل عبر مديرة المكتب</h2>
+        <h2 class="modal-title">✉️ إرسال إيميل رسمي عبر مديرة المكتب</h2>
         <button type="button" class="modal-close" data-action="close-modal" data-modal="emailModal">✕</button>
       </div>
       <div class="modal-body">
         <div class="form-section">
-          <p class="section-heading">إرسال رسمي بعد موافقتك المباشرة فقط</p>
           <div>
-            <label class="field-label" for="emailToInput">إلى (اتركه فارغاً للإرسال التلقائي للإيميل في الخلية Q3)</label>
-            <input type="email" id="emailToInput" class="field-input" dir="ltr" placeholder="اختياري — الافتراضي من الخلية Q3" />
+            <label class="field-label" for="emailToInput">المستلم (اتركه فارغاً للإرسال إلى الخلية Q3)</label>
+            <input type="email" id="emailToInput" class="field-input" dir="ltr" placeholder="اختياري — الافتراضي من Q3" />
           </div>
           <div>
-            <label class="field-label" for="emailSubjectInput">عنوان الإيميل</label>
-            <input type="text" id="emailSubjectInput" class="field-input" placeholder="توجيه من مكتب د. إسلام فوزي" />
+            <label class="field-label" for="emailSubjectInput">عنوان الرسالة</label>
+            <input type="text" id="emailSubjectInput" class="field-input" placeholder="مراسلة من مكتب د. إسلام فوزي" />
           </div>
           <div>
-            <label class="field-label" for="emailBodyInput">نص الإيميل</label>
-            <textarea id="emailBodyInput" class="field-input" rows="6" style="font-family:inherit; resize:vertical; line-height:1.6;" placeholder="اكتب نص الإيميل أو الصق المسودة هنا..."></textarea>
+            <label class="field-label" for="emailBodyInput">نص الرسالة</label>
+            <textarea id="emailBodyInput" class="field-input" rows="6" style="resize:vertical; line-height:1.6;" placeholder="اكتب نص الإيميل..."></textarea>
           </div>
         </div>
-
         <div id="emailFeedback" class="feedback-box"></div>
-
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <button type="button" class="btn btn-emerald" id="sendEmailSubmitBtn" style="flex:1;" data-action="submit-chief-email">
-            إرسال الإيميل الآن
-          </button>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn btn-emerald" id="sendEmailSubmitBtn" style="flex:1;" data-action="submit-chief-email">إرسال الآن ✉️</button>
           <button type="button" class="btn" data-action="close-modal" data-modal="emailModal">إلغاء</button>
         </div>
       </div>
     </div>
   </div>
-  <!-- Non-blocking Toast Message -->
+
+  <!-- MODAL 5: WHAT-IF DECISION SIMULATOR -->
+  <div id="simModal" class="modal-backdrop" data-backdrop="simModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">🧮 محاكي القرارات العابر للأنظمة (ماذا لو؟)</h2>
+        <button type="button" class="modal-close" data-action="close-modal" data-modal="simModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-section">
+          <p class="section-heading">اختبار أثر القرار على حد الأمان (350 ألف ج.م.) وميزان الشركاء</p>
+          <div>
+            <label class="field-label" for="simType">نوع القرار المالي</label>
+            <select id="simType" class="field-select">
+              <option value="oman_fund">تمويل بضاعة جديدة لعُمان (بالجنيه المصري)</option>
+              <option value="pet_buy">شراء دفعة خامات بريفورم PET للمصنع (ج.م.)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="simAmount">المبلغ المقترح (بالجنيه المصري)</label>
+            <input type="number" id="simAmount" class="field-input" dir="ltr" placeholder="مثال: 500000" />
+          </div>
+          <button type="button" class="btn btn-primary" data-action="run-sim">احسب الأثر الفوري</button>
+        </div>
+        <div id="simResultBox" class="form-section" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="toastBox" class="toast-box">
     <span id="toastDot" class="status-dot online"></span>
-    <span id="toastMsg">تم بنجاح</span>
+    <span id="toastMsg">رسالة تنبيه</span>
   </div>
 
   <script>
     (function () {
       'use strict';
 
-      // =========================================================================
-      // 1. DEFAULT AGENTS CATALOG (CHIEF + 15 SPECIALISTS ACROSS 5 DEPARTMENTS)
-      // =========================================================================
       const DEFAULT_AGENTS = [
-        { Agent_ID: 'chief',        Name: 'مديرة المكتب التنفيذية', Role: 'رئيسة الفريق والفرز الذكي', Department: 'القيادة المركزية',         Gender: 'female', Avatar_Style: 'executive' },
-        // 1. قسم الإنتاج والجودة
-        { Agent_ID: 'prod_mgr',     Name: 'م. طارق',                Role: 'مدير الإنتاج',              Department: 'قسم الإنتاج والجودة',      Gender: 'male',   Avatar_Style: 'engineer' },
-        { Agent_ID: 'qa_eng',       Name: 'م. سارة',                Role: 'مهندسة الجودة',             Department: 'قسم الإنتاج والجودة',      Gender: 'female', Avatar_Style: 'engineer' },
-        { Agent_ID: 'inv_ctrl',     Name: 'أ. محمود',               Role: 'مراقب المخزون',             Department: 'قسم الإنتاج والجودة',      Gender: 'male',   Avatar_Style: 'suit' },
-        // 2. قسم التوريدات وعُمان
-        { Agent_ID: 'oman_partner', Name: 'أ. أبو سيف',             Role: 'شريك العمليات بعُمان',      Department: 'قسم التوريدات وعُمان',     Gender: 'male',   Avatar_Style: 'omani' },
-        { Agent_ID: 'oman_sales',   Name: 'أ. ليلى',                Role: 'منسقة المبيعات والتحصيل',   Department: 'قسم التوريدات وعُمان',     Gender: 'female', Avatar_Style: 'omani' },
-        { Agent_ID: 'oman_logis',   Name: 'أ. سامي',                Role: 'متابع الشحن والمخازن',      Department: 'قسم التوريدات وعُمان',     Gender: 'male',   Avatar_Style: 'suit' },
-        // 3. قسم المالية والخزانة
-        { Agent_ID: 'treasury_mgr', Name: 'أ. نادية',               Role: 'مديرة الخزانة والسيولة',    Department: 'قسم المالية والخزانة',     Gender: 'female', Avatar_Style: 'executive' },
-        { Agent_ID: 'cheque_acc',   Name: 'أ. كريم',                Role: 'محاسب الشيكات والبنوك',     Department: 'قسم المالية والخزانة',     Gender: 'male',   Avatar_Style: 'suit' },
-        { Agent_ID: 'cost_aud',     Name: 'أ. هدى',                 Role: 'مراجعة التكاليف والعهد',    Department: 'قسم المالية والخزانة',     Gender: 'female', Avatar_Style: 'suit' },
-        // 4. قسم الموارد البشرية والإدارة
-        { Agent_ID: 'hr_pay',       Name: 'أ. منى',                 Role: 'شؤون العاملين والرواتب',    Department: 'قسم الموارد البشرية والإدارة', Gender: 'female', Avatar_Style: 'suit' },
-        { Agent_ID: 'admin_legal',  Name: 'أ. عمر',                 Role: 'الشؤون الإدارية والعقود',   Department: 'قسم الموارد البشرية والإدارة', Gender: 'male',   Avatar_Style: 'executive' },
-        { Agent_ID: 'exec_sec',     Name: 'أ. ريم',                 Role: 'السكرتارية التنفيذية',      Department: 'قسم الموارد البشرية والإدارة', Gender: 'female', Avatar_Style: 'travel' },
-        // 5. قسم البحث العلمي والتطوير
-        { Agent_ID: 'phd_res',      Name: 'د. سلمى',                Role: 'مساعدة البحث العلمي والدكتوراه', Department: 'قسم البحث العلمي والتطوير', Gender: 'female', Avatar_Style: 'academic' },
-        { Agent_ID: 'erp_dev',      Name: 'م. زياد',                Role: 'مطور أنظمة ERP',            Department: 'قسم البحث العلمي والتطوير', Gender: 'male',   Avatar_Style: 'academic' },
-        { Agent_ID: 'data_analyst', Name: 'أ. نور',                 Role: 'محللة البيانات والتقارير',  Department: 'قسم البحث العلمي والتطوير', Gender: 'female', Avatar_Style: 'academic' }
+        { Agent_ID: 'chief',        Name: 'مديرة المكتب التنفيذي', Role: 'حلقة الوصل والقيادة التنفيذية', Department: 'مكتب القيادة', Gender: 'female', Avatar_Style: 'executive' },
+        { Agent_ID: 'prod_mgr',     Name: 'مدير الإنتاج',         Role: 'تخطيط الإنتاج والـ OEE والكمبروسور', Department: 'المصنع والإنتاج', Gender: 'male', Avatar_Style: 'engineer' },
+        { Agent_ID: 'qa_eng',       Name: 'مهندسة الجودة',        Role: 'مطابقة الوزن والسمك ومنع الانبعاج', Department: 'المصنع والإنتاج', Gender: 'female', Avatar_Style: 'engineer' },
+        { Agent_ID: 'inv_ctrl',     Name: 'مراقب المخزون',        Role: 'أرصدة البريفورم والعبوات والسكراب', Department: 'المصنع والإنتاج', Gender: 'male', Avatar_Style: 'suit' },
+        { Agent_ID: 'oman_partner', Name: 'مستشار شراكة عُمان',   Role: 'ميزان الشركاء 50/50 والتمويل', Department: 'عمليات عُمان', Gender: 'male', Avatar_Style: 'omani' },
+        { Agent_ID: 'oman_sales',   Name: 'مسؤولة التحصيل',       Role: 'الفواتير المفتوحة وسماح 25-35 يوماً', Department: 'عمليات عُمان', Gender: 'female', Avatar_Style: 'omani' },
+        { Agent_ID: 'oman_logis',   Name: 'منسق التوريد',         Role: 'التوريد المحلي والبضاعة المفتوحة', Department: 'عمليات عُمان', Gender: 'male', Avatar_Style: 'suit' },
+        { Agent_ID: 'treasury_mgr', Name: 'مديرة الخزانة',        Role: 'السيولة وحد الأمان 350 ألف ج.م.', Department: 'الخزانة والمالية', Gender: 'female', Avatar_Style: 'executive' },
+        { Agent_ID: 'cheque_acc',   Name: 'محاسب الشيكات',        Role: 'استحقاق الشيكات والبنوك', Department: 'الخزانة والمالية', Gender: 'male', Avatar_Style: 'suit' },
+        { Agent_ID: 'cost_aud',     Name: 'مراجعة التكاليف',      Role: 'الهالك والكهرباء والمصروفات', Department: 'الخزانة والمالية', Gender: 'female', Avatar_Style: 'suit' },
+        { Agent_ID: 'hr_pay',       Name: 'مسؤولة الرواتب',       Role: 'المرتبات والحضور واستبقاء العمالة', Department: 'الموارد البشرية والإدارة', Gender: 'female', Avatar_Style: 'suit' },
+        { Agent_ID: 'admin_legal',  Name: 'المستشار القانوني',    Role: 'العقود والتراخيص ومهلة السماح', Department: 'الموارد البشرية والإدارة', Gender: 'male', Avatar_Style: 'executive' },
+        { Agent_ID: 'exec_sec',     Name: 'منسقة السفر والمواعيد',Role: 'الرحلات والجامعة وصيانة السيارات', Department: 'الموارد البشرية والإدارة', Gender: 'female', Avatar_Style: 'travel' },
+        { Agent_ID: 'phd_res',      Name: 'مساعدة أبحاث الدكتوراه',Role: 'إدارة الأزمات والمرونة الاستراتيجية', Department: 'التطوير والدكتوراه', Gender: 'female', Avatar_Style: 'academic' },
+        { Agent_ID: 'erp_dev',      Name: 'مطور أنظمة ERP',       Role: 'الربط التقني وصيانة الأكواد', Department: 'التطوير والدكتوراه', Gender: 'male', Avatar_Style: 'academic' },
+        { Agent_ID: 'data_analyst', Name: 'محللة البيانات',       Role: 'مؤشرات الأداء ومحتوى LinkedIn', Department: 'التطوير والدكتوراه', Gender: 'female', Avatar_Style: 'academic' }
       ];
 
       const AVATAR_STYLES = [
-        { id: 'executive', label: 'تنفيذي رسمي' },
-        { id: 'engineer',  label: 'مهندس عمليات' },
-        { id: 'suit',      label: 'أعمال كلاسيكي' },
+        { id: 'executive', label: 'قيادي تنفيذي' },
+        { id: 'engineer',  label: 'مهندس مصنع' },
+        { id: 'suit',      label: 'بدلة رسمية' },
         { id: 'omani',     label: 'زي عُماني' },
-        { id: 'academic',  label: 'باحث أكاديمي' },
+        { id: 'academic',  label: 'أكاديمي' },
         { id: 'travel',    label: 'تنسيق وسفر' }
       ];
 
-      const CFG_STORAGE_KEY = 'ai_office_cfg_v3';
-      const DEMO_STORAGE_KEY = 'ai_office_demo_tasks_v3';
-
-      // =========================================================================
-      // 2. CONFIGURATION & SINGLETON RUNTIME STATE
-      // =========================================================================
-      const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwO3aHq5wwCjepe-Wo5L7p8OtXAz6zvR4938eWP_hEEnIQQFBZLe6TfUCkTQs97qIT84w/exec';
+      const CFG_STORAGE_KEY   = 'ai_office_cfg_v3';
+      const STATE_CACHE_KEY   = 'ai_office_swr_state_v41';
+      const DEMO_STORAGE_KEY  = 'ai_office_demo_tasks_v3';
 
       function loadConfig() {
         const defaults = {
-          scriptUrl: DEFAULT_SCRIPT_URL,
+          scriptUrl: '',
           pin: '1397',
-          voiceName: 'Vindemiatrix',
+          voiceName: 'EXAVITQu4vr4xnSDxMaL',
           playbackRate: 1.05,
           autoSpeak: true,
           forceDemo: false
         };
         try {
           const raw = localStorage.getItem(CFG_STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            const merged = { ...defaults, ...parsed };
-            if (!merged.scriptUrl && !merged.forceDemo) {
-              merged.scriptUrl = DEFAULT_SCRIPT_URL;
-            }
-            return merged;
-          }
+          if (raw) return { ...defaults, ...JSON.parse(raw) };
         } catch (e) {}
         return defaults;
       }
 
       function saveConfig() {
-        try {
-          localStorage.setItem(CFG_STORAGE_KEY, JSON.stringify(cfg));
-        } catch (e) {}
+        try { localStorage.setItem(CFG_STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
       }
 
       const cfg = loadConfig();
@@ -1617,78 +801,47 @@
         agents: JSON.parse(JSON.stringify(DEFAULT_AGENTS)),
         tasks: [],
         kpis: {
-          preform29: 325000,
-          bottles1L: 104580,
-          compressorHours: 637,
-          oee: 37.7,
-          lowStockCount: 7,
-          omanDue: 281.8,
-          omanOpenInvoices: 3,
-          totalLiquidity: 7190360,
-          treasuryHealth: 85,
-          treasuryStatus: 'safe',
-          phdDaysLeft: Math.max(0, Math.ceil((new Date('2027-01-05') - new Date()) / 86400000)),
+          preform29: '--', bottles1L: '--', compressorHours: '--', oee: '--',
+          elecPlant1: '--', elecPlant2: '--', lowStockCount: 0,
+          omanDue: '--', omanOpenInvoices: 0, totalLiquidity: '--',
+          treasuryHealth: '--', phdDaysLeft: Math.max(0, Math.ceil((new Date('2027-01-05') - new Date()) / 86400000)),
           sources: { factory: false, oman: false, treasury: false }
         },
-        liveDetails: {
-          factory: {
-            preform29: 325000,
-            bottles1L: 104580,
-            compressorRemainingHours: 637,
-            oee: 37.7,
-            sixSigma: { dpmo: '3460', level: 5, yield: '99.65' },
-            electricity: { plant1: 7570, plant2: 11700 },
-            monthStats: { production: 12600, waste: 40, dispatchQty: 7595, pettyCashNet: 9170 },
-            inspectionToday: { completed: 0, total: 6 },
-            lowStockItems: [
-              { item: 'عبوات 500', qty: 1800, min: 5000 },
-              { item: 'عبوات 750', qty: 4875, min: 8000 },
-              { item: 'غطاء اخضر', qty: 0, min: 500 }
-            ],
-            lowSpareParts: [{ name: 'مفتاح بوش بوتن', qty: 2, reorder: 5 }]
-          },
-          oman: {
-            dueAmount: 281.8,
-            cashInOman: 0,
-            islamEquity: 274.97,
-            abuSeifEquity: 6.84,
-            cumProfit: 161.66,
-            cumCollected: 1181.6,
-            dangerCount: 3,
-            watchCount: 0,
-            topDebtors: [
-              { invoice: 'سزه/ف/8/2026', client: 'هيئة الخدمات المالية', remaining: 204 },
-              { invoice: 'سزهف202613', client: 'هيئة الخدمات المالية', remaining: 60.8 },
-              { invoice: 'سز/هـ/ف/2026/11', client: 'عميل نقدي', remaining: 17 }
-            ],
-            openStock: [{ name: 'ماء الواحة ٣٣٠', unit: 'كرتون', balance: 80 }]
-          },
-          treasury: {
-            totalLiquidity: 7190360,
-            banksBalance: 2778429,
-            mtfBalance: 4411931,
-            purchasingPower: 2578429,
-            cashFloor: 200000,
-            healthScore: 85,
-            liquidityStatus: 'safe',
-            safeHorizonDays: 60,
-            tomorrowObligations: 0,
-            banks: [
-              { bank: 'NBE', balance: 1719784, confidence: 'low' },
-              { bank: 'BM', balance: 228000, confidence: 'low' },
-              { bank: 'CIB', balance: 830645, confidence: 'low' },
-              { bank: 'MTF', balance: 4411931, confidence: 'low' }
-            ]
-          }
-        },
-        lastReply: 'أهلاً بك يا دكتور إسلام، المكتب جاهز والأنظمة الثلاثة تحت المتابعة. اضغط على «تقرير الموقف الشامل» أو اكتب تعليماتك لتوزيعها على الفريق فوراً.',
+        liveDetails: { factory: {}, oman: {}, treasury: {} },
+        lastReply: 'أهلاً بك يا دكتور إسلام. المكتب الافتراضي جاهز بالبيانات الحية؛ اضغط «الإيجاز اليومي» أو اسألني مباشرة.',
+        lastSessionId: null,
+        lastProposedDecision: '',
         activeAgentId: null,
         activeAgentTab: 'tasks',
         draftAgent: null
       };
 
+      // Stale-While-Revalidate: استرجاع فوري من ذاكرة المتصفح قبل وصول رد السيرفر
+      function hydrateFromLocalCache() {
+        try {
+          const raw = localStorage.getItem(STATE_CACHE_KEY);
+          if (!raw) return;
+          const cached = JSON.parse(raw);
+          if (cached.kpis) state.kpis = { ...state.kpis, ...cached.kpis };
+          if (cached.liveDetails) state.liveDetails = { ...state.liveDetails, ...cached.liveDetails };
+          if (Array.isArray(cached.agents) && cached.agents.length) state.agents = mergeAgents(cached.agents);
+          if (Array.isArray(cached.tasks)) state.tasks = cached.tasks;
+        } catch (e) {}
+      }
+
+      function persistLocalCache() {
+        try {
+          localStorage.setItem(STATE_CACHE_KEY, JSON.stringify({
+            kpis: state.kpis,
+            liveDetails: state.liveDetails,
+            agents: state.agents,
+            tasks: state.tasks.slice(0, 40)
+          }));
+        } catch (e) {}
+      }
+
       // =========================================================================
-      // 3. UNIFIED GEMINI AI VOICE ENGINE (WEB AUDIO API + PCM + FALLBACK)
+      // VOICE ENGINE (ELEVENLABS + WEB AUDIO API + BROWSER FALLBACK)
       // =========================================================================
       let audioCtx = null;
       let currentSource = null;
@@ -1701,24 +854,13 @@
           const Ctx = window.AudioContext || window.webkitAudioContext;
           if (!Ctx) return null;
           if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
-          const silent = audioCtx.createBuffer(1, 1, 22050);
-          const src = audioCtx.createBufferSource();
-          src.buffer = silent;
-          src.connect(audioCtx.destination);
-          if (typeof src.start === 'function') src.start(0);
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
           return audioCtx;
-        } catch (e) {
-          return null;
-        }
+        } catch (e) { return null; }
       }
 
       ['pointerdown', 'touchstart', 'click'].forEach(ev => {
-        window.addEventListener(ev, () => {
-          if (!audioCtx || audioCtx.state === 'suspended') unlockAudio();
-        }, { once: true, passive: true });
+        window.addEventListener(ev, () => { if (!audioCtx || audioCtx.state === 'suspended') unlockAudio(); }, { once: true, passive: true });
       });
 
       function setVoiceUI(mode, text) {
@@ -1730,12 +872,12 @@
         if (mode === 'loading') {
           box.classList.add('is-loading');
           pill.className = 'voice-pill is-active';
-          pill.textContent = text || '⏳ جاري تجهيز الصوت...';
+          pill.textContent = text || 'جاري تحضير الصوت...';
           stopBtn.style.display = 'inline-flex';
         } else if (mode === 'speaking') {
           box.classList.add('is-speaking');
           pill.className = 'voice-pill is-active is-speaking';
-          pill.textContent = text || '🔊 مديرة المكتب تتحدث...';
+          pill.textContent = text || 'جاري التحدث...';
           stopBtn.style.display = 'inline-flex';
         } else {
           pill.className = 'voice-pill';
@@ -1746,17 +888,13 @@
       function stopAllAudio() {
         speechReqCounter++;
         if (currentSource) {
-          try {
-            currentSource.onended = null;
-            currentSource.stop(0);
-            currentSource.disconnect();
-          } catch (e) {}
+          try { currentSource.onended = null; currentSource.stop(0); currentSource.disconnect(); } catch (e) {}
           currentSource = null;
         }
         if (currentPlaybackResolve) {
-          const resolveFn = currentPlaybackResolve;
+          const fn = currentPlaybackResolve;
           currentPlaybackResolve = null;
-          try { resolveFn(); } catch (e) {}
+          try { fn(); } catch (e) {}
         }
         if ('speechSynthesis' in window) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
@@ -1765,11 +903,7 @@
       }
 
       function cleanSpeechText(raw) {
-        return String(raw || '')
-          .replace(/```[\s\S]*?```/g, ' ')
-          .replace(/[*#_~`>|•]+/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim();
+        return String(raw || '').replace(/```[\s\S]*?```/g, ' ').replace(/[*#_~`>|•]+/g, ' ').replace(/\s+/g, ' ').trim();
       }
 
       function base64ToBytes(b64) {
@@ -1780,25 +914,8 @@
         return arr;
       }
 
-      async function decodeGeminiAudio(ctx, base64Data, mimeType) {
+      async function decodeAudioBuffer(ctx, base64Data) {
         const bytes = base64ToBytes(base64Data);
-        const mime = String(mimeType || '').toLowerCase();
-
-        // 16-bit signed little-endian PCM (audio/L16;codec=pcm;rate=24000)
-        if (mime.includes('l16') || mime.includes('pcm')) {
-          const rateMatch = mime.match(/rate=(\d+)/i);
-          const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-          const samples = Math.floor(bytes.byteLength / 2);
-          const buf = ctx.createBuffer(1, samples, sampleRate);
-          const ch = buf.getChannelData(0);
-          const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-          for (let i = 0; i < samples; i++) {
-            ch[i] = view.getInt16(i * 2, true) / 32768;
-          }
-          return buf;
-        }
-
-        // Standard audio container (WAV / MP3 / OGG)
         const copy = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
         return new Promise((resolve, reject) => {
           const p = ctx.decodeAudioData(copy, resolve, reject);
@@ -1806,43 +923,27 @@
         });
       }
 
-      // تقسيم النص لجمل قصيرة متتابعة بدون كسر الأرقام العشرية (Sentence Pipeline)
       function splitIntoSpeechChunks(clean) {
         if (!clean) return [];
-        const FIRST_CHUNK_MAX = 65;
+        const FIRST_CHUNK_MAX = 75;
         if (clean.length <= FIRST_CHUNK_MAX) return [clean];
-
         const protectedText = clean.replace(/(\d)\.(\d)/g, '$1__DEC__$2');
-        let cutIdx = -1;
-
-        const punctMatch = protectedText.slice(25, FIRST_CHUNK_MAX + 15).match(/[.!؟،\n]/);
-        if (punctMatch && punctMatch.index !== undefined) {
-          cutIdx = 25 + punctMatch.index + 1;
-        } else {
-          cutIdx = protectedText.lastIndexOf(' ', FIRST_CHUNK_MAX);
-          if (cutIdx < 20) cutIdx = FIRST_CHUNK_MAX;
-        }
-
+        let cutIdx = protectedText.lastIndexOf(' ', FIRST_CHUNK_MAX);
+        if (cutIdx < 25) cutIdx = FIRST_CHUNK_MAX;
         const first = protectedText.slice(0, cutIdx).replace(/__DEC__/g, '.').trim();
         const second = protectedText.slice(cutIdx).replace(/__DEC__/g, '.').trim();
-
         return second ? [first, second] : [first];
       }
 
-      async function fetchTtsChunkBuffer(ctx, chunkText, voice, cacheIt) {
-        const key = `${voice}::${chunkText}`;
-        if (cacheIt && ttsChunkCache.has(key)) {
-          return ttsChunkCache.get(key);
-        }
-        const data = await callBackend({ action: 'tts', text: chunkText, voice });
-        const b64 = data && (data.audioBase64 || data.audio || data.base64);
-        if (!b64) throw new Error('لا توجد بيانات صوتية');
-        const buffer = await decodeGeminiAudio(ctx, b64, data.mimeType);
+      async function fetchTtsChunkBuffer(ctx, chunkText, voiceId, cacheIt) {
+        const key = `${voiceId}::${chunkText}`;
+        if (cacheIt && ttsChunkCache.has(key)) return ttsChunkCache.get(key);
+        const data = await callBackend({ action: 'tts', text: chunkText, voice: voiceId });
+        const b64 = data && (data.audio || data.audioBase64);
+        if (!b64) throw new Error('لم يصل ملف صوتي');
+        const buffer = await decodeAudioBuffer(ctx, b64);
         if (cacheIt) {
-          if (ttsChunkCache.size >= 40) {
-            const firstKey = ttsChunkCache.keys().next().value;
-            ttsChunkCache.delete(firstKey);
-          }
+          if (ttsChunkCache.size >= 40) ttsChunkCache.delete(ttsChunkCache.keys().next().value);
           ttsChunkCache.set(key, buffer);
         }
         return buffer;
@@ -1850,11 +951,8 @@
 
       async function playBufferAndWait(ctx, buffer, reqId) {
         if (reqId !== speechReqCounter) return;
-        if (ctx.state === 'suspended') {
-          try { await ctx.resume(); } catch (e) {}
-        }
+        if (ctx.state === 'suspended') { try { await ctx.resume(); } catch (e) {} }
         if (reqId !== speechReqCounter) return;
-
         return new Promise((resolve) => {
           const src = ctx.createBufferSource();
           src.buffer = buffer;
@@ -1862,163 +960,95 @@
           src.connect(ctx.destination);
           currentSource = src;
           currentPlaybackResolve = resolve;
-          setVoiceUI('speaking', '🔊 مديرة المكتب تتحدث الآن...');
-
+          setVoiceUI('speaking', 'مديرة المكتب تتحدث...');
           src.onended = () => {
-            if (currentSource === src) {
-              currentSource = null;
-            }
-            if (currentPlaybackResolve === resolve) {
-              currentPlaybackResolve = null;
-            }
+            if (currentSource === src) currentSource = null;
+            if (currentPlaybackResolve === resolve) currentPlaybackResolve = null;
             resolve();
           };
-          try {
-            src.start(0);
-          } catch (e) {
-            currentSource = null;
-            currentPlaybackResolve = null;
-            resolve();
-          }
+          try { src.start(0); } catch (e) { resolve(); }
         });
       }
 
       function fallbackBrowserSpeech(text, reqId) {
-        if (reqId !== speechReqCounter) return;
-        if (!('speechSynthesis' in window) || !text) {
-          setVoiceUI('idle');
-          return;
-        }
+        if (reqId !== speechReqCounter || !('speechSynthesis' in window) || !text) { setVoiceUI('idle'); return; }
         try {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(text);
           utter.lang = 'ar-EG';
-          utter.rate = Math.min(1.5, Math.max(0.9, Number(cfg.playbackRate) || 1.05));
-          const voices = window.speechSynthesis.getVoices() || [];
-          const arVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
-          const fem = arVoices.find(v => /salma/i.test(v.name) && /eg/i.test(v.lang))
-  || arVoices.find(v => /salma/i.test(v.name))
-  || arVoices.find(v => /mariam|laila|hoda|zariyah|amina|noura|female/i.test(v.name));
-          if (fem) utter.voice = fem;
-          else if (arVoices.length) utter.voice = arVoices[0];
-
-          utter.onstart = () => { if (reqId === speechReqCounter) setVoiceUI('speaking', '🔊 صوت المتصفح الاحتياطي...'); };
+          utter.rate = Number(cfg.playbackRate) || 1.05;
+          utter.onstart = () => { if (reqId === speechReqCounter) setVoiceUI('speaking', 'صوت المتصفح الاحتياطي...'); };
           utter.onend = () => { if (reqId === speechReqCounter) setVoiceUI('idle'); };
           utter.onerror = () => { if (reqId === speechReqCounter) setVoiceUI('idle'); };
           window.speechSynthesis.speak(utter);
-        } catch (e) {
-          setVoiceUI('idle');
-        }
+        } catch (e) { setVoiceUI('idle'); }
       }
 
       async function speakText(rawText, opts = {}) {
         const { force = false, cacheIt = true } = opts;
         const clean = cleanSpeechText(rawText);
-        if (!clean) return;
-        if (!cfg.autoSpeak && !force) return;
+        if (!clean || (!cfg.autoSpeak && !force)) return;
 
         const ctx = unlockAudio();
         stopAllAudio();
         const reqId = ++speechReqCounter;
-        const voice = cfg.voiceName || 'Vindemiatrix';
+        const voice = cfg.voiceName || 'EXAVITQu4vr4xnSDxMaL';
         const chunks = splitIntoSpeechChunks(clean);
 
-if (cfg.scriptUrl && ctx && chunks.length) {
-        let currentIdx = 0;
+        if (cfg.scriptUrl && ctx && chunks.length) {
+          let currentIdx = 0;
           try {
-            const firstKey = `${voice}::${chunks[0]}`;
-            if (!cacheIt || !ttsChunkCache.has(firstKey)) {
-              setVoiceUI('loading', '⏳ جاري تجهيز صوت مديرة المكتب...');
-            }
-
+            setVoiceUI('loading', 'تحضير الصوت الذكي...');
             let currentPromise = fetchTtsChunkBuffer(ctx, chunks[0], voice, cacheIt);
-
             for (let i = 0; i < chunks.length; i++) {
               currentIdx = i;
               const buffer = await currentPromise;
               if (reqId !== speechReqCounter) return;
-
-              // تحميل الجملة التالية في الخلفية بالتوازي أثناء نطق الجملة الحالية
-              let nextPromise = null;
-              if (i + 1 < chunks.length) {
-                nextPromise = fetchTtsChunkBuffer(ctx, chunks[i + 1], voice, cacheIt)
-                  .catch(err => ({ __ttsError: err }));
-              }
-
+              let nextPromise = (i + 1 < chunks.length)
+                ? fetchTtsChunkBuffer(ctx, chunks[i + 1], voice, cacheIt).catch(err => ({ __ttsError: err }))
+                : null;
               await playBufferAndWait(ctx, buffer, reqId);
               if (reqId !== speechReqCounter) return;
-
               if (nextPromise) {
-                setVoiceUI('loading', '⏳ متابعة النطق...');
                 const nextRes = await nextPromise;
                 if (reqId !== speechReqCounter) return;
-                if (nextRes && nextRes.__ttsError) {
-                  currentIdx = i + 1;
-                  throw nextRes.__ttsError;
-                }
+                if (nextRes && nextRes.__ttsError) throw nextRes.__ttsError;
                 currentPromise = Promise.resolve(nextRes);
               }
             }
-
-            if (reqId === speechReqCounter) {
-              setVoiceUI('idle');
-            }
+            if (reqId === speechReqCounter) setVoiceUI('idle');
             return;
           } catch (err) {
             if (reqId !== speechReqCounter) return;
-            console.error('Gemini TTS Pipeline Error:', err);
-            showToast('تعذر الصوت الذكي (' + (err.message || 'خطأ اتصال') + ')، تم التحويل للاحتياطي', 'amber');
-            const remainingText = chunks.slice(currentIdx).join(' ');
-            fallbackBrowserSpeech(remainingText || clean, reqId);
+            fallbackBrowserSpeech(chunks.slice(currentIdx).join(' ') || clean, reqId);
             return;
           }
         }
-
         fallbackBrowserSpeech(clean, reqId);
       }
 
-      function replayLastVoice() {
-        speakText(state.lastReply, { force: true, cacheIt: true });
-      }
-
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-      }
-
       // =========================================================================
-      // 4. BACKEND API LAYER (CORS-SAFE POST WITHOUT CUSTOM CONTENT-TYPE HEADER)
+      // BACKEND API & STATE SYNC
       // =========================================================================
       async function callBackend(payload) {
         if (!cfg.scriptUrl) throw new Error('NO_SCRIPT_URL');
-
-        // Send JSON string as text/plain;charset=utf-8 to avoid CORS OPTIONS preflight on GAS
         const response = await fetch(cfg.scriptUrl, {
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ pin: cfg.pin || '1397', ...payload })
         });
-
         const text = await response.text();
         let json;
-        try {
-          json = JSON.parse(text);
-        } catch (e) {
-          throw new Error('استجابة غير صالحة من السيرفر (تأكد من صلاحية النشر Anyone)');
-        }
-
-        if (!json.ok) {
-          throw new Error(json.error || 'خطأ من سيرفر Google Apps Script');
-        }
+        try { json = JSON.parse(text); } catch (e) { throw new Error('استجابة غير صالحة من السيرفر'); }
+        if (!json.ok) throw new Error(json.error || 'خطأ في السيرفر');
         return json.data;
       }
 
       function syncServerData(data) {
         if (!data) return;
         const live = data.liveData || data.liveDetails;
-        if (live) {
-          state.liveDetails = { ...state.liveDetails, ...live };
-        }
+        if (live) state.liveDetails = { ...state.liveDetails, ...live };
         const f = (live && live.factory) || state.liveDetails.factory || {};
         const o = (live && live.oman) || state.liveDetails.oman || {};
         const src = data.status || (data.kpis && data.kpis.sources) || {
@@ -2026,28 +1056,17 @@ if (cfg.scriptUrl && ctx && chunks.length) {
           oman: !!(live && live.oman),
           treasury: !!(live && live.treasury)
         };
-
         if (data.kpis) {
           const k = data.kpis;
           state.kpis = {
             ...state.kpis,
             ...k,
-            compressorHours: k.compressorHours !== undefined
-              ? k.compressorHours
-              : (k.compressorRemainingHours !== undefined ? k.compressorRemainingHours : state.kpis.compressorHours),
-            treasuryHealth: k.treasuryHealth !== undefined
-              ? k.treasuryHealth
-              : (k.healthScore !== undefined ? k.healthScore : state.kpis.treasuryHealth),
-            lowStockCount: k.lowStockCount !== undefined
-              ? k.lowStockCount
-              : (Array.isArray(f.lowStockItems) ? f.lowStockItems.length : state.kpis.lowStockCount),
-            omanOpenInvoices: k.omanOpenInvoices !== undefined
-              ? k.omanOpenInvoices
-              : ((Number(o.dangerCount) || 0) + (Number(o.watchCount) || 0)),
+            compressorHours: k.compressorRemainingHours !== undefined ? k.compressorRemainingHours : state.kpis.compressorHours,
+            treasuryHealth: k.healthScore !== undefined ? k.healthScore : state.kpis.treasuryHealth,
+            lowStockCount: Array.isArray(f.lowStockItems) ? f.lowStockItems.length : state.kpis.lowStockCount,
+            omanOpenInvoices: (Number(o.dangerCount) || 0) + (Number(o.watchCount) || 0),
             sources: src
           };
-        } else if (data.status) {
-          state.kpis.sources = src;
         }
       }
 
@@ -2057,24 +1076,22 @@ if (cfg.scriptUrl && ctx && chunks.length) {
 
         if (!cfg.scriptUrl) {
           state.connected = false;
-          loadDemoTasks();
           renderAll();
           icon.classList.remove('spin');
-          if (notify) showToast('تم تحديث البيانات التجريبية', 'amber');
+          if (notify) showToast('أنت في وضع المعاينة — أدخل رابط السيرفر من الإعدادات', 'amber');
           return true;
         }
 
         try {
           const data = await callBackend({ action: 'getState', forceRefresh: !!(forceRefresh || notify) });
           state.connected = true;
-          if (Array.isArray(data.agents) && data.agents.length) {
-            state.agents = mergeAgents(data.agents);
-          }
+          if (Array.isArray(data.agents) && data.agents.length) state.agents = mergeAgents(data.agents);
           state.tasks = Array.isArray(data.tasks) ? data.tasks : [];
           syncServerData(data);
+          persistLocalCache();
           renderAll();
           icon.classList.remove('spin');
-          if (notify) showToast('تمت المزامنة مع الأنظمة الحية بنجاح', 'emerald');
+          if (notify) showToast('تم تحديث البيانات الحية بنجاح', 'emerald');
           return true;
         } catch (err) {
           state.connected = false;
@@ -2102,169 +1119,43 @@ if (cfg.scriptUrl && ctx && chunks.length) {
         });
         return Array.from(map.values());
       }
-      function loadDemoTasks() {
-        try {
-          const raw = localStorage.getItem(DEMO_STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
-              state.tasks = parsed;
-              return;
-            }
-          }
-        } catch (e) {}
-
-        const today = new Date().toISOString().slice(0, 10);
-        state.tasks = [
-          {
-            ID: 'T_DEMO_1', Date: today, Department: 'قسم الإنتاج والجودة', Agent: 'prod_mgr', Priority: 'عاجل',
-            Task: 'مراجعة عداد ساعات الكمبريسور (متبقي 637 ساعة) وجدولة الصيانة الوقائية',
-            WhatsApp_Draft: 'السلام عليكم م. طارق، يرجى مراجعة عداد ساعات الكمبريسور اليوم وتأكيد جدول الصيانة الوقائية.',
-            Status: 'Pending'
-          },
-          {
-            ID: 'T_DEMO_2', Date: today, Department: 'قسم التوريدات وعُمان', Agent: 'oman_sales', Priority: 'عاجل',
-            Task: 'متابعة تحصيل مستحقات هيئة الخدمات المالية بعُمان (264.8 ر.ع)',
-            WhatsApp_Draft: 'السلام عليكم أ. ليلى، يرجى متابعة تحصيل فواتير هيئة الخدمات المالية بعُمان وإفادتي بموعد السداد.',
-            Status: 'Pending'
-          },
-          {
-            ID: 'T_DEMO_3', Date: today, Department: 'قسم المالية والخزانة', Agent: 'treasury_mgr', Priority: 'متوسط',
-            Task: 'مطابقة أرصدة البنوك (الأهلي، CIB، بنك مصر) لرفع مؤشر صحة الخزانة من 85 إلى 100',
-            WhatsApp_Draft: '',
-            Status: 'Pending'
-          },
-          {
-            ID: 'T_DEMO_4', Date: today, Department: 'قسم البحث العلمي والتطوير', Agent: 'phd_res', Priority: 'متوسط',
-            Task: 'مراجعة خطة الإطار النظري والتحليل الإحصائي استعداداً لمقابلة الدكتوراه',
-            WhatsApp_Draft: '',
-            Status: 'Pending'
-          }
-        ];
-        saveDemoTasks();
-      }
-
-      function saveDemoTasks() {
-        try {
-          localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(state.tasks));
-        } catch (e) {}
-      }
 
       // =========================================================================
-      // 5. CARTOON / PIXEL-ART SVG AVATAR RENDERER
+      // SVG AVATAR & RENDERING
       // =========================================================================
       function buildDeskSVG(agent, suffix, large = false) {
         const avatarUrl = String(agent.Avatar_URL || '').trim();
         if (avatarUrl) {
-          const w = large ? '116px' : '86px';
-          const h = large ? '106px' : '78px';
-          return `<img src="${esc(avatarUrl)}" alt="${esc(agent.Name)}" style="width:${w}; height:${h}; object-fit:cover; border-radius:16px; border:2px solid rgba(129,140,248,0.6); display:block; margin:0 auto; background:#0f172a;" />`;
+          const w = large ? '116px' : '86px', h = large ? '106px' : '78px';
+          return `<img src="${esc(avatarUrl)}" alt="${esc(agent.Name)}" style="width:${w}; height:${h}; object-fit:cover; border-radius:16px; border:2px solid rgba(129,140,248,0.6); display:block; margin:0 auto;" />`;
         }
         const gender = agent.Gender === 'female' ? 'female' : 'male';
         const style = agent.Avatar_Style || 'suit';
-        const uid = `${agent.Agent_ID}_${suffix}`.replace(/[^a-zA-Z0-9_]/g, '');
-
         const palettes = {
-          executive: { outfit: '#312e81', screen: '#818cf8', desk: '#7c4a24' },
-          engineer:  { outfit: '#0f766e', screen: '#2dd4bf', desk: '#6b4226' },
-          suit:      { outfit: '#1e3a8a', screen: '#60a5fa', desk: '#6d4527' },
-          omani:     { outfit: gender === 'male' ? '#f8fafc' : '#111827', screen: '#fbbf24', desk: '#7a4b26' },
-          academic:  { outfit: '#881337', screen: '#fb7185', desk: '#663c1f' },
-          travel:    { outfit: '#581c87', screen: '#c084fc', desk: '#6f4628' }
+          executive: { outfit: '#312e81', screen: '#818cf8' },
+          engineer:  { outfit: '#0f766e', screen: '#2dd4bf' },
+          suit:      { outfit: '#1e3a8a', screen: '#60a5fa' },
+          omani:     { outfit: gender === 'male' ? '#f8fafc' : '#111827', screen: '#fbbf24' },
+          academic:  { outfit: '#881337', screen: '#fb7185' },
+          travel:    { outfit: '#581c87', screen: '#c084fc' }
         };
         const pal = palettes[style] || palettes.suit;
         const skin = gender === 'female' ? '#f5cba7' : '#e6b28d';
-        const neck = gender === 'female' ? '#dda67f' : '#c98e67';
-
-        let hairOrHat = '';
-        let extraFace = '';
-        let chest = '';
-
-        if (style === 'omani') {
-          if (gender === 'male') {
-            hairOrHat = `
-              <path d="M39 44 C38 25 48 19 60 19 C72 19 82 25 81 44 C73 39 47 39 39 44 Z" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
-              <path d="M41 35 Q60 29 79 35" stroke="#fde68a" stroke-width="2.2" fill="none"/>
-            `;
-            extraFace = `<path d="M48 56 C50 64 55 67 60 67 C65 67 70 64 72 56 C69 61 65 63 60 63 C55 63 51 61 48 56 Z" fill="#1c1917" opacity="0.85"/>`;
-            chest = `<line x1="60" y1="73" x2="60" y2="89" stroke="#94a3b8" stroke-width="2"/><circle cx="60" cy="90" r="2.2" fill="#d97706"/>`;
-          } else {
-            hairOrHat = `
-              <path d="M37 50 C37 26 48 20 60 20 C72 20 83 26 83 50 C83 68 77 77 60 79 C43 77 37 68 37 50 Z" fill="#0f172a"/>
-              <path d="M41 37 Q60 29 79 37" stroke="#fbbf24" stroke-width="2.2" fill="none"/>
-            `;
-          }
-        } else if (style === 'engineer') {
-          if (gender === 'female') {
-            hairOrHat = `
-              <path d="M39 50 C39 30 48 24 60 24 C72 24 81 30 81 50 C81 68 75 76 60 78 C45 76 39 68 39 50 Z" fill="#334155"/>
-              <path d="M38 39 C39 23 48 19 60 19 C72 19 81 23 82 39 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.4"/>
-            `;
-          } else {
-            hairOrHat = `
-              <path d="M38 39 C39 23 48 19 60 19 C72 19 81 23 82 39 Z" fill="#14b8a6" stroke="#0f766e" stroke-width="1.4"/>
-              <rect x="35" y="36" width="50" height="4" rx="2" fill="#0d9488"/>
-            `;
-          }
-          chest = `<rect x="39" y="80" width="11" height="4" rx="1.5" fill="#fde047"/><rect x="70" y="80" width="11" height="4" rx="1.5" fill="#fde047"/>`;
-        } else if (style === 'academic') {
-          hairOrHat = gender === 'female'
-            ? `<path d="M38 50 C38 27 48 21 60 21 C72 21 82 27 82 50 C82 67 76 76 60 78 C44 76 38 67 38 50 Z" fill="#881337"/>`
-            : `<path d="M42 45 C42 28 50 23 60 23 C70 23 78 28 78 45 C73 36 67 34 60 34 C53 34 47 36 42 45 Z" fill="#334155"/>`;
-          extraFace = `
-            <rect x="46.5" y="44.5" width="10.5" height="7.5" rx="2.5" fill="rgba(255,255,255,0.22)" stroke="#f8fafc" stroke-width="1.6"/>
-            <rect x="63" y="44.5" width="10.5" height="7.5" rx="2.5" fill="rgba(255,255,255,0.22)" stroke="#f8fafc" stroke-width="1.6"/>
-            <line x1="57" y1="48" x2="63" y2="48" stroke="#f8fafc" stroke-width="1.6"/>
-          `;
-        } else {
-          hairOrHat = gender === 'female'
-            ? `<path d="M37 50 C37 26 48 20 60 20 C72 20 83 26 83 50 C83 68 77 77 60 79 C43 77 37 68 37 50 Z" fill="#1e293b"/>`
-            : `<path d="M42 45 C42 27 50 22 60 22 C70 22 78 27 78 45 C73 36 67 33 60 33 C53 33 47 36 42 45 Z" fill="#18181b"/>`;
-          if (gender === 'male') {
-            chest = `<polygon points="53,72 67,72 60,90" fill="#ffffff"/><polygon points="58,74 62,74 61.5,90 60,93 58.5,90" fill="#f59e0b"/>`;
-          }
-        }
-
-        const rx = gender === 'female' ? 14 : 16;
-        const ry = gender === 'female' ? 16.5 : 18;
-        const w = large ? '116px' : '86px';
-        const h = large ? '106px' : '78px';
-
+        const w = large ? '116px' : '86px', h = large ? '106px' : '78px';
         return `
-          <svg viewBox="0 0 120 112" style="width:${w}; height:${h}; display:block; margin:0 auto; overflow:visible;">
-            <defs>
-              <linearGradient id="desk_${uid}" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#52321a"/>
-                <stop offset="50%" stop-color="${pal.desk}"/>
-                <stop offset="100%" stop-color="#52321a"/>
-              </linearGradient>
-            </defs>
+          <svg viewBox="0 0 120 112" style="width:${w}; height:${h}; display:block; margin:0 auto;">
             <rect x="31" y="42" width="58" height="52" rx="13" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-            <g class="svg-body">
-              <path d="M26 100 C28 77 41 69 60 69 C79 69 92 77 94 100 Z" fill="${pal.outfit}" stroke="#0f172a" stroke-width="1.4"/>
-              ${chest}
-              <rect x="54" y="61" width="12" height="12" rx="4" fill="${neck}"/>
-              ${gender === 'female' ? hairOrHat : ''}
-              <ellipse cx="60" cy="48" rx="${rx}" ry="${ry}" fill="${skin}" stroke="#a16244" stroke-width="1"/>
-              ${gender === 'male' ? hairOrHat : ''}
-              <circle cx="53" cy="48" r="2.2" fill="#0f172a"/>
-              <circle cx="67" cy="48" r="2.2" fill="#0f172a"/>
-              <circle cx="53.7" cy="47.2" r="0.75" fill="#ffffff"/>
-              <circle cx="67.7" cy="47.2" r="0.75" fill="#ffffff"/>
-              <path d="M55.5 56 Q60 60 64.5 56" stroke="#854d38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-              ${extraFace}
-            </g>
-            <rect x="6" y="96" width="108" height="10" rx="3.5" fill="url(#desk_${uid})" stroke="#2d1a0d" stroke-width="1.5"/>
-            <rect x="12" y="106" width="96" height="6" rx="2" fill="#0f172a" opacity="0.88"/>
-            <path d="M39 97 L43 75 Q44 72 48 72 L72 72 Q76 72 77 75 L81 97 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.4"/>
+            <path d="M26 100 C28 77 41 69 60 69 C79 69 92 77 94 100 Z" fill="${pal.outfit}"/>
+            <ellipse cx="60" cy="48" rx="15" ry="17" fill="${skin}"/>
+            <circle cx="53" cy="48" r="2.2" fill="#0f172a"/><circle cx="67" cy="48" r="2.2" fill="#0f172a"/>
+            <path d="M55.5 56 Q60 60 64.5 56" stroke="#854d38" stroke-width="1.8" fill="none"/>
+            <rect x="6" y="96" width="108" height="10" rx="3.5" fill="#6d4527"/>
+            <path d="M39 97 L43 75 Q44 72 48 72 L72 72 Q76 72 77 75 L81 97 Z" fill="#334155"/>
             <circle cx="60" cy="84.5" r="2.6" fill="${pal.screen}"/>
           </svg>
         `;
       }
 
-      // =========================================================================
-      // 6. RENDERING PIPELINE (HEADER, KPIS, DESKS, SPEECH BUBBLE)
-      // =========================================================================
       function fmtAr(val) {
         if (val === null || val === undefined || val === '--' || val === '') return '--';
         const num = Number(val);
@@ -2272,49 +1163,29 @@ if (cfg.scriptUrl && ctx && chunks.length) {
       }
 
       function renderAll() {
-        renderHeaderAndDots();
-        renderKPIs();
-        renderDesks();
-        document.getElementById('chiefReplyText').textContent = state.lastReply;
-        document.getElementById('voiceInfoTag').textContent = `🎙️ صوت: ${cfg.voiceName} (${Number(cfg.playbackRate).toFixed(2)}x)`;
-      }
-
-      function renderHeaderAndDots() {
         const banner = document.getElementById('demoBanner');
         const pill = document.getElementById('connStatusPill');
-
         if (cfg.scriptUrl && state.connected) {
           banner.classList.remove('is-visible');
           pill.className = 'conn-pill is-live';
-          pill.textContent = '● متصل لايف';
+          pill.textContent = 'متصل لايف';
         } else {
           banner.classList.add('is-visible');
           pill.className = 'conn-pill';
-          pill.textContent = '● تجريبي';
+          pill.textContent = 'وضع تجريبي';
         }
 
         const src = state.kpis.sources || {};
         setDot('dot-factory', src.factory);
         setDot('dot-oman', src.oman);
         setDot('dot-treasury', src.treasury);
-      }
 
-      function setDot(id, isOnline) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.className = 'status-dot ' + (isOnline ? 'online' : (state.connected ? 'offline' : ''));
-      }
-
-      function renderKPIs() {
         const k = state.kpis;
         document.getElementById('kpi-preform').textContent = fmtAr(k.preform29);
-        document.getElementById('kpi-preform-sub').textContent = `OEE ${fmtAr(k.oee)}% • ${fmtAr(k.compressorHours)} س كمبريسور`;
+        document.getElementById('kpi-preform-sub').textContent = `OEE ${fmtAr(k.oee)}% • ${fmtAr(k.compressorHours)} ساعة`;
 
         document.getElementById('kpi-bottles').textContent = fmtAr(k.bottles1L);
-        const lowCount = Number(k.lowStockCount) || 0;
-        document.getElementById('kpi-bottles-sub').textContent = lowCount > 0
-          ? `⚠️ ${fmtAr(lowCount)} أصناف تحت حد الطلب`
-          : '✓ المخزون في الحدود الآمنة';
+        document.getElementById('kpi-bottles-sub').textContent = `كهرباء: ${fmtAr(k.elecPlant1)} | ${fmtAr(k.elecPlant2)}`;
 
         const omanVal = fmtAr(k.omanDue);
         document.getElementById('kpi-oman').textContent = omanVal === '--' ? '-- ر.ع' : `${omanVal} ر.ع`;
@@ -2322,31 +1193,22 @@ if (cfg.scriptUrl && ctx && chunks.length) {
 
         const trVal = fmtAr(k.totalLiquidity);
         document.getElementById('kpi-treasury').textContent = trVal === '--' ? '-- ج.م' : `${trVal} ج.م`;
-        document.getElementById('kpi-treasury-sub').textContent = `صحة الخزانة ${fmtAr(k.treasuryHealth)}/100`;
+        document.getElementById('kpi-treasury-sub').textContent = `مؤشر الصحة ${fmtAr(k.treasuryHealth)}/100`;
 
         document.getElementById('kpi-phd').textContent = `${fmtAr(k.phdDaysLeft)} يوم`;
-      }
 
-      function renderDesks() {
         state.agents.forEach(agent => {
           const mount = document.getElementById(`mount-${agent.Agent_ID}`);
           if (!mount) return;
-
           const pending = agent.Agent_ID === 'chief'
             ? state.tasks.filter(t => t.Status !== 'Done')
             : state.tasks.filter(t => t.Agent === agent.Agent_ID && t.Status !== 'Done');
-
           const count = pending.length;
           const hasUrgent = pending.some(t => t.Priority === 'عاجل');
           const isChief = agent.Agent_ID === 'chief';
-
-          const badgeHtml = count > 0
-            ? `<span class="task-badge ${hasUrgent ? 'is-urgent' : ''}">${count}</span>`
-            : '';
-
           mount.innerHTML = `
             <div class="agent-desk ${isChief ? 'is-chief' : ''}" data-action="open-agent" data-agent="${esc(agent.Agent_ID)}">
-              ${badgeHtml}
+              ${count > 0 ? `<span class="task-badge ${hasUrgent ? 'is-urgent' : ''}">${count}</span>` : ''}
               ${buildDeskSVG(agent, 'desk', isChief)}
               <p class="agent-name">${esc(agent.Name)}</p>
               <p class="agent-role">${esc(agent.Role)}</p>
@@ -2354,466 +1216,130 @@ if (cfg.scriptUrl && ctx && chunks.length) {
           `;
         });
 
-        const chief = state.agents.find(a => a.Agent_ID === 'chief');
-        if (chief) {
-          document.getElementById('chiefNameDisplay').textContent = chief.Name;
+        document.getElementById('chiefReplyText').textContent = state.lastReply;
+        const dBox = document.getElementById('decisionActionBox');
+        if (state.lastProposedDecision) {
+          document.getElementById('decisionProposedText').textContent = state.lastProposedDecision;
+          dBox.classList.add('is-visible');
+        } else {
+          dBox.classList.remove('is-visible');
         }
       }
 
+      function setDot(id, isOnline) {
+        const el = document.getElementById(id);
+        if (el) el.className = 'status-dot ' + (isOnline ? 'online' : (state.connected ? 'offline' : ''));
+      }
+
       // =========================================================================
-      // 7. COMMAND PROCESSING & LOCAL DEMO FALLBACK
+      // COMMANDS & SELF-LEARNING FEEDBACK
       // =========================================================================
       async function sendCommand(overrideText) {
         unlockAudio();
         const input = document.getElementById('commandInput');
         const text = (overrideText !== undefined ? overrideText : input.value).trim();
-        if (!text) {
-          showToast('اكتب سؤالك أو أمرك لمديرة المكتب أولاً', 'amber');
-          return;
-        }
+        if (!text) return showToast('اكتب سؤالك أو توجيهك أولاً', 'amber');
+        if (!cfg.scriptUrl) return openSettingsModal();
 
         const sendBtn = document.getElementById('sendBtn');
         const sendLabel = document.getElementById('sendBtnLabel');
         const replyEl = document.getElementById('chiefReplyText');
 
         sendBtn.disabled = true;
-        sendLabel.textContent = 'جاري الفرز...';
-        replyEl.textContent = '⏳ جاري تحليل الطلب والاتصال بالأنظمة...';
+        sendLabel.textContent = 'جاري المعالجة...';
+        replyEl.textContent = 'جاري مراجعة البيانات الحية والرد عليك...';
 
         try {
-          let result;
-          if (cfg.scriptUrl) {
-            result = await callBackend({ action: 'processInput', text });
-            state.connected = true;
-          } else {
-            await new Promise(r => setTimeout(r, 450));
-            result = runLocalDemo(text);
-          }
-
+          const result = await callBackend({ action: 'processInput', text });
+          state.connected = true;
           syncServerData(result);
-
           const added = Array.isArray(result.added_tasks) ? result.added_tasks : [];
-          if (added.length > 0) {
-            state.tasks = [...added, ...state.tasks];
-            if (!cfg.scriptUrl) saveDemoTasks();
-          }
-
-          state.lastReply = result.chief_reply || 'تم تنفيذ الطلب بنجاح.';
+          if (added.length > 0) state.tasks = [...added, ...state.tasks];
+          state.lastReply = result.chief_reply || 'تم تنفيذ توجيهك.';
+          state.lastSessionId = result.session_id || null;
+          state.lastProposedDecision = result.proposed_decision || '';
           input.value = '';
+          persistLocalCache();
           renderAll();
+          // عرض النص فوراً وتشغيل الصوت في الخلفية (Text-First UI)
           speakText(state.lastReply, { force: false, cacheIt: true });
-
-          if (added.length > 0) {
-            showToast(`تم توزيع ${added.length} مهام على الفريق`, 'emerald');
-          }
+          if (added.length > 0) showToast(`تم تسجيل ${added.length} مهمة تنفيذية`, 'emerald');
         } catch (err) {
-          state.lastReply = `تعذر إتمام الطلب: ${err.message || 'خطأ في الاتصال'}. راجع الإعدادات وتأكد من الرابط.`;
+          state.lastReply = `تعذر تنفيذ الطلب: ${err.message}`;
           renderAll();
-          showToast(err.message || 'خطأ في الاتصال بالسيرفر', 'red');
+          showToast(err.message, 'red');
         } finally {
           sendBtn.disabled = false;
           sendLabel.textContent = 'إرسال 🚀';
         }
       }
 
-      function runLocalDemo(text) {
-        const f = state.liveDetails.factory;
-        const o = state.liveDetails.oman;
-        const t = state.liveDetails.treasury;
-
-        if (/تقرير|الموقف الشامل|ملخص/.test(text)) {
-          return {
-            chief_reply: `تقرير الموقف الشامل يا دكتور إسلام: في المصنع رصيد بريفورم 29 جرام ${fmtAr(f.preform29)} وعبوات اللتر ${fmtAr(f.bottles1L)} وكفاءة التشغيل ${fmtAr(f.oee)} بالمئة، ومتبقي ${fmtAr(f.compressorRemainingHours)} ساعة لصيانة الكمبريسور. في عُمان المستحقات القائمة ${fmtAr(o.dueAmount)} ريال عُماني على ${fmtAr(o.dangerCount)} فواتير مفتوحة. وفي الخزانة إجمالي السيولة ${fmtAr(t.totalLiquidity)} جنيه ومؤشر صحة الخزانة ${fmtAr(t.healthScore)} من 100.`,
-            added_tasks: [],
-            kpis: state.kpis
-          };
+      async function handleDecisionFeedback(status) {
+        if (!cfg.scriptUrl || !state.lastSessionId) return;
+        let note = '';
+        if (status === 'Modified') {
+          note = prompt('اكتب توجيهك المعدل ليحفظه النظام في ذاكرتك القيادية:') || '';
+          if (!note.trim()) return;
         }
-
-        if (/الفريق|مهمة كل واحد|عرفيني/.test(text)) {
-          return {
-            chief_reply: 'فريق المكتب مقسم لخمسة أقسام: الإنتاج والجودة بقيادة المهندس طارق والمهندسة سارة والأستاذ محمود، التوريدات وعُمان بقيادة الأستاذ أبو سيف والأستاذة ليلى والأستاذ سامي، المالية والخزانة بقيادة الأستاذة نادية والأستاذ كريم والأستاذة هدى، الموارد البشرية والإدارة بقيادة الأستاذة منى والأستاذ عمر والأستاذة ريم، والبحث العلمي والتطوير بقيادة الدكتورة سلمى والمهندس زياد والأستاذة نور.',
-            added_tasks: [],
-            kpis: state.kpis
-          };
+        try {
+          await callBackend({ action: 'decisionFeedback', sessionId: state.lastSessionId, status, note });
+          showToast(status === 'Approved' ? 'تم اعتماد القرار وتسجيله في ذاكرة التعلم الذاتي' : 'تم حفظ ملاحظتك لتطوير قرارات النظام', 'emerald');
+          if (status === 'Modified' && note.trim()) sendCommand(note.trim());
+        } catch (e) {
+          showToast('تعذر حفظ التقييم', 'red');
         }
-
-        if (/السيولة|الشيكات|الخزانة/.test(text)) {
-          return {
-            chief_reply: `موقف الخزانة ممتاز يا دكتور: إجمالي السيولة ${fmtAr(t.totalLiquidity)} جنيه، منها ${fmtAr(t.banksBalance)} جنيه في البنوك و${fmtAr(t.mtfBalance)} جنيه في صندوق MTF، والقوة الشرائية المتاحة ${fmtAr(t.purchasingPower)} جنيه بأفق أمان ${fmtAr(t.safeHorizonDays)} يوماً.`,
-            added_tasks: [],
-            kpis: state.kpis
-          };
-        }
-
-        if (/نواقص|مخزون المصنع/.test(text)) {
-          const lowNames = (f.lowStockItems || []).map(x => x.item).join('، ');
-          return {
-            chief_reply: `نواقص مخزون المصنع تحت حد الطلب تشمل: ${lowNames || 'لا توجد نواقص حالياً'}، وفي قطع الغيار مفتاح بوش بوتن رصيده قطعتان فقط.`,
-            added_tasks: [],
-            kpis: state.kpis
-          };
-        }
-
-        if (/عُمان|عمان|مستحقات/.test(text)) {
-          return {
-            chief_reply: `مستحقات عُمان القائمة تبلغ ${fmtAr(o.dueAmount)} ريال عُماني، أبرزها هيئة الخدمات المالية بمبلغ 264.8 ريال عُماني، ورصيدك هناك ${fmtAr(o.islamEquity)} ريال ورصيد أبو سيف ${fmtAr(o.abuSeifEquity)} ريال.`,
-            added_tasks: [],
-            kpis: state.kpis
-          };
-        }
-
-        const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
-        const target = /عُمان|عمان|شحن/.test(text) ? 'oman_sales'
-          : /شيك|بنك|سيولة|خزانة/.test(text) ? 'treasury_mgr'
-          : /دكتوراه|بحث|إحصاء/.test(text) ? 'phd_res'
-          : /راتب|سلفة|موظف/.test(text) ? 'hr_pay'
-          : 'prod_mgr';
-
-        const agentObj = state.agents.find(a => a.Agent_ID === target) || state.agents[1];
-        const newTask = {
-          ID: 'T_DEMO_' + Date.now(),
-          Date: now,
-          Department: agentObj.Department,
-          Agent: agentObj.Agent_ID,
-          Priority: /عاجل|فورا|اليوم/.test(text) ? 'عاجل' : 'متوسط',
-          Task: text,
-          WhatsApp_Draft: `السلام عليكم ${agentObj.Name}، يرجى متابعة: ${text}.`,
-          Status: 'Pending'
-        };
-
-        return {
-          chief_reply: `تم تسجيل المهمة وتوجيهها فوراً إلى ${agentObj.Name} في ${agentObj.Department}.`,
-          added_tasks: [newTask],
-          kpis: state.kpis
-        };
       }
 
       // =========================================================================
-      // 8. ARABIC VOICE DICTATION (WEB SPEECH API ar-EG)
+      // VOICE DICTATION & MODALS
       // =========================================================================
-      let recognition = null;
-      let isListening = false;
-
+      let recognition = null, isListening = false;
       function toggleMic() {
         unlockAudio();
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SR) {
-          showToast('المتصفح لا يدعم الإملاء الصوتي، اكتب أمرك مباشرة', 'red');
-          return;
-        }
-        if (isListening && recognition) {
-          recognition.stop();
-          return;
-        }
+        if (!SR) return showToast('المتصفح لا يدعم الإملاء الصوتي', 'red');
+        if (isListening && recognition) return recognition.stop();
         stopAllAudio();
         const micBtn = document.getElementById('micBtn');
         const hint = document.getElementById('micHint');
-
         recognition = new SR();
         recognition.lang = 'ar-EG';
-        recognition.interimResults = false;
-        recognition.continuous = false;
-
-        recognition.onstart = () => {
-          isListening = true;
-          micBtn.classList.add('is-listening');
-          hint.textContent = '🔴 جاري الاستماع... تحدث الآن';
-          hint.style.color = '#fb7185';
-        };
+        recognition.onstart = () => { isListening = true; micBtn.classList.add('is-listening'); hint.textContent = 'تحدث الآن...'; };
         recognition.onresult = (e) => {
-          const transcript = e.results?.[0]?.[0]?.transcript || '';
-          if (transcript.trim()) {
-            document.getElementById('commandInput').value = transcript.trim();
-            sendCommand(transcript.trim());
-          }
+          const t = e.results?.[0]?.[0]?.transcript || '';
+          if (t.trim()) { document.getElementById('commandInput').value = t.trim(); sendCommand(t.trim()); }
         };
-        recognition.onerror = () => {
-          showToast('تعذر التقاط الصوت، حاول مرة أخرى', 'amber');
-        };
-        recognition.onend = () => {
-          isListening = false;
-          micBtn.classList.remove('is-listening');
-          hint.textContent = 'جاهز للأوامر الصوتية والنصية';
-          hint.style.color = '#94a3b8';
-        };
-
-        try {
-          recognition.start();
-        } catch (e) {
-          showToast('تأكد من السماح بصلاحية الميكروفون', 'red');
-        }
+        recognition.onend = () => { isListening = false; micBtn.classList.remove('is-listening'); hint.textContent = 'اضغط الميكروفون للتحدث'; };
+        try { recognition.start(); } catch (e) {}
       }
 
-      // =========================================================================
-      // 9. MODALS MANAGEMENT (SETTINGS, AGENT, SYSTEM BREAKDOWN)
-      // =========================================================================
-      function openModal(id) {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('is-open');
-      }
-
-      function closeModal(id) {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('is-open');
-        if (id === 'agentModal') state.activeAgentId = null;
-      }
+      function openModal(id) { const el = document.getElementById(id); if (el) el.classList.add('is-open'); }
+      function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('is-open'); }
 
       function openSettingsModal() {
         document.getElementById('cfgScriptUrl').value = cfg.scriptUrl || '';
         document.getElementById('cfgPin').value = cfg.pin || '1397';
-        document.getElementById('cfgVoice').value = cfg.voiceName || 'Vindemiatrix';
+        document.getElementById('cfgVoice').value = cfg.voiceName || 'EXAVITQu4vr4xnSDxMaL';
         document.getElementById('cfgSpeed').value = String(cfg.playbackRate || 1.05);
         document.getElementById('cfgSpeedLabel').textContent = `${Number(cfg.playbackRate || 1.05).toFixed(2)}x`;
         document.getElementById('cfgAutoSpeak').checked = !!cfg.autoSpeak;
-
-        const fb = document.getElementById('settingsFeedback');
-        fb.className = 'feedback-box';
-        fb.textContent = '';
         openModal('settingsModal');
       }
 
       async function saveAndTestSettings() {
         unlockAudio();
         cfg.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
-        cfg.forceDemo = !cfg.scriptUrl;
         cfg.pin = document.getElementById('cfgPin').value.trim() || '1397';
-        cfg.voiceName = document.getElementById('cfgVoice').value || 'Vindemiatrix';
+        cfg.voiceName = document.getElementById('cfgVoice').value || 'EXAVITQu4vr4xnSDxMaL';
         cfg.playbackRate = parseFloat(document.getElementById('cfgSpeed').value) || 1.05;
         cfg.autoSpeak = document.getElementById('cfgAutoSpeak').checked;
         saveConfig();
-
-        const btn = document.getElementById('saveSettingsBtn');
         const fb = document.getElementById('settingsFeedback');
-
-        if (!cfg.scriptUrl) {
-          state.connected = false;
-          loadDemoTasks();
-          renderAll();
-          fb.className = 'feedback-box is-visible ok';
-          fb.textContent = 'تم حفظ الإعدادات. يعمل النظام حالياً في وضع العرض التجريبي.';
-          return;
-        }
-
-        btn.disabled = true;
-        btn.textContent = '⏳ جاري الاختبار والمزامنة...';
         const ok = await refreshState(false, true);
-        btn.disabled = false;
-        btn.textContent = '💾 حفظ واختبار الاتصال';
-
-        if (ok) {
-          const s = state.kpis.sources || {};
-          fb.className = 'feedback-box is-visible ok';
-          fb.textContent = `✅ تم الاتصال بنجاح! المصنع: ${s.factory ? 'متصل' : 'غير مربوط'} | عُمان: ${s.oman ? 'متصل' : 'غير مربوط'} | الخزانة: ${s.treasury ? 'متصل' : 'غير مربوط'}`;
-        } else {
-          fb.className = 'feedback-box is-visible err';
-          fb.textContent = '❌ تعذر الاتصال بالسيرفر. تأكد من صحة رابط Web App ورمز الدخول PIN.';
-        }
+        fb.className = 'feedback-box is-visible ' + (ok ? 'ok' : 'err');
+        fb.textContent = ok ? 'تم الاتصال بالسيرفر وتحديث البيانات الحية بنجاح!' : 'تعذر الاتصال؛ تأكد من الرابط وكود PIN.';
       }
 
-      async function testVoiceNow() {
-        unlockAudio();
-        cfg.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
-        cfg.pin = document.getElementById('cfgPin').value.trim() || '1397';
-        cfg.voiceName = document.getElementById('cfgVoice').value || 'Vindemiatrix';
-        cfg.playbackRate = parseFloat(document.getElementById('cfgSpeed').value) || 1.05;
-        saveConfig();
-        renderAll();
-
-        const btn = document.getElementById('testVoiceBtn');
-        const lbl = document.getElementById('testVoiceLabel');
-        btn.disabled = true;
-        lbl.textContent = 'جاري تشغيل الصوت...';
-
-        await speakText('أهلاً بيك يا دكتور إسلام، صوت مديرة المكتب جاهز وكل الأنظمة شغالة تمام.', {
-          force: true,
-          cacheIt: false
-        });
-
-        btn.disabled = false;
-        lbl.textContent = 'تجربة الصوت الآن';
-      }
-
-      // Agent Modal (Tasks + Customize)
-      function openAgentModal(agentId) {
-        const agent = state.agents.find(a => a.Agent_ID === agentId);
-        if (!agent) return;
-        state.activeAgentId = agentId;
-        state.activeAgentTab = 'tasks';
-        state.draftAgent = { ...agent };
-
-        document.getElementById('agentModalName').textContent = agent.Name;
-        document.getElementById('agentModalRole').textContent = `${agent.Role} • ${agent.Department}`;
-        document.getElementById('agentModalAvatar').innerHTML =
-          `<div style="transform:scale(0.62); transform-origin:bottom center;">${buildDeskSVG(agent, 'mhdr', false)}</div>`;
-
-        switchAgentTab('tasks');
-        openModal('agentModal');
-      }
-
-      function switchAgentTab(tab) {
-        state.activeAgentTab = tab;
-        document.getElementById('tabTasksBtn').className = 'tab-btn ' + (tab === 'tasks' ? 'is-active' : '');
-        document.getElementById('tabCustomBtn').className = 'tab-btn ' + (tab === 'customize' ? 'is-active' : '');
-        if (tab === 'tasks') renderAgentTasks();
-        else renderAgentCustomize();
-      }
-
-      function renderAgentTasks() {
-        const body = document.getElementById('agentModalBody');
-        const isChief = state.activeAgentId === 'chief';
-        const list = isChief
-          ? state.tasks
-          : state.tasks.filter(t => t.Agent === state.activeAgentId);
-
-        if (!list.length) {
-          body.innerHTML = `
-            <div class="form-section" style="text-align:center; padding:1.75rem 1rem;">
-              <div style="font-size:2rem;">✨</div>
-              <p style="margin:0; font-weight:900; color:#ffffff;">لا توجد مهام معلقة حالياً</p>
-              <p style="margin:0; font-size:0.78rem; color:#94a3b8;">يمكنك تكليف هذا الوكيل بمهام جديدة من خلال مديرة المكتب.</p>
-            </div>
-          `;
-          return;
-        }
-
-        body.innerHTML = list.map(t => {
-          const done = t.Status === 'Done';
-          const tagCls = t.Priority === 'عاجل' ? 'tag-urgent' : (t.Priority === 'متوسط' ? 'tag-med' : 'tag-norm');
-          const owner = (state.agents.find(a => a.Agent_ID === t.Agent) || {}).Name || t.Agent;
-          const wa = String(t.WhatsApp_Draft || '').trim();
-          const waLink = wa ? `https://wa.me/?text=${encodeURIComponent(wa)}` : '';
-          const rep = String(t.Agent_Response || '').trim();
-          return `
-            <div class="task-card ${done ? 'is-done' : ''}">
-              <div class="task-top">
-                <button type="button" class="check-btn ${done ? 'is-checked' : ''}" data-action="toggle-task" data-task-id="${esc(t.ID)}" data-next-status="${done ? 'Pending' : 'Done'}">✓</button>
-                <div style="flex:1; min-width:0;">
-                  <p style="margin:0 0 0.4rem; font-size:0.86rem; font-weight:700; color:#f8fafc; ${done ? 'text-decoration:line-through;' : ''}">${esc(t.Task)}</p>
-                  <div style="display:flex; flex-wrap:wrap; gap:0.35rem; align-items:center;">
-                    <span class="tag-pill ${tagCls}">${esc(t.Priority || 'عادي')}</span>
-                    <span class="tag-pill tag-norm">${done ? 'مكتملة' : 'قيد التنفيذ'}</span>
-                    ${isChief ? `<span class="tag-pill tag-med">${esc(owner)}</span>` : ''}
-                  </div>
-                </div>
-              </div>
-              ${rep ? `
-                <div class="form-section" style="padding:0.65rem; background:rgba(79,70,229,0.12); border-color:rgba(129,140,248,0.4);">
-                  <p style="margin:0; font-size:0.74rem; font-weight:800; color:#a5b4fc;">تقرير وحل الوكيل:</p>
-                  <p style="margin:0; font-size:0.8rem; color:#f1f5f9; white-space:pre-line; line-height:1.6;">${esc(rep)}</p>
-                </div>
-              ` : ''}
-              ${wa ? `
-                <div class="wa-box">
-                  <p style="margin:0; font-size:0.74rem; font-weight:800; color:#6ee7b7;">💬 مسودة واتساب جاهزة:</p>
-                  <p style="margin:0; font-size:0.8rem; color:#e2e8f0;">${esc(wa)}</p>
-                  <div class="wa-actions">
-                    <button type="button" class="btn btn-sm" data-action="copy-wa" data-wa="${esc(wa)}">📋 نسخ الرسالة</button>
-                    <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-emerald">📤 فتح في واتساب</a>
-                  </div>
-                </div>
-              ` : ''}
-            </div>
-          `;
-        }).join('');
-      }
-
-      async function toggleTask(taskId, nextStatus) {
-        const task = state.tasks.find(t => String(t.ID) === String(taskId));
-        if (!task) return;
-        const prev = task.Status;
-        task.Status = nextStatus;
-        renderDesks();
-        renderAgentTasks();
-
-        if (!cfg.scriptUrl) {
-          saveDemoTasks();
-          showToast(nextStatus === 'Done' ? 'تم إنجاز المهمة' : 'تمت إعادة المهمة لقيد التنفيذ', 'emerald');
-          return;
-        }
-
-        try {
-          await callBackend({ action: 'toggleTask', id: taskId, status: nextStatus });
-          showToast('تم تحديث الحالة في Google Sheets', 'emerald');
-        } catch (err) {
-          task.Status = prev;
-          renderDesks();
-          renderAgentTasks();
-          showToast(err.message || 'تعذر تحديث المهمة', 'red');
-        }
-      }
-
-      function renderAgentCustomize() {
-        const d = state.draftAgent;
-        if (!d) return;
-        const body = document.getElementById('agentModalBody');
-        body.innerHTML = `
-          <div class="form-section" style="text-align:center;">
-            ${buildDeskSVG(d, 'preview', true)}
-            <p style="margin:0; font-size:0.74rem; color:#94a3b8;">معاينة فورية لشخصية الوكيل</p>
-          </div>
-          <div>
-            <label class="field-label" for="draftAgentName">الاسم</label>
-            <input type="text" id="draftAgentName" class="field-input" value="${esc(d.Name)}" />
-          </div>
-          <div>
-            <label class="field-label">النوع</label>
-            <div class="gender-grid">
-              <button type="button" class="choice-card ${d.Gender === 'male' ? 'is-selected' : ''}" data-action="set-gender" data-gender="male">👨 ذكر</button>
-              <button type="button" class="choice-card ${d.Gender === 'female' ? 'is-selected' : ''}" data-action="set-gender" data-gender="female">👩 أنثى</button>
-            </div>
-          </div>
-          <div>
-            <label class="field-label">نمط الزي والمظهر</label>
-            <div class="styles-grid">
-              ${AVATAR_STYLES.map(s => `
-                <button type="button" class="choice-card ${d.Avatar_Style === s.id ? 'is-selected' : ''}" data-action="set-style" data-style="${s.id}">
-                  ${s.label}
-                </button>
-              `).join('')}
-            </div>
-          </div>
-          <button type="button" class="btn btn-emerald" id="saveAgentBtn" data-action="save-agent">💾 حفظ التعديلات</button>
-        `;
-      }
-
-      async function saveAgentChanges() {
-        const d = state.draftAgent;
-        if (!d) return;
-        const nameInput = document.getElementById('draftAgentName');
-        const newName = (nameInput ? nameInput.value : d.Name).trim() || d.Name;
-        d.Name = newName;
-
-        const idx = state.agents.findIndex(a => a.Agent_ID === d.Agent_ID);
-        if (idx === -1) return;
-        state.agents[idx] = { ...d };
-        renderDesks();
-        document.getElementById('agentModalName').textContent = d.Name;
-        document.getElementById('agentModalAvatar').innerHTML =
-          `<div style="transform:scale(0.62); transform-origin:bottom center;">${buildDeskSVG(d, 'mhdr', false)}</div>`;
-
-        if (!cfg.scriptUrl) {
-          showToast('تم حفظ تعديلات الشخصية محلياً', 'emerald');
-          return;
-        }
-
-        const btn = document.getElementById('saveAgentBtn');
-        btn.disabled = true;
-        btn.textContent = '⏳ جاري الحفظ...';
-        try {
-          await callBackend({
-            action: 'updateAgent',
-            agent: { Agent_ID: d.Agent_ID, Name: d.Name, Gender: d.Gender, Avatar_Style: d.Avatar_Style }
-          });
-          showToast('تم حفظ التعديلات في Google Sheets', 'emerald');
-        } catch (err) {
-          showToast(err.message || 'تعذر حفظ التعديلات بالسيرفر', 'red');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = '💾 حفظ التعديلات';
-        }
-      }
-
-      // Live System Breakdown Modal
       function openSystemBreakdown(sysKey) {
         const titleEl = document.getElementById('sysModalTitle');
         const bodyEl = document.getElementById('sysModalBody');
@@ -2821,278 +1347,229 @@ if (cfg.scriptUrl && ctx && chunks.length) {
         if (sysKey === 'factory') {
           const f = state.liveDetails.factory || {};
           const m = f.monthStats || {};
-          const lowInv = f.lowStockItems || [];
-          const lowSp = f.lowSpareParts || [];
-          titleEl.textContent = '🏭 تفاصيل نظام المصنع (EIPI ERP)';
+          const p = f.payrollStats || {};
+          const elec = f.electricity || {};
+          const loads = f.planningLoads || [];
+          titleEl.textContent = '🏭 تفاصيل المصنع الحية (EIPI ERP)';
           bodyEl.innerHTML = `
-            <div class="metric-row"><span>رصيد بريفورم 29 جم</span><strong>${fmtAr(f.preform29)} قطعة</strong></div>
-            <div class="metric-row"><span>رصيد عبوات 1 لتر</span><strong>${fmtAr(f.bottles1L)} عبوة</strong></div>
-            <div class="metric-row"><span>ساعات صيانة الكمبريسور المتبقية</span><strong>${fmtAr(f.compressorRemainingHours)} ساعة</strong></div>
-            <div class="metric-row"><span>كفاءة المعدات الكلية (OEE)</span><strong>${fmtAr(f.oee)}% (Six Sigma ${f.sixSigma ? f.sixSigma.level : '-'})</strong></div>
-            <div class="metric-row"><span>إنتاج الشهر / الهالك</span><strong>${fmtAr(m.production)} / ${fmtAr(m.waste)}</strong></div>
-            <div class="metric-row"><span>الفحص اليومي</span><strong>${f.inspectionToday ? `${f.inspectionToday.completed} من ${f.inspectionToday.total}` : '--'}</strong></div>
+            <div class="metric-row"><span>بريفورم 29 جم</span><strong>${fmtAr(f.preform29)} قطعة</strong></div>
+            <div class="metric-row"><span>عبوات 1 لتر</span><strong>${fmtAr(f.bottles1L)} عبوة</strong></div>
+            <div class="metric-row"><span>رصيد الكهرباء (مصنع 1 / مصنع 2)</span><strong>${fmtAr(elec.plant1)} / ${fmtAr(elec.plant2)}</strong></div>
+            <div class="metric-row"><span>ساعات الكمبروسور المتبقية (تنبيه عند 50)</span><strong>${fmtAr(f.compressorRemainingHours)} ساعة</strong></div>
+            <div class="metric-row"><span>كفاءة التشغيل (OEE)</span><strong>${fmtAr(f.oee)}%</strong></div>
+            <div class="metric-row"><span>إجمالي مرتبات الشهر الحالي (صافي)</span><strong>${fmtAr(p.currentMonthGross)} ج.م (${fmtAr(p.currentMonthNet)} ج.م)</strong></div>
+            <div class="metric-row"><span>إجمالي مرتبات الشهر السابق (صافي)</span><strong>${fmtAr(p.prevMonthGross)} ج.م (${fmtAr(p.prevMonthNet)} ج.م)</strong></div>
+            <div class="metric-row"><span>رصيد عهدة المصنع التراكمي الكلي</span><strong>${fmtAr(m.pettyCashTotalBalance)} ج.م</strong></div>
             <div class="form-section">
-              <p class="section-heading">⚠️ أصناف تحت حد الطلب (${lowInv.length})</p>
-              ${lowInv.length ? lowInv.map(i => `<div class="metric-row"><span>${esc(i.item)}</span><strong>${fmtAr(i.qty)} / الحد ${fmtAr(i.min)}</strong></div>`).join('') : '<p style="margin:0; font-size:0.8rem; color:#94a3b8;">لا توجد نواقص مخزون</p>'}
-            </div>
-            <div class="form-section">
-              <p class="section-heading">🔧 قطع غيار تحتاج إعادة طلب (${lowSp.length})</p>
-              ${lowSp.length ? lowSp.map(p => `<div class="metric-row"><span>${esc(p.name)}</span><strong>${fmtAr(p.qty)} / الحد ${fmtAr(p.reorder)}</strong></div>`).join('') : '<p style="margin:0; font-size:0.8rem; color:#94a3b8;">قطع الغيار متوفرة</p>'}
+              <p class="section-heading">🚚 جدول النقلات والتحميل والغطاء (${loads.length})</p>
+              ${loads.length ? loads.map(l => `<div class="metric-row"><span>${esc(l.date)} (${esc(l.day)}) - ${esc(l.client)} | إذن ${esc(l.ezn)}</span><strong>تحميل ${fmtAr(l.tahmeel)} | غطاء: ${esc(l.ghtaa)}</strong></div>`).join('') : '<p style="margin:0; font-size:0.8rem; color:#94a3b8;">لا توجد نقلات مجدولة حالياً</p>'}
             </div>
           `;
         } else if (sysKey === 'oman') {
           const o = state.liveDetails.oman || {};
           const debtors = o.topDebtors || [];
-          const stock = o.openStock || [];
-          titleEl.textContent = '🇴🇲 تفاصيل أعمال عُمان (السيف الزاهر)';
+          titleEl.textContent = '🇴🇲 تفاصيل عمليات عُمان (السيف الزاهر)';
           bodyEl.innerHTML = `
-            <div class="metric-row"><span>إجمالي المستحقات القائمة</span><strong>${fmtAr(o.dueAmount)} ر.ع</strong></div>
-            <div class="metric-row"><span>الكاش المتاح بعُمان</span><strong>${fmtAr(o.cashInOman)} ر.ع</strong></div>
-            <div class="metric-row"><span>صافي رصيد د. إسلام</span><strong>${fmtAr(o.islamEquity)} ر.ع</strong></div>
-            <div class="metric-row"><span>صافي رصيد أ. أبو سيف</span><strong>${fmtAr(o.abuSeifEquity)} ر.ع</strong></div>
-            <div class="metric-row"><span>الربح التراكمي</span><strong>${fmtAr(o.cumProfit)} ر.ع</strong></div>
+            <div class="metric-row"><span>إجمالي المستحقات</span><strong>${fmtAr(o.dueAmount)} ر.ع</strong></div>
+            <div class="metric-row"><span>حقوق د. إسلام / حقوق أبو سيف</span><strong>${fmtAr(o.islamEquity)} / ${fmtAr(o.abuSeifEquity)} ر.ع</strong></div>
+            <div class="metric-row"><span>الأرباح التراكمية</span><strong>${fmtAr(o.cumProfit)} ر.ع</strong></div>
             <div class="form-section">
-              <p class="section-heading">📋 الفواتير المفتوحة والمديونيات</p>
-              ${debtors.length ? debtors.map(d => `<div class="metric-row"><span>${esc(d.client)} (${esc(d.invoice)})</span><strong>${fmtAr(d.remaining)} ر.ع</strong></div>`).join('') : '<p style="margin:0; font-size:0.8rem; color:#94a3b8;">لا توجد فواتير مفتوحة</p>'}
-            </div>
-            <div class="form-section">
-              <p class="section-heading">📦 المخزون المتبقي بعُمان</p>
-              ${stock.length ? stock.map(s => `<div class="metric-row"><span>${esc(s.name)}</span><strong>${fmtAr(s.balance)} ${esc(s.unit)}</strong></div>`).join('') : '<p style="margin:0; font-size:0.8rem; color:#94a3b8;">لا يوجد رصيد مخزني</p>'}
+              <p class="section-heading">كبار المدينين</p>
+              ${debtors.map(d => `<div class="metric-row"><span>${esc(d.client)} (${esc(d.invoice)})</span><strong>${fmtAr(d.remaining)} ر.ع</strong></div>`).join('') || '<p style="margin:0; font-size:0.8rem; color:#94a3b8;">لا يوجد</p>'}
             </div>
           `;
         } else if (sysKey === 'treasury') {
           const t = state.liveDetails.treasury || {};
           const banks = t.banks || [];
-          titleEl.textContent = '🏦 تفاصيل الخزانة والسيولة والشيكات';
+          titleEl.textContent = '💰 تفاصيل الخزانة والسيولة';
           bodyEl.innerHTML = `
-            <div class="metric-row"><span>إجمالي السيولة الكلية</span><strong>${fmtAr(t.totalLiquidity)} ج.م</strong></div>
-            <div class="metric-row"><span>إجمالي أرصدة البنوك</span><strong>${fmtAr(t.banksBalance)} ج.م</strong></div>
-            <div class="metric-row"><span>صندوق أسواق النقد (MTF)</span><strong>${fmtAr(t.mtfBalance)} ج.م</strong></div>
-            <div class="metric-row"><span>القوة الشرائية المتاحة</span><strong>${fmtAr(t.purchasingPower)} ج.م</strong></div>
-            <div class="metric-row"><span>مؤشر صحة الخزانة / أفق الأمان</span><strong>${fmtAr(t.healthScore)}/100 • ${fmtAr(t.safeHorizonDays)} يوم</strong></div>
+            <div class="metric-row"><span>السيولة الكلية</span><strong>${fmtAr(t.totalLiquidity)} ج.م</strong></div>
+            <div class="metric-row"><span>أرصدة البنوك / صناديق MTF</span><strong>${fmtAr(t.banksBalance)} / ${fmtAr(t.mtfBalance)} ج.م</strong></div>
+            <div class="metric-row"><span>القوة الشرائية فوق الأمان</span><strong>${fmtAr(t.purchasingPower)} ج.م</strong></div>
             <div class="form-section">
-              <p class="section-heading">💳 توزيع الأرصدة على البنوك والصناديق</p>
-              ${banks.length ? banks.map(b => `<div class="metric-row"><span>${esc(b.bank)}</span><strong>${fmtAr(b.balance)} ج.م</strong></div>`).join('') : '<p style="margin:0; font-size:0.8rem; color:#94a3b8;">لا توجد بيانات بنوك</p>'}
+              <p class="section-heading">تفاصيل البنوك</p>
+              ${banks.map(b => `<div class="metric-row"><span>${esc(b.bank)}</span><strong>${fmtAr(b.balance)} ج.م</strong></div>`).join('')}
             </div>
           `;
         } else {
-          titleEl.textContent = '🎓 متابعة الدكتوراه والبحث العلمي';
+          titleEl.textContent = '🎓 متابعة رسالة الدكتوراه';
           bodyEl.innerHTML = `
-            <div class="metric-row"><span>الوقت المتبقي لمقابلة الدكتوراه</span><strong>${fmtAr(state.kpis.phdDaysLeft)} يوم</strong></div>
-            <div class="metric-row"><span>الموعد المستهدف</span><strong>2027-01-05</strong></div>
-            <p style="margin:0; font-size:0.82rem; color:#cbd5e1;">تُتابع د. سلمى والمهندس زياد وأستاذة نور مراجعة الإطار النظري والتحليل الإحصائي والربط مع بيانات المصنع.</p>
+            <div class="metric-row"><span>المتبقي على الموعد المستهدف</span><strong>${fmtAr(state.kpis.phdDaysLeft)} يوم (2027-01-05)</strong></div>
+            <p style="margin:0; font-size:0.82rem; color:#cbd5e1;">جامعة مدينة السادات — إدارة الأزمات والمرونة الاستراتيجية في مصانع البلاستيك بمجمع مرغم (240 مصنعاً).</p>
           `;
         }
-
         openModal('systemDetailsModal');
       }
-function openEmailModal() {
-        document.getElementById('emailToInput').value = '';
-        document.getElementById('emailSubjectInput').value = '';
-        document.getElementById('emailBodyInput').value = '';
-        const fb = document.getElementById('emailFeedback');
-        fb.className = 'feedback-box';
-        fb.textContent = '';
-        openModal('emailModal');
+
+      function runWhatIfSimulator() {
+        const amt = Number(document.getElementById('simAmount').value) || 0;
+        const type = document.getElementById('simType').value;
+        const t = state.liveDetails.treasury || {};
+        const liq = Number(t.totalLiquidity) || Number(state.kpis.totalLiquidity) || 0;
+        const afterLiq = liq - amt;
+        const safeLimit = 350000;
+        const isSafe = afterLiq >= safeLimit;
+        const box = document.getElementById('simResultBox');
+        box.style.display = 'block';
+        box.innerHTML = `
+          <div class="metric-row"><span>السيولة الحالية</span><strong>${fmtAr(liq)} ج.م</strong></div>
+          <div class="metric-row"><span>السيولة بعد القرار</span><strong style="color:${isSafe ? '#6ee7b7' : '#fca5a5'}">${fmtAr(afterLiq)} ج.م</strong></div>
+          <p style="margin:0.4rem 0 0; font-size:0.82rem; font-weight:800; color:${isSafe ? '#6ee7b7' : '#fca5a5'};">
+            ${isSafe
+              ? `✅ القرار آمن: يتبقى فوق حد الأمان (350 ألف ج.م.) مبلغ ${fmtAr(afterLiq - safeLimit)} ج.م.`
+              : `⛔ تحذير خط أحمر: هذا المبلغ يكسر حد الأمان الصارم بمقدار ${fmtAr(safeLimit - afterLiq)} ج.م.! الحد الأقصى المسموح به حالياً هو ${fmtAr(Math.max(0, liq - safeLimit))} ج.م.`}
+          </p>
+        `;
+      }
+
+      function openAgentModal(agentId) {
+        const agent = state.agents.find(a => a.Agent_ID === agentId);
+        if (!agent) return;
+        state.activeAgentId = agentId;
+        state.draftAgent = { ...agent };
+        document.getElementById('agentModalName').textContent = agent.Name;
+        document.getElementById('agentModalRole').textContent = `${agent.Role} • ${agent.Department}`;
+        document.getElementById('agentModalAvatar').innerHTML = `<div style="transform:scale(0.62); transform-origin:bottom center;">${buildDeskSVG(agent, 'mhdr', false)}</div>`;
+        switchAgentTab('tasks');
+        openModal('agentModal');
+      }
+
+      function switchAgentTab(tab) {
+        document.getElementById('tabTasksBtn').className = 'tab-btn ' + (tab === 'tasks' ? 'is-active' : '');
+        document.getElementById('tabCustomBtn').className = 'tab-btn ' + (tab === 'customize' ? 'is-active' : '');
+        const body = document.getElementById('agentModalBody');
+        if (tab === 'tasks') {
+          const list = state.activeAgentId === 'chief' ? state.tasks : state.tasks.filter(t => t.Agent === state.activeAgentId);
+          body.innerHTML = list.length ? list.map(t => {
+            const done = t.Status === 'Done';
+            const wa = String(t.WhatsApp_Draft || '').trim();
+            return `
+              <div class="task-card ${done ? 'is-done' : ''}">
+                <div class="task-top">
+                  <button type="button" class="check-btn ${done ? 'is-checked' : ''}" data-action="toggle-task" data-task-id="${esc(t.ID)}" data-next-status="${done ? 'Pending' : 'Done'}">✓</button>
+                  <div style="flex:1;">
+                    <p style="margin:0 0 0.4rem; font-size:0.86rem; font-weight:700;">${esc(t.Task)}</p>
+                    <span class="tag-pill tag-norm">${esc(t.Priority || 'عادي')}</span>
+                  </div>
+                </div>
+                ${t.Agent_Response ? `<div class="form-section" style="padding:0.6rem;"><p style="margin:0; font-size:0.8rem;">${esc(t.Agent_Response)}</p></div>` : ''}
+                ${wa ? `<div class="wa-box"><p style="margin:0; font-size:0.8rem;">${esc(wa)}</p><div class="wa-actions"><a href="https://wa.me/?text=${encodeURIComponent(wa)}" target="_blank" class="btn btn-sm btn-emerald">إرسال واتساب</a></div></div>` : ''}
+              </div>
+            `;
+          }).join('') : '<p style="text-align:center; color:#94a3b8;">لا توجد مهام معلقة حالياً.</p>';
+        } else {
+          const d = state.draftAgent;
+          body.innerHTML = `
+            <div><label class="field-label">الاسم</label><input type="text" id="draftAgentName" class="field-input" value="${esc(d.Name)}" /></div>
+            <div class="gender-grid">
+              <button type="button" class="choice-card ${d.Gender === 'male' ? 'is-selected' : ''}" data-action="set-gender" data-gender="male">رجل</button>
+              <button type="button" class="choice-card ${d.Gender === 'female' ? 'is-selected' : ''}" data-action="set-gender" data-gender="female">سيدة</button>
+            </div>
+            <div class="styles-grid">
+              ${AVATAR_STYLES.map(s => `<button type="button" class="choice-card ${d.Avatar_Style === s.id ? 'is-selected' : ''}" data-action="set-style" data-style="${s.id}">${s.label}</button>`).join('')}
+            </div>
+            <button type="button" class="btn btn-emerald" data-action="save-agent">حفظ التعديلات</button>
+          `;
+        }
+      }
+
+      async function toggleTask(taskId, nextStatus) {
+        const task = state.tasks.find(t => String(t.ID) === String(taskId));
+        if (!task) return;
+        task.Status = nextStatus;
+        renderAll();
+        switchAgentTab('tasks');
+        if (cfg.scriptUrl) {
+          try { await callBackend({ action: 'toggleTask', id: taskId, status: nextStatus }); showToast('تم تحديث الحالة', 'emerald'); } catch (e) {}
+        }
+      }
+
+      async function saveAgentChanges() {
+        const d = state.draftAgent;
+        if (!d) return;
+        d.Name = (document.getElementById('draftAgentName').value || d.Name).trim();
+        const idx = state.agents.findIndex(a => a.Agent_ID === d.Agent_ID);
+        if (idx !== -1) state.agents[idx] = { ...d };
+        renderAll();
+        if (cfg.scriptUrl) {
+          try { await callBackend({ action: 'updateAgent', agent: d }); showToast('تم الحفظ في الشيت', 'emerald'); } catch (e) {}
+        }
       }
 
       async function submitChiefEmail() {
         const to = document.getElementById('emailToInput').value.trim();
-        const subject = document.getElementById('emailSubjectInput').value.trim() || 'توجيه من مكتب د. إسلام فوزي';
+        const subject = document.getElementById('emailSubjectInput').value.trim() || 'مراسلة من مكتب د. إسلام فوزي';
         const body = document.getElementById('emailBodyInput').value.trim();
         const fb = document.getElementById('emailFeedback');
-        const btn = document.getElementById('sendEmailSubmitBtn');
-
-        if (!body) {
-          fb.className = 'feedback-box is-visible err';
-          fb.textContent = 'يرجى كتابة نص الإيميل أولاً.';
-          return;
-        }
-        if (!cfg.scriptUrl) {
-          fb.className = 'feedback-box is-visible err';
-          fb.textContent = 'يجب الربط بـ Google Apps Script أولاً لإرسال الإيميلات.';
-          return;
-        }
-
-        btn.disabled = true;
-        btn.textContent = 'جاري الإرسال...';
-        fb.className = 'feedback-box';
-
+        if (!body || !cfg.scriptUrl) return;
         try {
           await callBackend({ action: 'sendChiefEmail', to, subject, body });
           fb.className = 'feedback-box is-visible ok';
-          fb.textContent = `تم إرسال الإيميل بنجاح إلى: ${to || 'الإيميل المسجل في Q3'}`;
-          showToast('تم إرسال الإيميل عبر مديرة المكتب بنجاح', 'emerald');
-          setTimeout(() => closeModal('emailModal'), 1200);
+          fb.textContent = 'تم إرسال الإيميل بنجاح!';
+          setTimeout(() => closeModal('emailModal'), 1000);
         } catch (err) {
           fb.className = 'feedback-box is-visible err';
-          fb.textContent = err.message || 'تعذر إرسال الإيميل.';
-          showToast(err.message || 'فشل إرسال الإيميل', 'red');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'إرسال الإيميل الآن';
+          fb.textContent = err.message;
         }
       }
-      // =========================================================================
-      // 10. CENTRALIZED EVENT DELEGATION & GLOBAL HELPERS
-      // =========================================================================
-      document.addEventListener('click', function (e) {
-        // Close modal if backdrop itself was clicked
-        if (e.target && e.target.classList && e.target.classList.contains('modal-backdrop')) {
-          closeModal(e.target.id);
-          return;
-        }
 
+      document.addEventListener('click', function (e) {
+        if (e.target && e.target.classList && e.target.classList.contains('modal-backdrop')) return closeModal(e.target.id);
         const trigger = e.target.closest('[data-action]');
         if (!trigger) return;
-
         const action = trigger.getAttribute('data-action');
-        switch (action) {
-          case 'open-settings':
-            openSettingsModal();
-            break;
-          case 'close-modal':
-            closeModal(trigger.getAttribute('data-modal'));
-            break;
-          case 'save-settings':
-            saveAndTestSettings();
-            break;
-          case 'demo-mode':
-            cfg.scriptUrl = '';
-            cfg.forceDemo = true;
-            saveConfig();
-            state.connected = false;
-            loadDemoTasks();
-            renderAll();
-            closeModal('settingsModal');
-            showToast('تم التحويل لوضع العرض التجريبي', 'amber');
-            break;
-          case 'test-voice':
-            testVoiceNow();
-            break;
-          case 'replay-voice':
-            replayLastVoice();
-            break;
-          case 'stop-voice':
-            stopAllAudio();
-            break;
-          case 'refresh-state':
-            refreshState(true);
-            break;
-          case 'quick-brief':
-            sendCommand('اعطيني تقرير الموقف الشامل للمصنع وعُمان والخزانة والمهام العاجلة');
-            break;
-          case 'quick-chip':
-            sendCommand(trigger.getAttribute('data-prompt') || '');
-            break;
-          case 'send-command':
-            sendCommand();
-            break;
-          case 'toggle-mic':
-            toggleMic();
-            break;
-          case 'open-agent':
-            openAgentModal(trigger.getAttribute('data-agent'));
-            break;
-          case 'switch-agent-tab':
-            switchAgentTab(trigger.getAttribute('data-tab'));
-            break;
-          case 'toggle-task':
-            toggleTask(trigger.getAttribute('data-task-id'), trigger.getAttribute('data-next-status'));
-            break;
-          case 'copy-wa':
-            copyText(trigger.getAttribute('data-wa'));
-            break;
-          case 'set-gender':
-            if (state.draftAgent) {
-              state.draftAgent.Gender = trigger.getAttribute('data-gender');
-              renderAgentCustomize();
-            }
-            break;
-          case 'set-style':
-            if (state.draftAgent) {
-              state.draftAgent.Avatar_Style = trigger.getAttribute('data-style');
-              renderAgentCustomize();
-            }
-            break;
-          case 'save-agent':
-            saveAgentChanges();
-            break;
-          case 'open-system-modal':
-            openSystemBreakdown(trigger.getAttribute('data-system'));
-            break;
-            case 'open-email-modal':
-            openEmailModal();
-            break;
-          case 'submit-chief-email':
-            submitChiefEmail();
-            break;
+        if (action === 'open-settings') openSettingsModal();
+        else if (action === 'close-modal') closeModal(trigger.getAttribute('data-modal'));
+        else if (action === 'save-settings') saveAndTestSettings();
+        else if (action === 'demo-mode') { cfg.scriptUrl = ''; saveConfig(); state.connected = false; renderAll(); closeModal('settingsModal'); }
+        else if (action === 'test-voice') speakText('أهلاً بك يا دكتور إسلام، تم تفعيل النسخة الرابعة من المكتب الافتراضي الذكي.', { force: true, cacheIt: false });
+        else if (action === 'replay-voice') speakText(state.lastReply, { force: true, cacheIt: true });
+        else if (action === 'stop-voice') stopAllAudio();
+        else if (action === 'refresh-state') refreshState(true);
+        else if (action === 'quick-brief') sendCommand('اعرضي لي الإيجاز اليومي الشامل بالترتيب الثابت');
+        else if (action === 'quick-chip') sendCommand(trigger.getAttribute('data-prompt') || '');
+        else if (action === 'send-command') sendCommand();
+        else if (action === 'toggle-mic') toggleMic();
+        else if (action === 'open-agent') openAgentModal(trigger.getAttribute('data-agent'));
+        else if (action === 'switch-agent-tab') switchAgentTab(trigger.getAttribute('data-tab'));
+        else if (action === 'toggle-task') toggleTask(trigger.getAttribute('data-task-id'), trigger.getAttribute('data-next-status'));
+        else if (action === 'set-gender' && state.draftAgent) { state.draftAgent.Gender = trigger.getAttribute('data-gender'); switchAgentTab('customize'); }
+        else if (action === 'set-style' && state.draftAgent) { state.draftAgent.Avatar_Style = trigger.getAttribute('data-style'); switchAgentTab('customize'); }
+        else if (action === 'save-agent') saveAgentChanges();
+        else if (action === 'open-system-modal') openSystemBreakdown(trigger.getAttribute('data-system'));
+        else if (action === 'open-email-modal') openModal('emailModal');
+        else if (action === 'submit-chief-email') submitChiefEmail();
+        else if (action === 'decide-feedback') handleDecisionFeedback(trigger.getAttribute('data-status'));
+        else if (action === 'email-from-decision') {
+          document.getElementById('emailSubjectInput').value = 'توجيه تنفيذي — مكتب د. إسلام فوزي';
+          document.getElementById('emailBodyInput').value = state.lastProposedDecision || state.lastReply;
+          openModal('emailModal');
         }
+        else if (action === 'open-sim-modal') openModal('simModal');
+        else if (action === 'run-sim') runWhatIfSimulator();
       });
 
-      document.getElementById('commandInput').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          sendCommand();
-        }
-      });
-
-      document.getElementById('cfgSpeed').addEventListener('input', function (e) {
-        document.getElementById('cfgSpeedLabel').textContent = `${Number(e.target.value).toFixed(2)}x`;
-      });
-
-      // Clipboard helper without navigator.clipboard restriction issues
-      function copyText(str) {
-        const ta = document.createElement('textarea');
-        ta.value = str || '';
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('تم نسخ مسودة واتساب بنجاح', 'emerald');
-        } catch (e) {
-          showToast('تعذر النسخ التلقائي', 'red');
-        }
-        document.body.removeChild(ta);
-      }
+      document.getElementById('commandInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendCommand(); } });
+      document.getElementById('cfgSpeed').addEventListener('input', e => { document.getElementById('cfgSpeedLabel').textContent = `${Number(e.target.value).toFixed(2)}x`; });
 
       let toastTimer = null;
       function showToast(msg, type = 'emerald') {
         const box = document.getElementById('toastBox');
         const dot = document.getElementById('toastDot');
-        const txt = document.getElementById('toastMsg');
-        txt.textContent = msg;
+        document.getElementById('toastMsg').textContent = msg;
         dot.className = 'status-dot ' + (type === 'red' ? 'offline' : 'online');
-        if (type === 'amber') dot.style.background = '#f59e0b';
-        else dot.style.background = '';
-
         box.classList.add('is-shown');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => box.classList.remove('is-shown'), 3000);
       }
 
       function esc(str) {
-        return String(str ?? '').replace(/[&<>"']/g, m => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[m]));
+        return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       }
 
-      // Expose global helpers explicitly
-      window.AIOffice = {
-        refreshState,
-        sendCommand,
-        openSettingsModal,
-        openAgentModal,
-        openSystemBreakdown,
-        replayLastVoice,
-        stopAllAudio
-      };
-
-      // Boot
       window.addEventListener('DOMContentLoaded', function () {
+        hydrateFromLocalCache();
+        renderAll();
         refreshState(false);
       });
     })();
