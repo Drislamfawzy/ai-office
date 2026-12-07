@@ -2526,17 +2526,23 @@
           return;
         }
         if (isListening && recognition) {
+          window._micManualStop = true;
           recognition.stop();
           return;
         }
         stopAllAudio();
         const micBtn = document.getElementById('micBtn');
         const hint = document.getElementById('micHint');
+        const inputEl = document.getElementById('commandInput');
+
+        window._micManualStop = false;
+        window._micStartedAt = Date.now();
+        let finalBuffer = '';
 
         recognition = new SR();
         recognition.lang = 'ar-EG';
-        recognition.interimResults = false;
-        recognition.continuous = false;
+        recognition.interimResults = true;
+        recognition.continuous = true;
 
         recognition.onstart = () => {
           isListening = true;
@@ -2545,20 +2551,35 @@
           hint.style.color = '#fb7185';
         };
         recognition.onresult = (e) => {
-          const transcript = e.results?.[0]?.[0]?.transcript || '';
-          if (transcript.trim()) {
-            document.getElementById('commandInput').value = transcript.trim();
-            sendCommand(transcript.trim());
+          let interim = '';
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            const txt = e.results[i][0].transcript;
+            if (e.results[i].isFinal) finalBuffer += txt + ' ';
+            else interim += txt;
           }
+          inputEl.value = (finalBuffer + interim).trim();
         };
-        recognition.onerror = () => {
-          showToast('لم يتم التقاط صوت واضح', 'amber');
+        recognition.onerror = (e) => {
+          if (e.error === 'no-speech') return;
+          window._micManualStop = true;
+          const map = {
+            'not-allowed': 'اسمح بإذن الميكروفون للمتصفح',
+            'service-not-allowed': 'خدمة الصوت من Google غير مفعلة على الجهاز',
+            'network': 'تحقق من اتصال الإنترنت للإملاء الصوتي'
+          };
+          showToast(map[e.error] || ('خطأ مايك: ' + e.error), 'amber');
         };
         recognition.onend = () => {
+          const elapsed = Date.now() - (window._micStartedAt || 0);
+          if (!window._micManualStop && !finalBuffer.trim() && elapsed < 12000) {
+            try { recognition.start(); return; } catch (err) {}
+          }
           isListening = false;
           micBtn.classList.remove('is-listening');
           hint.textContent = 'اضغط الميكروفون للتحدث';
           hint.style.color = '#94a3b8';
+          const cmd = (finalBuffer || inputEl.value || '').trim();
+          if (cmd) sendCommand(cmd);
         };
 
         try {
