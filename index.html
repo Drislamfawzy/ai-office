@@ -1157,27 +1157,42 @@
     </div>
   </div>
 
-  <script>
+ <script>
+    function getOrMakeLockDeviceId() {
+      let id = localStorage.getItem('ai_office_device_id');
+      if (!id) {
+        id = 'DEV-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+        localStorage.setItem('ai_office_device_id', id);
+      }
+      return id;
+    }
     function showOfficeLock(msg) {
       const el = document.getElementById('officeLockScreen');
       const idEl = document.getElementById('lockDeviceIdText');
       const errEl = document.getElementById('lockErrorMsg');
-      if (idEl && typeof getOfficeDeviceId === 'function') idEl.textContent = getOfficeDeviceId();
+      if (idEl) idEl.textContent = getOrMakeLockDeviceId();
       if (errEl) errEl.textContent = msg || '';
       if (el) el.style.display = 'flex';
     }
     function copyOfficeDeviceId() {
-      const id = typeof getOfficeDeviceId === 'function' ? getOfficeDeviceId() : '';
-      if (!id) return;
-      navigator.clipboard.writeText(id).then(() => alert('تم نسخ بصمة الجهاز: ' + id));
+      const id = getOrMakeLockDeviceId();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(id)
+          .then(() => alert('تم نسخ بصمة الجهاز: ' + id))
+          .catch(() => prompt('انسخ بصمة الجهاز يدوياً:', id));
+      } else {
+        prompt('انسخ بصمة الجهاز يدوياً:', id);
+      }
     }
     function unlockOfficeNow() {
       const pinVal = (document.getElementById('lockPinInput').value || '').trim();
       if (!pinVal) return;
-      if (typeof cfg !== 'undefined') cfg.pin = pinVal;
-      document.getElementById('officeLockScreen').style.display = 'none';
-      if (typeof refreshAllData === 'function') refreshAllData();
-      else location.reload();
+      try {
+        const saved = JSON.parse(localStorage.getItem('ai_office_config') || '{}');
+        saved.pin = pinVal;
+        localStorage.setItem('ai_office_config', JSON.stringify(saved));
+      } catch (e) {}
+      location.reload();
     }
   </script>
   <!-- Demo Notice Banner -->
