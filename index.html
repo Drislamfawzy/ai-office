@@ -1423,7 +1423,7 @@
           </div>
           <div>
             <label class="field-label" for="cfgPin">كود الدخول (PIN)</label>
-            <input type="password" id="cfgPin" class="field-input" dir="ltr" placeholder="1397" />
+            <input type="password" id="cfgPin" class="field-input" dir="ltr" placeholder="" />
           </div>
         </div>
 
@@ -1623,7 +1623,7 @@
       function loadConfig() {
         const defaults = {
           scriptUrl: '',
-          pin: '1397',
+          pin: '',
           voiceName: 'EXAVITQu4vr4xnSDxMaL',
           playbackRate: 1.05,
           autoSpeak: true,
@@ -2006,7 +2006,7 @@
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ pin: cfg.pin || '1397', ...payload })
+          body: JSON.stringify({ pin: cfg.pin || '', ...payload })
         });
 
         const text = await response.text();
@@ -2514,7 +2514,7 @@
 
       function openSettingsModal() {
         document.getElementById('cfgScriptUrl').value = cfg.scriptUrl || '';
-        document.getElementById('cfgPin').value = cfg.pin || '1397';
+        document.getElementById('cfgPin').value = cfg.pin || '';
         document.getElementById('cfgVoice').value = cfg.voiceName || 'EXAVITQu4vr4xnSDxMaL';
         document.getElementById('cfgSpeed').value = String(cfg.playbackRate || 1.05);
         document.getElementById('cfgSpeedLabel').textContent = `${Number(cfg.playbackRate || 1.05).toFixed(2)}x`;
@@ -2530,7 +2530,7 @@
         unlockAudio();
         cfg.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
         cfg.forceDemo = !cfg.scriptUrl;
-        cfg.pin = document.getElementById('cfgPin').value.trim() || '1397';
+        cfg.pin = document.getElementById('cfgPin').value.trim() || '';
         cfg.voiceName = document.getElementById('cfgVoice').value || 'EXAVITQu4vr4xnSDxMaL';
         cfg.playbackRate = parseFloat(document.getElementById('cfgSpeed').value) || 1.05;
         cfg.autoSpeak = document.getElementById('cfgAutoSpeak').checked;
@@ -2567,7 +2567,7 @@
       async function testVoiceNow() {
         unlockAudio();
         cfg.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
-        cfg.pin = document.getElementById('cfgPin').value.trim() || '1397';
+        cfg.pin = document.getElementById('cfgPin').value.trim() || '';
         cfg.voiceName = document.getElementById('cfgVoice').value || 'EXAVITQu4vr4xnSDxMaL';
         cfg.playbackRate = parseFloat(document.getElementById('cfgSpeed').value) || 1.05;
         saveConfig();
