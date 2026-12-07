@@ -1137,7 +1137,49 @@
   </style>
 </head>
 <body>
+<!-- Security Lock Screen -->
+  <div id="officeLockScreen" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.96);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;direction:rtl;">
+    <div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:24px;width:100%;max-width:380px;color:#f8fafc;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.5);">
+      <div style="font-size:28px;margin-bottom:8px;">🔒</div>
+      <h2 style="margin:0 0 6px;font-size:18px;">المكتب الافتراضي محمي</h2>
+      <p style="margin:0 0 16px;font-size:13px;color:#94a3b8;">أدخل كود الدخول القوي أو سجّل بصمة هذا الجهاز</p>
+      <input type="password" id="lockPinInput" placeholder="أدخل كود الدخول (ACCESS_PIN)" dir="ltr"
+        style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:15px;margin-bottom:10px;text-align:center;" />
+      <div id="lockErrorMsg" style="color:#f87171;font-size:13px;min-height:20px;margin-bottom:10px;"></div>
+      <button type="button" onclick="unlockOfficeNow()"
+        style="width:100%;padding:12px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-size:15px;font-weight:bold;cursor:pointer;margin-bottom:16px;">دخول</button>
+      <div style="background:#0f172a;border:1px dashed #475569;border-radius:10px;padding:10px;font-size:12px;color:#cbd5e1;">
+        <div style="margin-bottom:6px;color:#94a3b8;">بصمة هذا الجهاز (Device ID):</div>
+        <div id="lockDeviceIdText" dir="ltr" style="font-family:monospace;font-size:13px;color:#38bdf8;margin-bottom:8px;word-break:break-all;"></div>
+        <button type="button" onclick="copyOfficeDeviceId()"
+          style="padding:6px 12px;border:none;border-radius:8px;background:#334155;color:#f8fafc;font-size:12px;cursor:pointer;">نسخ البصمة</button>
+      </div>
+    </div>
+  </div>
 
+  <script>
+    function showOfficeLock(msg) {
+      const el = document.getElementById('officeLockScreen');
+      const idEl = document.getElementById('lockDeviceIdText');
+      const errEl = document.getElementById('lockErrorMsg');
+      if (idEl && typeof getOfficeDeviceId === 'function') idEl.textContent = getOfficeDeviceId();
+      if (errEl) errEl.textContent = msg || '';
+      if (el) el.style.display = 'flex';
+    }
+    function copyOfficeDeviceId() {
+      const id = typeof getOfficeDeviceId === 'function' ? getOfficeDeviceId() : '';
+      if (!id) return;
+      navigator.clipboard.writeText(id).then(() => alert('تم نسخ بصمة الجهاز: ' + id));
+    }
+    function unlockOfficeNow() {
+      const pinVal = (document.getElementById('lockPinInput').value || '').trim();
+      if (!pinVal) return;
+      if (typeof cfg !== 'undefined') cfg.pin = pinVal;
+      document.getElementById('officeLockScreen').style.display = 'none';
+      if (typeof refreshAllData === 'function') refreshAllData();
+      else location.reload();
+    }
+  </script>
   <!-- Demo Notice Banner -->
   <div id="demoBanner" class="demo-banner">
     <span>⚠️ <strong>وضع المعاينة:</strong> لم يتم ربط رابط Google Apps Script بعد.</span>
@@ -1999,6 +2041,15 @@
       // =========================================================================
       // 4. BACKEND API LAYER (CORS-SAFE POST)
       // =========================================================================
+     function getOfficeDeviceId() {
+        let id = localStorage.getItem('ai_office_device_id');
+        if (!id) {
+          id = 'DEV-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+          localStorage.setItem('ai_office_device_id', id);
+        }
+        return id;
+      }
+
       async function callBackend(payload) {
         if (!cfg.scriptUrl) throw new Error('NO_SCRIPT_URL');
 
@@ -2006,7 +2057,7 @@
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ pin: cfg.pin || '', ...payload })
+          body: JSON.stringify({ pin: cfg.pin || '', deviceId: getOfficeDeviceId(), ...payload })
         });
 
         const text = await response.text();
@@ -2015,6 +2066,10 @@
           json = JSON.parse(text);
         } catch (e) {
           throw new Error('استجابة غير صالحة من السيرفر (تأكد من النشر بصلاحية Anyone)');
+        }
+
+        if (json && json.authRequired) {
+          showOfficeLock(json.error);
         }
 
         if (!json.ok) {
