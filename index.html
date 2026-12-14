@@ -1275,6 +1275,268 @@
         0%, 100% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
         50% { box-shadow: 0 0 26px rgba(239, 68, 68, 0.85); }
       }
+    /* =====================================================================
+         MODERN GLASSMORPHISM LIVE OFFICE (RETINA HTML/CSS + 3D AVATARS)
+         ===================================================================== */
+      #officeLiveCanvas {
+        display: none !important;
+      }
+
+      #liveOfficeStage {
+        position: relative;
+        width: 100%;
+        padding: 16px;
+        border-radius: 22px;
+        background: linear-gradient(160deg, #131c31 0%, #0f172a 55%, #162038 100%);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+
+      .vo-chief-row {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+
+      .vo-rooms-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .vo-room-card {
+        position: relative;
+        background: rgba(30, 41, 59, 0.62);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-top: 3px solid var(--room-accent, #818cf8);
+        border-radius: 18px;
+        padding: 14px;
+        box-shadow: 0 10px 26px rgba(2, 6, 23, 0.28);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+
+      .vo-room-card.is-chief-room {
+        width: 100%;
+        max-width: 440px;
+        background: linear-gradient(145deg, rgba(49, 46, 129, 0.42), rgba(30, 41, 59, 0.78));
+        border-color: rgba(129, 140, 248, 0.35);
+      }
+
+      .vo-room-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      }
+
+      .vo-room-title {
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: #f8fafc;
+        letter-spacing: 0.1px;
+      }
+
+      .vo-room-count {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #cbd5e1;
+        background: rgba(15, 23, 42, 0.55);
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+      }
+
+      .vo-agents-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+        gap: 10px;
+      }
+
+      .vo-agent-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 12px 8px 10px;
+        border-radius: 15px;
+        background: rgba(15, 23, 42, 0.52);
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .vo-agent-card:hover {
+        transform: translateY(-3px);
+        background: rgba(30, 41, 59, 0.85);
+        border-color: var(--room-accent, #818cf8);
+        box-shadow: 0 8px 20px rgba(2, 6, 23, 0.4);
+      }
+
+      .vo-agent-card.is-working {
+        border-color: #fbbf24 !important;
+        background: rgba(245, 158, 11, 0.12) !important;
+        box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.28), 0 10px 24px rgba(245, 158, 11, 0.2);
+        transform: translateY(-3px);
+      }
+
+      .vo-agent-card.is-receiving {
+        border-color: #34d399 !important;
+        background: rgba(16, 185, 129, 0.14) !important;
+        box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.35), 0 10px 26px rgba(16, 185, 129, 0.25);
+      }
+
+      .vo-avatar-ring {
+        position: relative;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        padding: 3px;
+        background: linear-gradient(135deg, var(--room-accent, #818cf8), rgba(255, 255, 255, 0.22));
+        box-shadow: 0 6px 16px rgba(2, 6, 23, 0.45);
+        margin-bottom: 8px;
+        flex-shrink: 0;
+      }
+
+      .vo-room-card.is-chief-room .vo-avatar-ring {
+        width: 76px;
+        height: 76px;
+      }
+
+      .vo-avatar-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #e2e8f0;
+        display: block;
+      }
+
+      .vo-online-dot {
+        position: absolute;
+        bottom: 2px;
+        left: 2px;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #22c55e;
+        border: 2px solid #0f172a;
+      }
+
+      .vo-task-badge {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: #ef4444;
+        color: #ffffff;
+        font-size: 0.68rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
+      }
+
+      .vo-agent-name {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: #f8fafc;
+        line-height: 1.3;
+        margin-bottom: 3px;
+        word-break: break-word;
+      }
+
+      .vo-agent-role {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #94a3b8;
+        line-height: 1.35;
+        word-break: break-word;
+      }
+
+      .vo-status-pill {
+        margin-top: 7px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        background: rgba(251, 191, 36, 0.18);
+        color: #fde68a;
+        border: 1px solid rgba(251, 191, 36, 0.45);
+        display: none;
+        animation: voFadePop 0.25s ease;
+      }
+
+      .vo-agent-card.is-working .vo-status-pill,
+      .vo-agent-card.is-receiving .vo-status-pill {
+        display: inline-block;
+      }
+
+      .vo-agent-card.is-receiving .vo-status-pill {
+        background: rgba(16, 185, 129, 0.22);
+        color: #a7f3d0;
+        border-color: rgba(52, 211, 153, 0.5);
+      }
+
+      /* الملف المضيء المتحرك بين الموظف ومديرة المكتب */
+      .vo-flying-file {
+        position: fixed;
+        z-index: 9999;
+        pointer-events: none;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        color: #0f172a;
+        font-size: 0.74rem;
+        font-weight: 800;
+        box-shadow: 0 8px 24px rgba(245, 158, 11, 0.55);
+        white-space: nowrap;
+        transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      }
+
+      @keyframes voFadePop {
+        from { opacity: 0; transform: translateY(4px) scale(0.95); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      /* استجابة مثالية للهاتف: غرف عمودية تحت بعضها بدون أي تمرير أفقي */
+      @media (max-width: 768px) {
+        #liveOfficeStage {
+          padding: 10px;
+          border-radius: 16px;
+        }
+        .vo-rooms-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .vo-room-card {
+          padding: 12px 10px;
+        }
+        .vo-agents-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .vo-avatar-ring {
+          width: 56px;
+          height: 56px;
+        }
+        .vo-agent-name {
+          font-size: 0.8rem;
+        }
+        .vo-agent-role {
+          font-size: 0.69rem;
+        }
+      }
   </style>
   <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0f172a">
@@ -3670,184 +3932,167 @@
         stopAllAudio
       };
 
-     // 11. INTERACTIVE 2.5D LIVE OFFICE ENGINE (RESPONSIVE DESKTOP + MOBILE VERTICAL)
+    // 11. MODERN GLASSMORPHISM LIVE OFFICE (3D AVATARS + FLYING WORKFLOW)
       // =========================================================================
-      const DESKTOP_LAYOUT = {
-        width: 1120,
-        height: 630,
-        rooms: [
-          { x: 390, y: 16,  w: 340, h: 146, title: '🏛️ مكتب القيادة — مديرة المكتب', border: '#818cf8', bg: 'rgba(79,70,229,0.16)' },
-          { x: 745, y: 186, w: 350, h: 174, title: '🏭 قسم المصنع والإنتاج', border: '#2dd4bf', bg: 'rgba(13,148,136,0.14)' },
-          { x: 25,  y: 186, w: 350, h: 174, title: '🇴🇲 قسم عمليات عُمان', border: '#fbbf24', bg: 'rgba(217,119,6,0.14)' },
-          { x: 695, y: 396, w: 400, h: 214, title: '💰 الخزانة والأسواق', border: '#60a5fa', bg: 'rgba(37,99,235,0.14)' },
-          { x: 380, y: 396, w: 300, h: 214, title: '⚖️ الموارد البشرية والإدارة', border: '#c084fc', bg: 'rgba(147,51,234,0.14)' },
-          { x: 25,  y: 396, w: 340, h: 214, title: '🎓 التطوير والدكتوراه', border: '#fb7185', bg: 'rgba(225,29,72,0.14)' }
-        ],
-        desks: {
-          chief:        { x: 560,  y: 88,  corrY: 174, color: '#818cf8' },
-          prod_mgr:     { x: 805,  y: 276, corrY: 174, color: '#2dd4bf' },
-          qa_eng:       { x: 920,  y: 276, corrY: 174, color: '#2dd4bf' },
-          inv_ctrl:     { x: 1035, y: 276, corrY: 174, color: '#2dd4bf' },
-          oman_partner: { x: 85,   y: 276, corrY: 174, color: '#fbbf24' },
-          oman_sales:   { x: 200,  y: 276, corrY: 174, color: '#fbbf24' },
-          oman_logis:   { x: 315,  y: 276, corrY: 174, color: '#fbbf24' },
-          treasury_mgr: { x: 745,  y: 500, corrY: 378, color: '#60a5fa' },
-          cheque_acc:   { x: 845,  y: 500, corrY: 378, color: '#60a5fa' },
-          cost_aud:     { x: 945,  y: 500, corrY: 378, color: '#60a5fa' },
-          market_watch: { x: 1045, y: 500, corrY: 378, color: '#34d399' },
-          hr_pay:       { x: 430,  y: 500, corrY: 378, color: '#c084fc' },
-          admin_legal:  { x: 530,  y: 500, corrY: 378, color: '#c084fc' },
-          exec_sec:     { x: 630,  y: 500, corrY: 378, color: '#c084fc' },
-          phd_res:      { x: 82,   y: 500, corrY: 378, color: '#fb7185' },
-          erp_dev:      { x: 195,  y: 500, corrY: 378, color: '#fb7185' },
-          data_analyst: { x: 308,  y: 500, corrY: 378, color: '#fb7185' }
-        }
-      };
+      const OFFICE_DEPARTMENTS = [
+        { id: 'chief_room', title: '🏛️ مكتب القيادة — مديرة المكتب', accent: '#818cf8', isChief: true, agents: ['chief'] },
+        { id: 'factory',    title: '🏭 قسم المصنع والإنتاج',           accent: '#2dd4bf', agents: ['prod_mgr', 'qa_eng', 'inv_ctrl'] },
+        { id: 'oman',       title: '🇴🇲 قسم عمليات عُمان',             accent: '#fbbf24', agents: ['oman_partner', 'oman_sales', 'oman_logis'] },
+        { id: 'treasury',   title: '💰 الخزانة والأسواق',              accent: '#60a5fa', agents: ['treasury_mgr', 'cheque_acc', 'cost_aud', 'market_watch'] },
+        { id: 'hr_admin',   title: '⚖️ الموارد البشرية والإدارة',      accent: '#c084fc', agents: ['hr_pay', 'admin_legal', 'exec_sec'] },
+        { id: 'rnd_phd',    title: '🎓 التطوير والدكتوراه',            accent: '#fb7185', agents: ['phd_res', 'erp_dev', 'data_analyst'] }
+      ];
 
-      const MOBILE_LAYOUT = {
-        width: 380,
-        height: 1260,
-        corridorX: 356,
-        rooms: [
-          { x: 14, y: 14,   w: 352, h: 162, title: '🏛️ مكتب القيادة — مديرة المكتب', border: '#818cf8', bg: 'rgba(79,70,229,0.16)' },
-          { x: 14, y: 194,  w: 352, h: 168, title: '🏭 قسم المصنع والإنتاج', border: '#2dd4bf', bg: 'rgba(13,148,136,0.14)' },
-          { x: 14, y: 380,  w: 352, h: 168, title: '🇴🇲 قسم عمليات عُمان', border: '#fbbf24', bg: 'rgba(217,119,6,0.14)' },
-          { x: 14, y: 566,  w: 352, h: 302, title: '💰 الخزانة والأسواق', border: '#60a5fa', bg: 'rgba(37,99,235,0.14)' },
-          { x: 14, y: 886,  w: 352, h: 168, title: '⚖️ الموارد البشرية والإدارة', border: '#c084fc', bg: 'rgba(147,51,234,0.14)' },
-          { x: 14, y: 1072, w: 352, h: 168, title: '🎓 التطوير والدكتوراه', border: '#fb7185', bg: 'rgba(225,29,72,0.14)' }
-        ],
-        desks: {
-          chief:        { x: 190, y: 94,   corrY: 185, color: '#818cf8' },
-          prod_mgr:     { x: 76,  y: 278,  corrY: 185, color: '#2dd4bf' },
-          qa_eng:       { x: 190, y: 278,  corrY: 185, color: '#2dd4bf' },
-          inv_ctrl:     { x: 304, y: 278,  corrY: 185, color: '#2dd4bf' },
-          oman_partner: { x: 76,  y: 464,  corrY: 371, color: '#fbbf24' },
-          oman_sales:   { x: 190, y: 464,  corrY: 371, color: '#fbbf24' },
-          oman_logis:   { x: 304, y: 464,  corrY: 371, color: '#fbbf24' },
-          treasury_mgr: { x: 112, y: 654,  corrY: 557, color: '#60a5fa' },
-          cheque_acc:   { x: 268, y: 654,  corrY: 557, color: '#60a5fa' },
-          cost_aud:     { x: 112, y: 788,  corrY: 726, color: '#60a5fa' },
-          market_watch: { x: 268, y: 788,  corrY: 726, color: '#34d399' },
-          hr_pay:       { x: 76,  y: 970,  corrY: 877, color: '#c084fc' },
-          admin_legal:  { x: 190, y: 970,  corrY: 877, color: '#c084fc' },
-          exec_sec:     { x: 304, y: 970,  corrY: 877, color: '#c084fc' },
-          phd_res:      { x: 76,  y: 1156, corrY: 1063, color: '#fb7185' },
-          erp_dev:      { x: 190, y: 1156, corrY: 1063, color: '#fb7185' },
-          data_analyst: { x: 304, y: 1156, corrY: 1063, color: '#fb7185' }
-        }
-      };
-
-      let isMobileOfficeLayout = window.innerWidth <= 768;
-      let activeLayout = isMobileOfficeLayout ? MOBILE_LAYOUT : DESKTOP_LAYOUT;
-      const liveActors = {};
       let liveViewActive = true;
-      let hoveredActorId = null;
+      let lastOfficeRenderSig = '';
 
-      function applyOfficeLayoutSize(forceReset) {
-        const nextMobile = window.innerWidth <= 768;
-        const changed = nextMobile !== isMobileOfficeLayout;
-        isMobileOfficeLayout = nextMobile;
-        activeLayout = isMobileOfficeLayout ? MOBILE_LAYOUT : DESKTOP_LAYOUT;
+      function getAgentAvatarSrc(ag) {
+        const customUrl = String(ag.Avatar_URL || ag.avatar_url || '').trim();
+        if (/^https?:\/\//i.test(customUrl) || /^data:image\//i.test(customUrl)) {
+          return customUrl;
+        }
+        const seed = encodeURIComponent(ag.Agent_ID || ag.Name || 'agent');
+        const isFemale = String(ag.Gender || '').toLowerCase() === 'female';
+        // شخصيات عصرية واضحة الملامح تميّز بين الرجال والنساء وتعمل بدقة Retina
+        if (isFemale) {
+          return `https://api.dicebear.com/9.x/avataaars/svg?seed=${seed}&top=hijab,longButNotTooLong,straight01&facialHairProbability=0&backgroundColor=c0aede,ffd5dc,b6e3f4`;
+        }
+        return `https://api.dicebear.com/9.x/avataaars/svg?seed=${seed}&top=shortFlat,shortCurly,shortRound,theCaesar&backgroundColor=b6e3f4,d1d4f9,ffdfbf`;
+      }
 
+      function getFallbackInitialsSvg(name, accent) {
+        const parts = String(name || '؟').replace(/^(أ\.|م\.|د\.)\s*/g, '').trim().split(/\s+/);
+        const initials = (parts[0] ? parts[0][0] : '؟') + (parts[1] ? parts[1][0] : '');
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="${accent || '#334155'}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Cairo,sans-serif" font-size="28" font-weight="800">${initials}</text></svg>`;
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+      }
+
+      function ensureLiveOfficeStage() {
+        let stage = document.getElementById('liveOfficeStage');
+        if (stage) return stage;
         const canvas = document.getElementById('officeLiveCanvas');
-        if (canvas) {
-          if (canvas.width !== activeLayout.width) canvas.width = activeLayout.width;
-          if (canvas.height !== activeLayout.height) canvas.height = activeLayout.height;
-          canvas.style.width = '100%';
-          canvas.style.maxWidth = '100%';
-          canvas.style.minWidth = '0';
-          canvas.style.height = 'auto';
-          canvas.style.display = 'block';
-          if (canvas.parentElement) {
-            canvas.parentElement.style.overflowX = 'hidden';
-          }
-        }
-
-        if (changed || forceReset) {
-          Object.keys(liveActors).forEach(id => {
-            const home = activeLayout.desks[id];
-            if (!home) return;
-            const act = liveActors[id];
-            act.homeX = home.x;
-            act.homeY = home.y;
-            act.corrY = home.corrY;
-            act.color = home.color;
-            if (!act.waypoints.length || changed) {
-              act.x = home.x;
-              act.y = home.y;
-              act.waypoints = [];
-              act.waitTimer = 0;
-            }
-          });
-        }
+        if (!canvas || !canvas.parentElement) return null;
+        stage = document.createElement('div');
+        stage.id = 'liveOfficeStage';
+        canvas.parentElement.insertBefore(stage, canvas);
+        return stage;
       }
 
-      function syncLiveActors() {
-        state.agents.forEach(ag => {
-          const home = activeLayout.desks[ag.Agent_ID];
-          if (!home) return;
-          if (!liveActors[ag.Agent_ID]) {
-            liveActors[ag.Agent_ID] = {
-              id: ag.Agent_ID,
-              x: home.x, y: home.y,
-              homeX: home.x, homeY: home.y,
-              corrY: home.corrY, color: home.color,
-              waypoints: [], carryingFile: false,
-              statusBubble: '', waitTimer: 0,
-              walkPhase: Math.random() * 6
-            };
-          } else {
-            const act = liveActors[ag.Agent_ID];
-            act.homeX = home.x;
-            act.homeY = home.y;
-            act.corrY = home.corrY;
-            act.color = home.color;
-          }
-        });
+      function renderLiveOfficeCards(force) {
+        const stage = ensureLiveOfficeStage();
+        if (!stage) return;
+
+        const agentsList = Array.isArray(state.agents) ? state.agents : [];
+        const tasksList = Array.isArray(state.tasks) ? state.tasks : [];
+
+        // بصمة سريعة لتجنب إعادة الرسم غير الضرورية
+        const sig = agentsList.map(a => `${a.Agent_ID}:${a.Name}:${a.Role}:${a.Avatar_URL || ''}`).join('|') +
+          '#' + tasksList.filter(t => t.Status !== 'Done').map(t => t.Agent).join(',');
+        if (!force && sig === lastOfficeRenderSig && stage.children.length > 0) return;
+        lastOfficeRenderSig = sig;
+
+        const agentMap = {};
+        agentsList.forEach(a => { agentMap[a.Agent_ID] = a; });
+
+        function buildAgentCardHtml(agentId, accent) {
+          const ag = agentMap[agentId] || { Agent_ID: agentId, Name: agentId, Role: '', Gender: 'male' };
+          const pending = tasksList.filter(t => t.Status !== 'Done' && (agentId === 'chief' || t.Agent === agentId)).length;
+          const imgSrc = getAgentAvatarSrc(ag);
+          const fallbackSrc = getFallbackInitialsSvg(ag.Name, accent);
+
+          return `
+            <div class="vo-agent-card" data-agent-id="${agentId}" onclick="openAgentModal('${agentId}')">
+              ${pending > 0 ? `<span class="vo-task-badge" title="${pending} مهام معلقة">${pending}</span>` : ''}
+              <div class="vo-avatar-ring">
+                <img class="vo-avatar-img" src="${imgSrc}" alt="${ag.Name || agentId}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackSrc}';" />
+                <span class="vo-online-dot"></span>
+              </div>
+              <div class="vo-agent-name">${ag.Name || agentId}</div>
+              <div class="vo-agent-role">${ag.Role || ''}</div>
+              <div class="vo-status-pill"></div>
+            </div>
+          `;
+        }
+
+        function buildRoomHtml(dept) {
+          const cards = dept.agents.map(id => buildAgentCardHtml(id, dept.accent)).join('');
+          return `
+            <div class="vo-room-card ${dept.isChief ? 'is-chief-room' : ''}" style="--room-accent: ${dept.accent};">
+              <div class="vo-room-header">
+                <span class="vo-room-title">${dept.title}</span>
+                <span class="vo-room-count">${dept.agents.length} ${dept.agents.length === 1 ? 'قيادة' : 'أعضاء'}</span>
+              </div>
+              <div class="vo-agents-grid">${cards}</div>
+            </div>
+          `;
+        }
+
+        const chiefDept = OFFICE_DEPARTMENTS.find(d => d.isChief);
+        const otherDepts = OFFICE_DEPARTMENTS.filter(d => !d.isChief);
+
+        stage.innerHTML = `
+          <div class="vo-chief-row">${chiefDept ? buildRoomHtml(chiefDept) : ''}</div>
+          <div class="vo-rooms-grid">${otherDepts.map(buildRoomHtml).join('')}</div>
+        `;
       }
 
-      function dispatchAgentWalk(fromId, toId, label, delayMs) {
+      function animateFileTransfer(fromId, toId, label, delayMs) {
         setTimeout(() => {
-          syncLiveActors();
-          const actor = liveActors[fromId];
-          const target = activeLayout.desks[toId];
-          if (!actor || !target || fromId === toId) return;
+          renderLiveOfficeCards(false);
+          const fromCard = document.querySelector(`#liveOfficeStage .vo-agent-card[data-agent-id="${fromId}"]`);
+          const toCard = document.querySelector(`#liveOfficeStage .vo-agent-card[data-agent-id="${toId}"]`);
+          if (!fromCard || !toCard || fromId === toId) return;
 
-          const meetY = toId === 'chief' ? target.y + 56 : target.y - 38;
-          actor.carryingFile = true;
-          actor.statusBubble = label || '📄 تسليم ملف';
+          const fromPill = fromCard.querySelector('.vo-status-pill');
+          const toPill = toCard.querySelector('.vo-status-pill');
+          const text = label || '📄 تسليم تقرير';
 
-          if (isMobileOfficeLayout) {
-            const cx = activeLayout.corridorX || 356;
-            actor.waypoints = [
-              { x: actor.homeX, y: actor.corrY },
-              { x: cx, y: actor.corrY },
-              { x: cx, y: target.corrY },
-              { x: target.x, y: target.corrY },
-              { x: target.x, y: meetY, pause: 70 },
-              { x: target.x, y: target.corrY },
-              { x: cx, y: target.corrY },
-              { x: cx, y: actor.corrY },
-              { x: actor.homeX, y: actor.corrY },
-              { x: actor.homeX, y: actor.homeY, done: true }
-            ];
-          } else {
-            actor.waypoints = [
-              { x: actor.homeX, y: actor.corrY },
-              { x: target.x, y: actor.corrY },
-              { x: target.x, y: meetY, pause: 75 },
-              { x: target.x, y: actor.corrY },
-              { x: actor.homeX, y: actor.corrY },
-              { x: actor.homeX, y: actor.homeY, done: true }
-            ];
-          }
+          // 1. تفعيل حالة العمل على بطاقة الموظف
+          fromCard.classList.add('is-working');
+          if (fromPill) fromPill.textContent = text;
 
           const lbl = document.getElementById('liveActivityLabel');
-          const agObj = state.agents.find(a => a.Agent_ID === fromId);
+          const agObj = (state.agents || []).find(a => a.Agent_ID === fromId);
           if (lbl && agObj) {
-            lbl.textContent = `🚶 ${agObj.Name}: ${actor.statusBubble}`;
+            lbl.textContent = `⚡ ${agObj.Name}: ${text}`;
             lbl.style.color = '#fcd34d';
           }
+
+          // 2. إطلاق الملف المضيء من بطاقة الموظف إلى بطاقة مديرة المكتب
+          const r1 = fromCard.getBoundingClientRect();
+          const r2 = toCard.getBoundingClientRect();
+          const flyer = document.createElement('div');
+          flyer.className = 'vo-flying-file';
+          flyer.textContent = text;
+          flyer.style.left = `${r1.left + r1.width / 2 - 48}px`;
+          flyer.style.top = `${r1.top + 22}px`;
+          document.body.appendChild(flyer);
+
+          requestAnimationFrame(() => {
+            const dx = (r2.left + r2.width / 2) - (r1.left + r1.width / 2);
+            const dy = (r2.top + 28) - (r1.top + 22);
+            flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.95)`;
+          });
+
+          // 3. استلام الملف عند مديرة المكتب
+          setTimeout(() => {
+            flyer.style.opacity = '0';
+            setTimeout(() => flyer.remove(), 260);
+
+            toCard.classList.add('is-receiving');
+            if (toPill) toPill.textContent = '📥 تم استلام التقرير';
+            if (fromPill) fromPill.textContent = '✅ تم التسليم';
+          }, 950);
+
+          // 4. العودة للوضع الهادئ
+          setTimeout(() => {
+            fromCard.classList.remove('is-working');
+            toCard.classList.remove('is-receiving');
+            if (lbl) {
+              lbl.textContent = '🟢 جميع الموظفين جاهزون على مكاتبهم';
+              lbl.style.color = '#6ee7b7';
+            }
+          }, 3400);
         }, delayMs || 0);
       }
 
@@ -3856,16 +4101,16 @@
           trace.forEach((step, idx) => {
             const mover = step.from === 'chief' ? step.to : step.from;
             const dest = step.from === 'chief' ? step.to : 'chief';
-            dispatchAgentWalk(mover, dest, step.label || '📄 متابعة', idx * 1400);
+            animateFileTransfer(mover, dest, step.label || '📄 متابعة', idx * 1200);
           });
           return;
         }
         const q = String(promptText || '');
-        if (/دولار|ريال|برنت|نفط|شريعة|أسعار|سعر/.test(q)) dispatchAgentWalk('market_watch', 'chief', '📄 تقرير الأسواق', 200);
-        else if (/كهرباء|كمبروسور|إنتاج|بريفورم|نقلات/.test(q)) dispatchAgentWalk('prod_mgr', 'chief', '📄 بيان المصنع', 200);
-        else if (/خزانة|سيولة|شيك|بنك/.test(q)) dispatchAgentWalk('treasury_mgr', 'chief', '📄 موقف السيولة', 200);
-        else if (/عمان|عُمان|أبو سيف/.test(q)) dispatchAgentWalk('oman_partner', 'chief', '📄 حسابات عُمان', 200);
-        else if (/دكتوراه|رسالة/.test(q)) dispatchAgentWalk('phd_res', 'chief', '📄 ملف الدكتوراه', 200);
+        if (/دولار|ريال|برنت|نفط|شريعة|أسعار|سعر/.test(q)) animateFileTransfer('market_watch', 'chief', '📄 تقرير الأسواق', 150);
+        else if (/كهرباء|كمبروسور|إنتاج|بريفورم|نقلات/.test(q)) animateFileTransfer('prod_mgr', 'chief', '📄 بيان المصنع', 150);
+        else if (/خزانة|سيولة|شيك|بنك/.test(q)) animateFileTransfer('treasury_mgr', 'chief', '📄 موقف السيولة', 150);
+        else if (/عمان|عُمان|أبو سيف/.test(q)) animateFileTransfer('oman_partner', 'chief', '📄 حسابات عُمان', 150);
+        else if (/دكتوراه|رسالة/.test(q)) animateFileTransfer('phd_res', 'chief', '📄 ملف الدكتوراه', 150);
       };
 
       window.toggleOfficeViewMode = function () {
@@ -3875,353 +4120,12 @@
         const btn = document.getElementById('toggleOfficeViewBtn');
         if (liveSec) liveSec.style.display = liveViewActive ? 'block' : 'none';
         if (classicSec) classicSec.style.display = liveViewActive ? 'none' : 'grid';
-        if (btn) btn.textContent = liveViewActive ? '🗂️ العرض الكلاسيكي' : '🚶 المكتب الحي';
+        if (btn) btn.textContent = liveViewActive ? '🗂️ العرض الكلاسيكي' : '🏢 المكتب الحي';
       };
 
       function startLiveOfficeLoop() {
-        const canvas = document.getElementById('officeLiveCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-
-        applyOfficeLayoutSize(true);
-        syncLiveActors();
-
-        let resizeTimer = 0;
-        window.addEventListener('resize', () => {
-          clearTimeout(resizeTimer);
-          resizeTimer = setTimeout(() => {
-            applyOfficeLayoutSize(false);
-            syncLiveActors();
-          }, 120);
-        });
-
-        function findActorAt(clientX, clientY) {
-          const rect = canvas.getBoundingClientRect();
-          const cx = (clientX - rect.left) * (canvas.width / rect.width);
-          const cy = (clientY - rect.top) * (canvas.height / rect.height);
-          let closestId = null;
-          let minDist = 48;
-          Object.values(liveActors).forEach(act => {
-            const d = Math.hypot(cx - act.x, cy - (act.y - 6));
-            if (d < minDist) { minDist = d; closestId = act.id; }
-          });
-          return closestId;
-        }
-
-        canvas.addEventListener('mousemove', e => { hoveredActorId = findActorAt(e.clientX, e.clientY); });
-        canvas.addEventListener('mouseleave', () => { hoveredActorId = null; });
-        canvas.addEventListener('click', e => {
-          const id = findActorAt(e.clientX, e.clientY);
-          if (id) openAgentModal(id);
-        });
-
-        function drawRoom3D(r) {
-          ctx.fillStyle = 'rgba(2,6,23,0.55)';
-          ctx.beginPath(); ctx.roundRect(r.x + 4, r.y + 6, r.w, r.h, 16); ctx.fill();
-
-          ctx.fillStyle = r.bg;
-          ctx.strokeStyle = r.border;
-          ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.roundRect(r.x, r.y, r.w, r.h, 16); ctx.fill(); ctx.stroke();
-
-          ctx.fillStyle = 'rgba(255,255,255,0.06)';
-          ctx.beginPath(); ctx.roundRect(r.x + 2, r.y + 2, r.w - 4, 28, [14, 14, 4, 4]); ctx.fill();
-
-          ctx.fillStyle = '#f8fafc';
-          ctx.font = 'bold 13px Cairo, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(r.title, r.x + r.w / 2, r.y + 21);
-        }
-
-        // الطبقة الخلفية: الكرسي يُرسم دائماً خلف الموظف
-        function drawChairBack3D(act) {
-          const x = act.homeX;
-          const y = act.homeY;
-          const isHover = hoveredActorId === act.id;
-
-          ctx.fillStyle = 'rgba(0,0,0,0.34)';
-          ctx.beginPath(); ctx.ellipse(x, y + 6, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
-
-          ctx.fillStyle = '#1e293b';
-          ctx.strokeStyle = isHover ? act.color : '#475569';
-          ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.roundRect(x - 16, y - 30, 32, 24, 7); ctx.fill(); ctx.stroke();
-
-          ctx.fillStyle = 'rgba(255,255,255,0.06)';
-          ctx.beginPath(); ctx.roundRect(x - 12, y - 27, 24, 9, 4); ctx.fill();
-        }
-
-        // الطبقة الأمامية: المكتب مع لابتوب جانبي منخفض لا يغطي الموظف
-        function drawDeskFront3D(act) {
-          const x = act.homeX;
-          const y = act.homeY;
-
-          // ظل أرضي ناعم تحت المكتب
-          ctx.fillStyle = 'rgba(0,0,0,0.42)';
-          ctx.beginPath(); ctx.ellipse(x, y + 27, 37, 8, 0, 0, Math.PI * 2); ctx.fill();
-
-          // واجهة المكتب الأمامية (السمك 3D)
-          ctx.fillStyle = '#5c2b0e';
-          ctx.beginPath(); ctx.roundRect(x - 34, y + 14, 68, 12, [0, 0, 5, 5]); ctx.fill();
-
-          // سطح المكتب العلوي (منظور مائل 2.5D أسفل صدر الموظف)
-          const topGrad = ctx.createLinearGradient(x - 36, y + 3, x + 36, y + 16);
-          topGrad.addColorStop(0, '#9a582b');
-          topGrad.addColorStop(0.5, '#b46936');
-          topGrad.addColorStop(1, '#783c17');
-          ctx.fillStyle = topGrad;
-          ctx.strokeStyle = '#3b1806';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(x - 32, y + 3); ctx.lineTo(x + 32, y + 3);
-          ctx.lineTo(x + 36, y + 15); ctx.lineTo(x - 36, y + 15);
-          ctx.closePath();
-          ctx.fill(); ctx.stroke();
-
-          // لابتوب صغير منزاح إلى الطرف الأيمن للمكتب لإظهار الموظف بالكامل
-          ctx.fillStyle = '#334155';
-          ctx.beginPath();
-          ctx.moveTo(x + 14, y + 7); ctx.lineTo(x + 29, y + 7);
-          ctx.lineTo(x + 31, y + 11); ctx.lineTo(x + 13, y + 11);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.fillStyle = '#0f172a';
-          ctx.beginPath(); ctx.roundRect(x + 16, y - 1, 14, 9, 2); ctx.fill();
-          ctx.fillStyle = act.color;
-          ctx.globalAlpha = 0.85;
-          ctx.fillRect(x + 18, y + 0.5, 10, 6);
-          ctx.globalAlpha = 1;
-
-          // مفكرة ورقية صغيرة على الطرف الأيسر
-          ctx.fillStyle = '#e2e8f0';
-          ctx.fillRect(x - 28, y + 6, 11, 6);
-          ctx.fillStyle = '#94a3b8';
-          ctx.fillRect(x - 26, y + 8, 7, 1.5);
-        }
-
-        function drawActor3D(act, chiefReceiving, timeSec) {
-          const ag = state.agents.find(a => a.Agent_ID === act.id) || { Name: act.id, Gender: 'male' };
-          const isMoving = act.waypoints.length > 0;
-          const isHover = hoveredActorId === act.id;
-          const isChiefActive = act.id === 'chief' && (chiefReceiving || document.getElementById('chiefAvatarWrapper')?.classList.contains('is-speaking'));
-
-          const scale = (isMobileOfficeLayout ? 1.0 : (0.94 + (act.y / canvas.height) * 0.12)) * (isHover ? 1.08 : 1);
-          const bob = isMoving
-            ? Math.abs(Math.sin(act.walkPhase)) * 3.5
-            : (isChiefActive ? Math.abs(Math.sin(timeSec * 6)) * 2.5 : Math.sin(timeSec * 2 + act.homeX) * 0.7);
-          const seatLift = isMoving ? 0 : 10;
-          const px = act.x;
-          const py = act.y - seatLift - bob - (isChiefActive ? 2 : 0);
-
-          ctx.save();
-          ctx.translate(px, py);
-          ctx.scale(scale, scale);
-
-          if (isMoving) {
-            ctx.fillStyle = 'rgba(0,0,0,0.45)';
-            ctx.beginPath();
-            ctx.ellipse(0, 18 + bob * 0.5, 13, 4.5, 0, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          if (isHover || isChiefActive) {
-            ctx.strokeStyle = isChiefActive ? '#34d399' : act.color;
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.arc(0, -8, 22, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-
-          // الأرجل المتحركة أثناء المشي
-          if (isMoving) {
-            const swing = Math.sin(act.walkPhase) * 6;
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 3.5;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(-4, 7); ctx.lineTo(-4 + swing, 17);
-            ctx.moveTo(4, 7);  ctx.lineTo(4 - swing, 17);
-            ctx.stroke();
-          }
-
-          // الجسم بتدرج إضاءة 3D
-          const bodyGrad = ctx.createLinearGradient(-12, -10, 12, 10);
-          bodyGrad.addColorStop(0, '#ffffff');
-          bodyGrad.addColorStop(0.22, act.color);
-          bodyGrad.addColorStop(1, '#0f172a');
-          ctx.fillStyle = bodyGrad;
-          ctx.beginPath(); ctx.roundRect(-12, -9, 24, 19, 7); ctx.fill();
-
-          // الذراعان
-          const armSwing = isMoving ? Math.sin(act.walkPhase) * 4 : 0;
-          ctx.strokeStyle = act.color;
-          ctx.lineWidth = 3.5;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(-11, -4); ctx.lineTo(-14, 5 - armSwing);
-          ctx.moveTo(11, -4);  ctx.lineTo(14, act.carryingFile ? 1 : (5 + armSwing));
-          ctx.stroke();
-
-          // الرأس بتجسيم كروي
-          const headGrad = ctx.createRadialGradient(-3, -20, 2, 0, -17, 11);
-          headGrad.addColorStop(0, ag.Gender === 'female' ? '#fde2c8' : '#f3c6a5');
-          headGrad.addColorStop(1, ag.Gender === 'female' ? '#c88d67' : '#a86f4c');
-          ctx.fillStyle = headGrad;
-          ctx.beginPath(); ctx.arc(0, -17, 9.5, 0, Math.PI * 2); ctx.fill();
-
-          // الشعر / الحجاب
-          ctx.fillStyle = ag.Gender === 'female' ? '#1e293b' : '#0f172a';
-          ctx.beginPath();
-          if (ag.Gender === 'female') {
-            ctx.arc(0, -18, 10.2, Math.PI * 0.85, Math.PI * 2.15);
-            ctx.lineTo(10, -10); ctx.lineTo(-10, -10); ctx.closePath();
-          } else {
-            ctx.arc(0, -20, 9.5, Math.PI, Math.PI * 2);
-          }
-          ctx.fill();
-
-          // العيون
-          ctx.fillStyle = '#0f172a';
-          ctx.beginPath();
-          ctx.arc(-3.2, -16.5, 1.3, 0, Math.PI * 2);
-          ctx.arc(3.2, -16.5, 1.3, 0, Math.PI * 2);
-          ctx.fill();
-
-          // الملف المجسم المحمول أثناء الحركة
-          if (act.carryingFile) {
-            ctx.fillStyle = '#fef08a';
-            ctx.strokeStyle = '#a16207';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath(); ctx.roundRect(11, -9, 12, 15, 2); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#ca8a04';
-            ctx.fillRect(13, -5, 8, 2);
-            ctx.fillRect(13, -1, 6, 2);
-          }
-
-          ctx.restore();
-        }
-
-        function tick(ts) {
-          const timeSec = (ts || 0) / 1000;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-          const floorGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-          floorGrad.addColorStop(0, '#0b1120');
-          floorGrad.addColorStop(1, '#111b33');
-          ctx.fillStyle = floorGrad;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          ctx.strokeStyle = 'rgba(148,163,184,0.06)';
-          ctx.lineWidth = 1;
-          for (let gx = 0; gx < canvas.width; gx += 32) {
-            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
-          }
-          for (let gy = 0; gy < canvas.height; gy += 32) {
-            ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
-          }
-
-          activeLayout.rooms.forEach(drawRoom3D);
-
-          let chiefReceiving = false;
-          const chiefDesk = activeLayout.desks.chief;
-          const walkSpeed = isMobileOfficeLayout ? 4.4 : 2.8;
-
-          Object.values(liveActors).forEach(act => {
-            if (act.waypoints.length > 0) {
-              const wp = act.waypoints[0];
-              if (act.waitTimer > 0) {
-                act.waitTimer--;
-                if (act.id !== 'chief' && chiefDesk && Math.hypot(act.x - chiefDesk.x, act.y - chiefDesk.y) < 95) {
-                  chiefReceiving = true;
-                }
-                if (act.waitTimer === 0) {
-                  act.statusBubble = '✅ تم التسليم';
-                  act.waypoints.shift();
-                }
-              } else {
-                const dx = wp.x - act.x;
-                const dy = wp.y - act.y;
-                const dist = Math.hypot(dx, dy);
-                if (dist <= walkSpeed) {
-                  act.x = wp.x; act.y = wp.y;
-                  if (wp.pause) act.waitTimer = wp.pause;
-                  else {
-                    if (wp.done) {
-                      act.carryingFile = false;
-                      act.statusBubble = '';
-                      const lbl = document.getElementById('liveActivityLabel');
-                      if (lbl) { lbl.textContent = '🟢 جميع الموظفين على مكاتبهم'; lbl.style.color = '#6ee7b7'; }
-                    }
-                    act.waypoints.shift();
-                  }
-                } else {
-                  act.x += (dx / dist) * walkSpeed;
-                  act.y += (dy / dist) * walkSpeed;
-                  act.walkPhase += 0.25;
-                }
-              }
-            }
-          });
-
-          // ترتيب العمق الحقيقي (Y-Sorting): الكرسي خلف الموظف ← الموظف ← واجهة المكتب واللابتوب الجانبي
-          const renderItems = [];
-          Object.values(liveActors).forEach(act => {
-            renderItems.push({ type: 'chair', sortY: act.homeY - 20, act });
-            renderItems.push({ type: 'actor', sortY: act.y, act });
-            renderItems.push({ type: 'desk',  sortY: act.homeY + 12, act });
-          });
-          renderItems.sort((a, b) => a.sortY - b.sortY);
-
-          renderItems.forEach(item => {
-            if (item.type === 'chair') drawChairBack3D(item.act);
-            else if (item.type === 'desk') drawDeskFront3D(item.act);
-            else drawActor3D(item.act, chiefReceiving, timeSec);
-          });
-
-          // طبقة الأسماء والوظائف والشارات وفقاعات الحالة فوق الجميع
-          const maxLabelW = isMobileOfficeLayout ? 102 : 94;
-          Object.values(liveActors).forEach(act => {
-            const ag = state.agents.find(a => a.Agent_ID === act.id) || { Name: act.id, Role: '' };
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 11px Cairo, sans-serif';
-            ctx.textAlign = 'center';
-            const shortName = String(ag.Name || '').split(' ').slice(0, 2).join(' ');
-            ctx.fillText(shortName, act.homeX, act.homeY + 40, maxLabelW);
-
-            ctx.fillStyle = '#94a3b8';
-            ctx.font = '600 9.5px Cairo, sans-serif';
-            const rawRole = String(ag.Role || '').trim();
-            const shortRole = rawRole.length > 22 ? rawRole.slice(0, 21) + '…' : rawRole;
-            ctx.fillText(shortRole, act.homeX, act.homeY + 53, maxLabelW);
-
-            const pendingCount = state.tasks.filter(t => t.Status !== 'Done' && (act.id === 'chief' || t.Agent === act.id)).length;
-            if (pendingCount > 0) {
-              ctx.fillStyle = '#ef4444';
-              ctx.beginPath(); ctx.arc(act.homeX + 28, act.homeY - 24, 9, 0, Math.PI * 2); ctx.fill();
-              ctx.fillStyle = '#ffffff';
-              ctx.font = 'bold 10px Cairo, sans-serif';
-              ctx.fillText(String(pendingCount), act.homeX + 28, act.homeY - 20);
-            }
-
-            const bubbleTxt = act.statusBubble || (act.id === 'chief' && chiefReceiving ? '📥 استلام تقرير' : '');
-            if (bubbleTxt) {
-              const bx = Math.max(8, Math.min(canvas.width - 108, act.x - 50));
-              const by = Math.max(8, act.y - 62);
-              ctx.fillStyle = 'rgba(15,23,42,0.95)';
-              ctx.strokeStyle = act.color;
-              ctx.lineWidth = 1.4;
-              ctx.beginPath(); ctx.roundRect(bx, by, 100, 19, 7); ctx.fill(); ctx.stroke();
-              ctx.fillStyle = '#fef3c7';
-              ctx.font = 'bold 10px Cairo, sans-serif';
-              ctx.fillText(bubbleTxt, bx + 50, by + 13, 94);
-            }
-          });
-
-          requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
+        renderLiveOfficeCards(true);
+        setInterval(() => renderLiveOfficeCards(false), 1200);
       }
       // Boot: استرجاع لحظي من الذاكرة ثم تحديث من السيرفر
       window.addEventListener('DOMContentLoaded', function () {
