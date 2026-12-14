@@ -1320,8 +1320,12 @@
           <span class="room-badge" style="background: rgba(99, 102, 241, 0.22); border: 1px solid rgba(165, 180, 252, 0.45); color: #e0e7ff;">
             🏛️ مكتب القيادة التنفيذي — مديرة المكتب
           </span>
-          <span id="voiceInfoTag" class="voice-chip">🔊 الصوت التلغرافي: Sarah (1.05x)</span>
-        </div>
+          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" id="toggleOfficeViewBtn" class="btn btn-sm btn-primary" data-action="toggle-office-view">🗂️ العرض الكلاسيكي</button>
+<div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" id="toggleOfficeViewBtn" class="btn btn-sm btn-primary" data-action="toggle-office-view">🗂️ العرض الكلاسيكي</button>
+            <span id="voiceInfoTag" class="voice-chip">🔊 الصوت التلغرافي: Sarah (1.05x)</span>
+          </div>          </div>
 
         <div class="chief-grid">
           <!-- Chief Avatar -->
@@ -1391,8 +1395,18 @@
         </div>
       </section>
 
+     <section id="liveOfficeSection" style="margin-bottom:1.1rem;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
+          <span style="font-size:0.82rem; font-weight:900; color:#e2e8f0;">🏢 صالة المكتب التفاعلية الحية (اضغط على أي موظف للمتابعة والتكليف)</span>
+          <span id="liveActivityLabel" style="font-size:0.74rem; font-weight:800; color:#6ee7b7;">🟢 جميع الموظفين على مكاتبهم</span>
+        </div>
+        <div style="width:100%; overflow-x:auto; border-radius:20px; border:2px solid rgba(99,102,241,0.4); background:#0b1120;">
+          <canvas id="officeLiveCanvas" width="1120" height="580" style="width:100%; min-width:740px; height:auto; display:block; cursor:pointer;"></canvas>
+        </div>
+      </section>
+
       <!-- 5 Color-Coded Department Rooms (15 Specialist Agents) -->
-      <div class="departments-grid">
+      <div class="departments-grid" id="classicRoomsGrid" style="display:none;">
 
         <!-- 1. المصنع والإنتاج -->
         <section class="dept-room room-teal">
@@ -1436,6 +1450,7 @@
             <div id="mount-treasury_mgr"></div>
             <div id="mount-cheque_acc"></div>
             <div id="mount-cost_aud"></div>
+            <div id="mount-market_watch"></div>
           </div>
         </section>
 
@@ -1655,6 +1670,7 @@
         { Agent_ID: 'treasury_mgr', Name: 'مديرة الخزانة',        Role: 'السيولة وحد الأمان 350 ألف ج.م.', Department: 'الخزانة والمالية', Gender: 'female', Avatar_Style: 'executive' },
         { Agent_ID: 'cheque_acc',   Name: 'محاسب الشيكات',        Role: 'استحقاق الشيكات والبنوك', Department: 'الخزانة والمالية', Gender: 'male', Avatar_Style: 'suit' },
         { Agent_ID: 'cost_aud',     Name: 'مراجعة التكاليف',      Role: 'الهالك والكهرباء والمصروفات', Department: 'الخزانة والمالية', Gender: 'female', Avatar_Style: 'suit' },
+        { Agent_ID: 'market_watch', Name: 'محللة الأسواق والأسعار', Role: 'العملات والنفط ومؤشر الشريعة 33', Department: 'الخزانة والمالية', Gender: 'female', Avatar_Style: 'executive' },
         { Agent_ID: 'hr_pay',       Name: 'مسؤولة الرواتب',       Role: 'المرتبات والحضور واستبقاء العمالة', Department: 'الموارد البشرية والإدارة', Gender: 'female', Avatar_Style: 'suit' },
         { Agent_ID: 'admin_legal',  Name: 'المستشار القانوني',    Role: 'العقود والتراخيص ومهلة السماح', Department: 'الموارد البشرية والإدارة', Gender: 'male', Avatar_Style: 'executive' },
         { Agent_ID: 'exec_sec',     Name: 'منسقة السفر والمواعيد',Role: 'الرحلات والجامعة وصيانة السيارات', Department: 'الموارد البشرية والإدارة', Gender: 'female', Avatar_Style: 'travel' },
@@ -2488,6 +2504,9 @@
           input.value = '';
           persistLocalCache();
           renderAll();
+          if (window.triggerLiveOfficeWorkflow) {
+            window.triggerLiveOfficeWorkflow(result.workflow_trace, text);
+          }
 
           // نطق الملخص الصوتي التلغرافي القصير فقط لتوفير الكوتة
           speakText(state.lastSpokenReply, { force: false, cacheIt: true });
@@ -2712,25 +2731,33 @@
         else renderAgentCustomize();
       }
 
-      function renderAgentTasks() {
+     function renderAgentTasks() {
         const body = document.getElementById('agentModalBody');
         const isChief = state.activeAgentId === 'chief';
         const list = isChief
           ? state.tasks
           : state.tasks.filter(t => t.Agent === state.activeAgentId);
 
+        const directBox = !isChief ? `
+          <div class="form-section" style="border-color:rgba(99,102,241,0.45);">
+            <p class="section-heading">🚀 تكليف هذا الموظف مباشرة (يرفع تقريره لمديرة المكتب)</p>
+            <input type="text" id="directAgentPrompt" class="field-input" placeholder="اكتب المهمة أو اتركه فارغاً لطلب تحديث فوري..." />
+            <button type="button" id="runSingleAgentBtn" class="btn btn-primary" data-action="run-single-agent">تشغيل الوكيل الآن</button>
+          </div>
+        ` : '';
+
         if (!list.length) {
-          body.innerHTML = `
+          body.innerHTML = directBox + `
             <div class="form-section" style="text-align:center; padding:1.75rem 1rem;">
               <div style="font-size:2rem;">✅</div>
               <p style="margin:0; font-weight:900; color:#ffffff;">لا توجد مهام معلقة حالياً</p>
-              <p style="margin:0; font-size:0.78rem; color:#94a3b8;">الاستفسارات السريعة تُجاب مباشرة دون إغراق قائمة المهام.</p>
+              <p style="margin:0; font-size:0.78rem; color:#94a3b8;">يمكنك تكليف الموظف مباشرة من الصندوق بالأعلى.</p>
             </div>
           `;
           return;
         }
 
-        body.innerHTML = list.map(t => {
+        body.innerHTML = directBox + list.map(t => {
           const done = t.Status === 'Done';
           const tagCls = t.Priority === 'عاجل' ? 'tag-urgent' : (t.Priority === 'متوسط' ? 'tag-med' : 'tag-norm');
           const owner = (state.agents.find(a => a.Agent_ID === t.Agent) || {}).Name || t.Agent;
@@ -3129,8 +3156,46 @@
           case 'open-sim-modal':
             openModal('simModal');
             break;
-          case 'run-sim':
+         case 'run-sim':
             runWhatIfSimulator();
+            break;
+          case 'toggle-office-view':
+            if (window.toggleOfficeViewMode) window.toggleOfficeViewMode();
+            break;
+          case 'run-single-agent':
+            (async function () {
+              const aid = state.activeAgentId;
+              if (!aid || !cfg.scriptUrl) {
+                showToast('تأكد من ربط السيرفر في الإعدادات أولاً', 'amber');
+                return;
+              }
+              unlockAudio();
+              const promptEl = document.getElementById('directAgentPrompt');
+              const btn = document.getElementById('runSingleAgentBtn');
+              const txt = (promptEl ? promptEl.value : '').trim();
+              if (btn) { btn.disabled = true; btn.textContent = 'جاري تنفيذ الوكيل...'; }
+              try {
+                const res = await callBackend({ action: 'runAgent', agentId: aid, text: txt });
+                if (Array.isArray(res.added_tasks) && res.added_tasks.length) {
+                  state.tasks = [...res.added_tasks, ...state.tasks];
+                }
+                state.lastReply = res.chief_reply || 'تم رفع التقرير لمديرة المكتب.';
+                state.lastSpokenReply = res.spoken_reply || state.lastReply;
+                syncServerData(res);
+                persistLocalCache();
+                renderAll();
+                closeModal('agentModal');
+                if (window.triggerLiveOfficeWorkflow) {
+                  window.triggerLiveOfficeWorkflow(res.workflow_trace, txt);
+                }
+                speakText(state.lastSpokenReply, { force: false, cacheIt: true });
+                showToast('تم تنفيذ المهمة ورفع التقرير لمديرة المكتب', 'emerald');
+              } catch (err) {
+                showToast(err.message || 'تعذر تشغيل الوكيل', 'red');
+              } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'تشغيل الوكيل الآن'; }
+              }
+            })();
             break;
         }
       });
@@ -3194,10 +3259,305 @@
         stopAllAudio
       };
 
+      // =========================================================================
+      // 11. INTERACTIVE LIVE OFFICE ENGINE (HTML5 CANVAS 2D)
+      // =========================================================================
+      const DESK_COORDS = {
+        chief:        { x: 560, y: 78,  corrY: 145, color: '#818cf8' },
+        prod_mgr:     { x: 820, y: 235, corrY: 145, color: '#2dd4bf' },
+        qa_eng:       { x: 925, y: 235, corrY: 145, color: '#2dd4bf' },
+        inv_ctrl:     { x: 1030,y: 235, corrY: 145, color: '#2dd4bf' },
+        oman_partner: { x: 90,  y: 235, corrY: 145, color: '#fbbf24' },
+        oman_sales:   { x: 195, y: 235, corrY: 145, color: '#fbbf24' },
+        oman_logis:   { x: 300, y: 235, corrY: 145, color: '#fbbf24' },
+        treasury_mgr: { x: 755, y: 450, corrY: 340, color: '#60a5fa' },
+        cheque_acc:   { x: 850, y: 450, corrY: 340, color: '#60a5fa' },
+        cost_aud:     { x: 945, y: 450, corrY: 340, color: '#60a5fa' },
+        market_watch: { x: 1040,y: 450, corrY: 340, color: '#34d399' },
+        hr_pay:       { x: 450, y: 450, corrY: 340, color: '#c084fc' },
+        admin_legal:  { x: 555, y: 450, corrY: 340, color: '#c084fc' },
+        exec_sec:     { x: 660, y: 450, corrY: 340, color: '#c084fc' },
+        phd_res:      { x: 90,  y: 450, corrY: 340, color: '#fb7185' },
+        erp_dev:      { x: 195, y: 450, corrY: 340, color: '#fb7185' },
+        data_analyst: { x: 300, y: 450, corrY: 340, color: '#fb7185' }
+      };
+
+      const liveActors = {};
+      let liveViewActive = true;
+
+      function syncLiveActors() {
+        state.agents.forEach(ag => {
+          const home = DESK_COORDS[ag.Agent_ID];
+          if (!home) return;
+          if (!liveActors[ag.Agent_ID]) {
+            liveActors[ag.Agent_ID] = {
+              id: ag.Agent_ID,
+              x: home.x,
+              y: home.y,
+              homeX: home.x,
+              homeY: home.y,
+              corrY: home.corrY,
+              color: home.color,
+              waypoints: [],
+              carryingFile: false,
+              statusBubble: '',
+              waitTimer: 0,
+              walkPhase: Math.random() * 6
+            };
+          }
+        });
+      }
+
+      function dispatchAgentWalk(fromId, toId, label, delayMs) {
+        setTimeout(() => {
+          syncLiveActors();
+          const actor = liveActors[fromId];
+          const target = DESK_COORDS[toId];
+          if (!actor || !target || fromId === toId) return;
+
+          const meetY = toId === 'chief' ? target.y + 48 : target.y - 38;
+          actor.carryingFile = true;
+          actor.statusBubble = label || '📄 تسليم ملف';
+          actor.waypoints = [
+            { x: actor.homeX, y: actor.corrY },
+            { x: target.x, y: actor.corrY },
+            { x: target.x, y: meetY, pause: 75 },
+            { x: target.x, y: actor.corrY },
+            { x: actor.homeX, y: actor.corrY },
+            { x: actor.homeX, y: actor.homeY, done: true }
+          ];
+
+          const lbl = document.getElementById('liveActivityLabel');
+          const agObj = state.agents.find(a => a.Agent_ID === fromId);
+          if (lbl && agObj) {
+            lbl.textContent = `🚶 ${agObj.Name}: ${actor.statusBubble}`;
+            lbl.style.color = '#fcd34d';
+          }
+        }, delayMs || 0);
+      }
+
+      window.triggerLiveOfficeWorkflow = function (trace, promptText) {
+        if (Array.isArray(trace) && trace.length) {
+          trace.forEach((step, idx) => {
+            const mover = step.from === 'chief' ? step.to : step.from;
+            const dest = step.from === 'chief' ? step.to : 'chief';
+            dispatchAgentWalk(mover, dest, step.label || '📄 متابعة', idx * 1400);
+          });
+          return;
+        }
+        const q = String(promptText || '');
+        if (/دولار|ريال|برنت|نفط|شريعة|أسعار|سعر/.test(q)) dispatchAgentWalk('market_watch', 'chief', '📄 تقرير الأسواق', 200);
+        else if (/كهرباء|كمبروسور|إنتاج|بريفورم|نقلات/.test(q)) dispatchAgentWalk('prod_mgr', 'chief', '📄 بيان المصنع', 200);
+        else if (/خزانة|سيولة|شيك|بنك/.test(q)) dispatchAgentWalk('treasury_mgr', 'chief', '📄 موقف السيولة', 200);
+        else if (/عمان|عُمان|أبو سيف/.test(q)) dispatchAgentWalk('oman_partner', 'chief', '📄 حسابات عُمان', 200);
+        else if (/دكتوراه|رسالة/.test(q)) dispatchAgentWalk('phd_res', 'chief', '📄 ملف الدكتوراه', 200);
+      };
+
+      window.toggleOfficeViewMode = function () {
+        liveViewActive = !liveViewActive;
+        const liveSec = document.getElementById('liveOfficeSection');
+        const classicSec = document.getElementById('classicRoomsGrid');
+        const btn = document.getElementById('toggleOfficeViewBtn');
+        if (liveSec) liveSec.style.display = liveViewActive ? 'block' : 'none';
+        if (classicSec) classicSec.style.display = liveViewActive ? 'none' : 'grid';
+        if (btn) btn.textContent = liveViewActive ? '🗂️ العرض الكلاسيكي' : '🚶 المكتب الحي';
+      };
+
+      function startLiveOfficeLoop() {
+        const canvas = document.getElementById('officeLiveCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        syncLiveActors();
+
+        canvas.addEventListener('click', function (e) {
+          const rect = canvas.getBoundingClientRect();
+          const cx = (e.clientX - rect.left) * (canvas.width / rect.width);
+          const cy = (e.clientY - rect.top) * (canvas.height / rect.height);
+          let closestId = null;
+          let minDist = 48;
+          Object.values(liveActors).forEach(act => {
+            const d = Math.hypot(cx - act.x, cy - act.y);
+            if (d < minDist) { minDist = d; closestId = act.id; }
+          });
+          if (closestId) openAgentModal(closestId);
+        });
+
+        const rooms = [
+          { x: 420, y: 18,  w: 280, h: 105, title: '🏛️ مكتب القيادة — مديرة المكتب', border: '#818cf8', bg: 'rgba(79,70,229,0.16)' },
+          { x: 760, y: 175, w: 335, h: 130, title: '🏭 قسم المصنع والإنتاج', border: '#2dd4bf', bg: 'rgba(13,148,136,0.14)' },
+          { x: 30,  y: 175, w: 335, h: 130, title: '🇴🇲 قسم عمليات عُمان', border: '#fbbf24', bg: 'rgba(217,119,6,0.14)' },
+          { x: 705, y: 385, w: 390, h: 165, title: '💰 الخزانة والأسواق', border: '#60a5fa', bg: 'rgba(37,99,235,0.14)' },
+          { x: 395, y: 385, w: 300, h: 165, title: '⚖️ الموارد البشرية والإدارة', border: '#c084fc', bg: 'rgba(147,51,234,0.14)' },
+          { x: 30,  y: 385, w: 350, h: 165, title: '🎓 التطوير والدكتوراه', border: '#fb7185', bg: 'rgba(225,29,72,0.14)' }
+        ];
+
+        function drawRoom(r) {
+          ctx.fillStyle = r.bg;
+          ctx.strokeStyle = r.border;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(r.x, r.y, r.w, r.h, 16);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = 'bold 13px Cairo, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(r.title, r.x + r.w / 2, r.y + 22);
+        }
+
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // أرضية الممرات
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.strokeStyle = 'rgba(148,163,184,0.07)';
+          ctx.lineWidth = 1;
+          for (let gx = 0; gx < canvas.width; gx += 32) {
+            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
+          }
+          for (let gy = 0; gy < canvas.height; gy += 32) {
+            ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
+          }
+
+          rooms.forEach(drawRoom);
+
+          // تحديث ورسم المكاتب والموظفين
+          Object.values(liveActors).forEach(act => {
+            const ag = state.agents.find(a => a.Agent_ID === act.id) || { Name: act.id, Gender: 'male' };
+            const isMoving = act.waypoints.length > 0;
+
+            if (isMoving) {
+              const wp = act.waypoints[0];
+              if (act.waitTimer > 0) {
+                act.waitTimer--;
+                if (act.waitTimer === 0) {
+                  act.statusBubble = '✅ تم التسليم';
+                  act.waypoints.shift();
+                }
+              } else {
+                const dx = wp.x - act.x;
+                const dy = wp.y - act.y;
+                const dist = Math.hypot(dx, dy);
+                const speed = 2.6;
+                if (dist <= speed) {
+                  act.x = wp.x;
+                  act.y = wp.y;
+                  if (wp.pause) act.waitTimer = wp.pause;
+                  else {
+                    if (wp.done) {
+                      act.carryingFile = false;
+                      act.statusBubble = '';
+                      const lbl = document.getElementById('liveActivityLabel');
+                      if (lbl) { lbl.textContent = '🟢 جميع الموظفين على مكاتبهم'; lbl.style.color = '#6ee7b7'; }
+                    }
+                    act.waypoints.shift();
+                  }
+                } else {
+                  act.x += (dx / dist) * speed;
+                  act.y += (dy / dist) * speed;
+                  act.walkPhase += 0.25;
+                }
+              }
+            }
+
+            // رسم المكتب الثابت في مكانه
+            ctx.fillStyle = '#78350f';
+            ctx.strokeStyle = '#451a03';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(act.homeX - 30, act.homeY + 8, 60, 14, 4);
+            ctx.fill();
+            ctx.stroke();
+
+            // شاشة اللابتوب على المكتب
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(act.homeX - 11, act.homeY - 2, 22, 11);
+            ctx.fillStyle = act.color;
+            ctx.fillRect(act.homeX - 8, act.homeY, 16, 7);
+
+            // رسم الموظف (جالساً أو ماشياً)
+            const bob = isMoving ? Math.abs(Math.sin(act.walkPhase)) * 3 : 0;
+            const px = act.x;
+            const py = act.y - bob;
+
+            // الأرجل أثناء المشي
+            if (isMoving) {
+              const swing = Math.sin(act.walkPhase) * 5;
+              ctx.strokeStyle = '#cbd5e1';
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.moveTo(px - 4, py + 8); ctx.lineTo(px - 4 + swing, py + 18);
+              ctx.moveTo(px + 4, py + 8); ctx.lineTo(px + 4 - swing, py + 18);
+              ctx.stroke();
+            }
+
+            // الجسم
+            ctx.fillStyle = act.color;
+            ctx.beginPath();
+            ctx.roundRect(px - 11, py - 8, 22, 18, 6);
+            ctx.fill();
+
+            // الرأس
+            ctx.fillStyle = ag.Gender === 'female' ? '#f5cba7' : '#e6b28d';
+            ctx.beginPath();
+            ctx.arc(px, py - 16, 9, 0, Math.PI * 2);
+            ctx.fill();
+
+            // الملف المحمول أثناء الحركة
+            if (act.carryingFile) {
+              ctx.fillStyle = '#fef08a';
+              ctx.strokeStyle = '#ca8a04';
+              ctx.lineWidth = 1.2;
+              ctx.fillRect(px + 11, py - 8, 11, 14);
+              ctx.strokeRect(px + 11, py - 8, 11, 14);
+            }
+
+            // اسم الموظف
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = 'bold 11px Cairo, sans-serif';
+            ctx.textAlign = 'center';
+            const shortName = String(ag.Name || '').split(' ').slice(0, 2).join(' ');
+            ctx.fillText(shortName, act.homeX, act.homeY + 35);
+
+            // شارة المهام المعلقة
+            const pendingCount = state.tasks.filter(t => t.Status !== 'Done' && (act.id === 'chief' || t.Agent === act.id)).length;
+            if (pendingCount > 0) {
+              ctx.fillStyle = '#ef4444';
+              ctx.beginPath();
+              ctx.arc(act.homeX + 26, act.homeY - 14, 9, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = '#ffffff';
+              ctx.font = 'bold 10px Cairo, sans-serif';
+              ctx.fillText(String(pendingCount), act.homeX + 26, act.homeY - 10);
+            }
+
+            // فقاعة الحالة أثناء الحركة
+            if (act.statusBubble) {
+              ctx.fillStyle = 'rgba(15,23,42,0.92)';
+              ctx.strokeStyle = act.color;
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.roundRect(px - 48, py - 46, 96, 18, 6);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = '#fef3c7';
+              ctx.font = 'bold 10px Cairo, sans-serif';
+              ctx.fillText(act.statusBubble, px, py - 33);
+            }
+          });
+
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
       // Boot: استرجاع لحظي من الذاكرة ثم تحديث من السيرفر
       window.addEventListener('DOMContentLoaded', function () {
         hydrateFromLocalCache();
         renderAll();
+        startLiveOfficeLoop();
         refreshState(false);
       });
     })();
