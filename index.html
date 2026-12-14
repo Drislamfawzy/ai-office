@@ -1328,11 +1328,13 @@
           </div>          </div>
 
         <div class="chief-grid">
-          <!-- Chief Avatar -->
+        <!-- Chief Avatar -->
           <div id="chiefAvatarWrapper" class="chief-avatar-box">
             <div class="sound-ring sound-ring-1"></div>
             <div class="sound-ring sound-ring-2"></div>
+            <div id="chiefMoodBadge" style="position:absolute; top:-10px; right:10px; z-index:6; padding:2px 9px; border-radius:999px; font-size:0.68rem; font-weight:800; background:rgba(16,185,129,0.22); color:#6ee7b7; border:1px solid rgba(52,211,153,0.5);">🟢 جاهزة للتوجيه</div>
             <div id="mount-chief"></div>
+            <canvas id="chiefWaveCanvas" width="210" height="30" style="width:100%; height:30px; margin-top:6px; border-radius:10px; background:rgba(15,23,42,0.88); border:1px solid rgba(129,140,248,0.35); display:block;"></canvas>
           </div>
 
           <!-- Speech Bubble + Command Input -->
@@ -1977,6 +1979,99 @@
         return buffer;
       }
 
+     let chiefWaveRaf = 0;
+
+      function resetChiefWaveAndMouth() {
+        cancelAnimationFrame(chiefWaveRaf);
+        const mouth = document.querySelector('#mount-chief path[stroke="#854d38"]');
+        if (mouth) mouth.setAttribute('d', 'M55.5 56 Q60 60 64.5 56');
+        const c = document.getElementById('chiefWaveCanvas');
+        if (!c) return;
+        const g = c.getContext('2d');
+        g.clearRect(0, 0, c.width, c.height);
+        g.strokeStyle = 'rgba(129,140,248,0.45)';
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(8, c.height / 2);
+        g.lineTo(c.width - 8, c.height / 2);
+        g.stroke();
+      }
+
+      function syncChiefMoodBadge() {
+        const badge = document.getElementById('chiefMoodBadge');
+        const wrap = document.getElementById('chiefAvatarWrapper');
+        if (!badge || !wrap) return;
+
+        const micOn = document.getElementById('micBtn')?.classList.contains('is-listening');
+        const busy = document.getElementById('sendBtn')?.disabled;
+        const speaking = wrap.classList.contains('is-speaking');
+        const liq = Number(state.kpis.totalLiquidity);
+        const comp = Number(state.kpis.compressorHours);
+        const hasAlert = (!isNaN(liq) && liq > 0 && liq < 350000) || (!isNaN(comp) && comp <= 50);
+
+        let txt = '🟢 جاهزة للتوجيه', bg = 'rgba(16,185,129,0.22)', col = '#6ee7b7', brd = 'rgba(52,211,153,0.5)';
+        if (speaking) {
+          txt = '🔊 تتحدث الآن'; bg = 'rgba(16,185,129,0.3)'; col = '#a7f3d0'; brd = '#34d399';
+        } else if (micOn) {
+          txt = '🎙️ تستمع إليك...'; bg = 'rgba(244,63,94,0.28)'; col = '#fda4af'; brd = '#fb7185';
+        } else if (busy) {
+          txt = '⚡ توزع المهام...'; bg = 'rgba(245,158,11,0.25)'; col = '#fde68a'; brd = '#fbbf24';
+        } else if (hasAlert) {
+          txt = '🚨 تنبيه خطر فوري'; bg = 'rgba(239,68,68,0.32)'; col = '#fecaca'; brd = '#ef4444';
+        }
+
+        if (badge.textContent !== txt) {
+          badge.textContent = txt;
+          badge.style.background = bg;
+          badge.style.color = col;
+          badge.style.borderColor = brd;
+        }
+      }
+
+      setInterval(syncChiefMoodBadge, 450);
+
+      function startChiefAudioViz(analyser) {
+        const c = document.getElementById('chiefWaveCanvas');
+        if (!c || !analyser) return;
+        const g = c.getContext('2d');
+        const bins = new Uint8Array(analyser.frequencyBinCount);
+
+        function drawFrame() {
+          if (!currentSource) {
+            resetChiefWaveAndMouth();
+            syncChiefMoodBadge();
+            return;
+          }
+          analyser.getByteFrequencyData(bins);
+          g.clearRect(0, 0, c.width, c.height);
+
+          let sum = 0;
+          const bars = 24;
+          const step = Math.max(1, Math.floor(bins.length / bars));
+          const barW = (c.width - 16) / bars;
+
+          for (let i = 0; i < bars; i++) {
+            const v = bins[i * step] || 0;
+            sum += v;
+            const h = Math.max(3, (v / 255) * (c.height - 6));
+            g.fillStyle = i % 2 === 0 ? '#34d399' : '#818cf8';
+            g.fillRect(8 + i * barW + 1, (c.height - h) / 2, Math.max(2, barW - 3), h);
+          }
+
+          // تحريك فم مديرة المكتب لحظياً بالتزامن مع تردد الصوت
+          const level = Math.min(1, (sum / bars) / 140);
+          const mouth = document.querySelector('#mount-chief path[stroke="#854d38"]');
+          if (mouth) {
+            const openY = (57 + level * 7.5).toFixed(1);
+            mouth.setAttribute('d', `M55.5 56 Q60 ${openY} 64.5 56`);
+          }
+
+          chiefWaveRaf = requestAnimationFrame(drawFrame);
+        }
+        cancelAnimationFrame(chiefWaveRaf);
+        drawFrame();
+      }
+
       async function playBufferAndWait(ctx, buffer, reqId) {
         if (reqId !== speechReqCounter) return;
         if (ctx.state === 'suspended') {
@@ -1988,14 +2083,23 @@
           const src = ctx.createBufferSource();
           src.buffer = buffer;
           src.playbackRate.value = Number(cfg.playbackRate) || 1.05;
-          src.connect(ctx.destination);
+
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 64;
+          src.connect(analyser);
+          analyser.connect(ctx.destination);
+
           currentSource = src;
           currentPlaybackResolve = resolve;
           setVoiceUI('speaking', 'مديرة المكتب تتحدث...');
+          syncChiefMoodBadge();
+          startChiefAudioViz(analyser);
 
           src.onended = () => {
             if (currentSource === src) currentSource = null;
             if (currentPlaybackResolve === resolve) currentPlaybackResolve = null;
+            resetChiefWaveAndMouth();
+            syncChiefMoodBadge();
             resolve();
           };
           try {
@@ -2003,6 +2107,7 @@
           } catch (e) {
             currentSource = null;
             currentPlaybackResolve = null;
+            resetChiefWaveAndMouth();
             resolve();
           }
         });
@@ -3260,30 +3365,31 @@
       };
 
       // =========================================================================
-      // 11. INTERACTIVE LIVE OFFICE ENGINE (HTML5 CANVAS 2D)
+     // 11. INTERACTIVE 2.5D LIVE OFFICE ENGINE (HTML5 CANVAS)
       // =========================================================================
       const DESK_COORDS = {
-        chief:        { x: 560, y: 78,  corrY: 145, color: '#818cf8' },
-        prod_mgr:     { x: 820, y: 235, corrY: 145, color: '#2dd4bf' },
-        qa_eng:       { x: 925, y: 235, corrY: 145, color: '#2dd4bf' },
-        inv_ctrl:     { x: 1030,y: 235, corrY: 145, color: '#2dd4bf' },
-        oman_partner: { x: 90,  y: 235, corrY: 145, color: '#fbbf24' },
-        oman_sales:   { x: 195, y: 235, corrY: 145, color: '#fbbf24' },
-        oman_logis:   { x: 300, y: 235, corrY: 145, color: '#fbbf24' },
-        treasury_mgr: { x: 755, y: 450, corrY: 340, color: '#60a5fa' },
-        cheque_acc:   { x: 850, y: 450, corrY: 340, color: '#60a5fa' },
-        cost_aud:     { x: 945, y: 450, corrY: 340, color: '#60a5fa' },
-        market_watch: { x: 1040,y: 450, corrY: 340, color: '#34d399' },
-        hr_pay:       { x: 450, y: 450, corrY: 340, color: '#c084fc' },
-        admin_legal:  { x: 555, y: 450, corrY: 340, color: '#c084fc' },
-        exec_sec:     { x: 660, y: 450, corrY: 340, color: '#c084fc' },
-        phd_res:      { x: 90,  y: 450, corrY: 340, color: '#fb7185' },
-        erp_dev:      { x: 195, y: 450, corrY: 340, color: '#fb7185' },
-        data_analyst: { x: 300, y: 450, corrY: 340, color: '#fb7185' }
+        chief:        { x: 560,  y: 80,  corrY: 168, color: '#818cf8' },
+        prod_mgr:     { x: 805,  y: 264, corrY: 168, color: '#2dd4bf' },
+        qa_eng:       { x: 920,  y: 264, corrY: 168, color: '#2dd4bf' },
+        inv_ctrl:     { x: 1035, y: 264, corrY: 168, color: '#2dd4bf' },
+        oman_partner: { x: 85,   y: 264, corrY: 168, color: '#fbbf24' },
+        oman_sales:   { x: 200,  y: 264, corrY: 168, color: '#fbbf24' },
+        oman_logis:   { x: 315,  y: 264, corrY: 168, color: '#fbbf24' },
+        treasury_mgr: { x: 745,  y: 492, corrY: 374, color: '#60a5fa' },
+        cheque_acc:   { x: 845,  y: 492, corrY: 374, color: '#60a5fa' },
+        cost_aud:     { x: 945,  y: 492, corrY: 374, color: '#60a5fa' },
+        market_watch: { x: 1045, y: 492, corrY: 374, color: '#34d399' },
+        hr_pay:       { x: 430,  y: 492, corrY: 374, color: '#c084fc' },
+        admin_legal:  { x: 530,  y: 492, corrY: 374, color: '#c084fc' },
+        exec_sec:     { x: 630,  y: 492, corrY: 374, color: '#c084fc' },
+        phd_res:      { x: 82,   y: 492, corrY: 374, color: '#fb7185' },
+        erp_dev:      { x: 195,  y: 492, corrY: 374, color: '#fb7185' },
+        data_analyst: { x: 308,  y: 492, corrY: 374, color: '#fb7185' }
       };
 
       const liveActors = {};
       let liveViewActive = true;
+      let hoveredActorId = null;
 
       function syncLiveActors() {
         state.agents.forEach(ag => {
@@ -3292,16 +3398,11 @@
           if (!liveActors[ag.Agent_ID]) {
             liveActors[ag.Agent_ID] = {
               id: ag.Agent_ID,
-              x: home.x,
-              y: home.y,
-              homeX: home.x,
-              homeY: home.y,
-              corrY: home.corrY,
-              color: home.color,
-              waypoints: [],
-              carryingFile: false,
-              statusBubble: '',
-              waitTimer: 0,
+              x: home.x, y: home.y,
+              homeX: home.x, homeY: home.y,
+              corrY: home.corrY, color: home.color,
+              waypoints: [], carryingFile: false,
+              statusBubble: '', waitTimer: 0,
               walkPhase: Math.random() * 6
             };
           }
@@ -3315,7 +3416,7 @@
           const target = DESK_COORDS[toId];
           if (!actor || !target || fromId === toId) return;
 
-          const meetY = toId === 'chief' ? target.y + 48 : target.y - 38;
+          const meetY = toId === 'chief' ? target.y + 58 : target.y - 42;
           actor.carryingFile = true;
           actor.statusBubble = label || '📄 تسليم ملف';
           actor.waypoints = [
@@ -3366,53 +3467,209 @@
       function startLiveOfficeLoop() {
         const canvas = document.getElementById('officeLiveCanvas');
         if (!canvas) return;
+        canvas.height = 630;
         const ctx = canvas.getContext('2d');
         syncLiveActors();
 
-        canvas.addEventListener('click', function (e) {
+        function findActorAt(clientX, clientY) {
           const rect = canvas.getBoundingClientRect();
-          const cx = (e.clientX - rect.left) * (canvas.width / rect.width);
-          const cy = (e.clientY - rect.top) * (canvas.height / rect.height);
+          const cx = (clientX - rect.left) * (canvas.width / rect.width);
+          const cy = (clientY - rect.top) * (canvas.height / rect.height);
           let closestId = null;
           let minDist = 48;
           Object.values(liveActors).forEach(act => {
             const d = Math.hypot(cx - act.x, cy - act.y);
             if (d < minDist) { minDist = d; closestId = act.id; }
           });
-          if (closestId) openAgentModal(closestId);
+          return closestId;
+        }
+
+        canvas.addEventListener('mousemove', e => { hoveredActorId = findActorAt(e.clientX, e.clientY); });
+        canvas.addEventListener('mouseleave', () => { hoveredActorId = null; });
+        canvas.addEventListener('click', e => {
+          const id = findActorAt(e.clientX, e.clientY);
+          if (id) openAgentModal(id);
         });
 
         const rooms = [
-          { x: 420, y: 18,  w: 280, h: 105, title: '🏛️ مكتب القيادة — مديرة المكتب', border: '#818cf8', bg: 'rgba(79,70,229,0.16)' },
-          { x: 760, y: 175, w: 335, h: 130, title: '🏭 قسم المصنع والإنتاج', border: '#2dd4bf', bg: 'rgba(13,148,136,0.14)' },
-          { x: 30,  y: 175, w: 335, h: 130, title: '🇴🇲 قسم عمليات عُمان', border: '#fbbf24', bg: 'rgba(217,119,6,0.14)' },
-          { x: 705, y: 385, w: 390, h: 165, title: '💰 الخزانة والأسواق', border: '#60a5fa', bg: 'rgba(37,99,235,0.14)' },
-          { x: 395, y: 385, w: 300, h: 165, title: '⚖️ الموارد البشرية والإدارة', border: '#c084fc', bg: 'rgba(147,51,234,0.14)' },
-          { x: 30,  y: 385, w: 350, h: 165, title: '🎓 التطوير والدكتوراه', border: '#fb7185', bg: 'rgba(225,29,72,0.14)' }
+          { x: 390, y: 16,  w: 340, h: 134, title: '🏛️ مكتب القيادة — مديرة المكتب', border: '#818cf8', bg: 'rgba(79,70,229,0.16)' },
+          { x: 745, y: 190, w: 350, h: 160, title: '🏭 قسم المصنع والإنتاج', border: '#2dd4bf', bg: 'rgba(13,148,136,0.14)' },
+          { x: 25,  y: 190, w: 350, h: 160, title: '🇴🇲 قسم عمليات عُمان', border: '#fbbf24', bg: 'rgba(217,119,6,0.14)' },
+          { x: 695, y: 404, w: 400, h: 204, title: '💰 الخزانة والأسواق', border: '#60a5fa', bg: 'rgba(37,99,235,0.14)' },
+          { x: 380, y: 404, w: 300, h: 204, title: '⚖️ الموارد البشرية والإدارة', border: '#c084fc', bg: 'rgba(147,51,234,0.14)' },
+          { x: 25,  y: 404, w: 340, h: 204, title: '🎓 التطوير والدكتوراه', border: '#fb7185', bg: 'rgba(225,29,72,0.14)' }
         ];
 
-        function drawRoom(r) {
+        function drawRoom3D(r) {
+          // ظل الغرفة ثلاثي الأبعاد
+          ctx.fillStyle = 'rgba(2,6,23,0.55)';
+          ctx.beginPath(); ctx.roundRect(r.x + 5, r.y + 8, r.w, r.h, 16); ctx.fill();
+
+          // أرضية الغرفة
           ctx.fillStyle = r.bg;
           ctx.strokeStyle = r.border;
           ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.roundRect(r.x, r.y, r.w, r.h, 16);
-          ctx.fill();
-          ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(r.x, r.y, r.w, r.h, 16); ctx.fill(); ctx.stroke();
+
+          // حافة علوية لامعة لإحساس العمق
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.beginPath(); ctx.roundRect(r.x + 2, r.y + 2, r.w - 4, 28, [14, 14, 4, 4]); ctx.fill();
 
           ctx.fillStyle = '#f8fafc';
           ctx.font = 'bold 13px Cairo, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(r.title, r.x + r.w / 2, r.y + 22);
+          ctx.fillText(r.title, r.x + r.w / 2, r.y + 21);
         }
 
-        function tick() {
+        function drawDesk3D(act) {
+          const x = act.homeX;
+          const y = act.homeY;
+          const isHover = hoveredActorId === act.id;
+
+          // ظل أرضي ناعم تحت المكتب
+          ctx.fillStyle = 'rgba(0,0,0,0.42)';
+          ctx.beginPath(); ctx.ellipse(x, y + 26, 36, 9, 0, 0, Math.PI * 2); ctx.fill();
+
+          // ظهر الكرسي خلف المكتب
+          ctx.fillStyle = '#1e293b';
+          ctx.strokeStyle = isHover ? act.color : '#475569';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(x - 16, y - 14, 32, 20, 6); ctx.fill(); ctx.stroke();
+
+          // واجهة المكتب الأمامية (السمك 3D)
+          ctx.fillStyle = '#5c2b0e';
+          ctx.beginPath(); ctx.roundRect(x - 32, y + 14, 64, 12, [0, 0, 5, 5]); ctx.fill();
+
+          // سطح المكتب العلوي (منظور مائل 2.5D)
+          const topGrad = ctx.createLinearGradient(x - 34, y + 4, x + 34, y + 16);
+          topGrad.addColorStop(0, '#9a582b');
+          topGrad.addColorStop(0.5, '#b46936');
+          topGrad.addColorStop(1, '#783c17');
+          ctx.fillStyle = topGrad;
+          ctx.strokeStyle = '#3b1806';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(x - 30, y + 4); ctx.lineTo(x + 30, y + 4);
+          ctx.lineTo(x + 34, y + 15); ctx.lineTo(x - 34, y + 15);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+
+          // شاشة اللابتوب المجسمة
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath(); ctx.roundRect(x - 12, y - 4, 24, 13, 3); ctx.fill();
+          ctx.fillStyle = act.color;
+          ctx.globalAlpha = 0.88;
+          ctx.fillRect(x - 9, y - 2, 18, 8);
+          ctx.globalAlpha = 1;
+        }
+
+        function drawActor3D(act, chiefReceiving, timeSec) {
+          const ag = state.agents.find(a => a.Agent_ID === act.id) || { Name: act.id, Gender: 'male' };
+          const isMoving = act.waypoints.length > 0;
+          const isHover = hoveredActorId === act.id;
+          const isChiefActive = act.id === 'chief' && (chiefReceiving || document.getElementById('chiefAvatarWrapper')?.classList.contains('is-speaking'));
+
+          // تكبير تدريجي بالعمق (Perspective Scale)
+          const scale = (0.92 + (act.y / canvas.height) * 0.16) * (isHover ? 1.08 : 1);
+          const bob = isMoving ? Math.abs(Math.sin(act.walkPhase)) * 3.5 : (isChiefActive ? Math.abs(Math.sin(timeSec * 6)) * 2.5 : Math.sin(timeSec * 2 + act.homeX) * 0.8);
+          const px = act.x;
+          const py = act.y - bob - (isChiefActive ? 3 : 0);
+
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.scale(scale, scale);
+
+          // ظل أرضي متحرك تحت القدمين
+          ctx.fillStyle = 'rgba(0,0,0,0.45)';
+          ctx.beginPath();
+          ctx.ellipse(0, 18 + bob * 0.5, isMoving ? 13 : 11, 4.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // حلقة تحديد مضيئة عند التمرير أو نشاط المديرة
+          if (isHover || isChiefActive) {
+            ctx.strokeStyle = isChiefActive ? '#34d399' : act.color;
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.ellipse(0, 17, 17, 6.5, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+
+          // الأرجل المتحركة أثناء المشي
+          if (isMoving) {
+            const swing = Math.sin(act.walkPhase) * 6;
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-4, 7); ctx.lineTo(-4 + swing, 17);
+            ctx.moveTo(4, 7);  ctx.lineTo(4 - swing, 17);
+            ctx.stroke();
+          }
+
+          // الجسم بتدرج إضاءة 3D
+          const bodyGrad = ctx.createLinearGradient(-12, -10, 12, 10);
+          bodyGrad.addColorStop(0, '#ffffff');
+          bodyGrad.addColorStop(0.22, act.color);
+          bodyGrad.addColorStop(1, '#0f172a');
+          ctx.fillStyle = bodyGrad;
+          ctx.beginPath(); ctx.roundRect(-12, -9, 24, 19, 7); ctx.fill();
+
+          // الذراعان
+          const armSwing = isMoving ? Math.sin(act.walkPhase) * 4 : 0;
+          ctx.strokeStyle = act.color;
+          ctx.lineWidth = 3.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-11, -4); ctx.lineTo(-14, 5 - armSwing);
+          ctx.moveTo(11, -4);  ctx.lineTo(14, act.carryingFile ? 1 : (5 + armSwing));
+          ctx.stroke();
+
+          // الرأس بتجسيم كروي (Radial Gradient)
+          const headGrad = ctx.createRadialGradient(-3, -20, 2, 0, -17, 11);
+          headGrad.addColorStop(0, ag.Gender === 'female' ? '#fde2c8' : '#f3c6a5');
+          headGrad.addColorStop(1, ag.Gender === 'female' ? '#c88d67' : '#a86f4c');
+          ctx.fillStyle = headGrad;
+          ctx.beginPath(); ctx.arc(0, -17, 9.5, 0, Math.PI * 2); ctx.fill();
+
+          // الشعر / الحجاب للتمييز الواضح
+          ctx.fillStyle = ag.Gender === 'female' ? '#1e293b' : '#0f172a';
+          ctx.beginPath();
+          if (ag.Gender === 'female') {
+            ctx.arc(0, -18, 10.2, Math.PI * 0.85, Math.PI * 2.15);
+            ctx.lineTo(10, -10); ctx.lineTo(-10, -10); ctx.closePath();
+          } else {
+            ctx.arc(0, -20, 9.5, Math.PI, Math.PI * 2);
+          }
+          ctx.fill();
+
+          // العيون
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.arc(-3.2, -16.5, 1.3, 0, Math.PI * 2); ctx.arc(3.2, -16.5, 1.3, 0, Math.PI * 2); ctx.fill();
+
+          // الملف المجسم المحمول أثناء الحركة
+          if (act.carryingFile) {
+            ctx.fillStyle = '#fef08a';
+            ctx.strokeStyle = '#a16207';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.roundRect(11, -9, 12, 15, 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ca8a04';
+            ctx.fillRect(13, -5, 8, 2);
+            ctx.fillRect(13, -1, 6, 2);
+          }
+
+          ctx.restore();
+        }
+
+        function tick(ts) {
+          const timeSec = (ts || 0) / 1000;
           ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-          // أرضية الممرات
-          ctx.fillStyle = '#0f172a';
+          // أرضية الصالة بنقشة عمق
+          const floorGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+          floorGrad.addColorStop(0, '#0b1120');
+          floorGrad.addColorStop(1, '#111b33');
+          ctx.fillStyle = floorGrad;
           ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.strokeStyle = 'rgba(148,163,184,0.07)';
+
+          ctx.strokeStyle = 'rgba(148,163,184,0.06)';
           ctx.lineWidth = 1;
           for (let gx = 0; gx < canvas.width; gx += 32) {
             ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
@@ -3421,17 +3678,18 @@
             ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
           }
 
-          rooms.forEach(drawRoom);
+          rooms.forEach(drawRoom3D);
 
-          // تحديث ورسم المكاتب والموظفين
+          // تحديث مواقع الموظفين المتحركين
+          let chiefReceiving = false;
           Object.values(liveActors).forEach(act => {
-            const ag = state.agents.find(a => a.Agent_ID === act.id) || { Name: act.id, Gender: 'male' };
-            const isMoving = act.waypoints.length > 0;
-
-            if (isMoving) {
+            if (act.waypoints.length > 0) {
               const wp = act.waypoints[0];
               if (act.waitTimer > 0) {
                 act.waitTimer--;
+                if (act.id !== 'chief' && Math.hypot(act.x - DESK_COORDS.chief.x, act.y - DESK_COORDS.chief.y) < 95) {
+                  chiefReceiving = true;
+                }
                 if (act.waitTimer === 0) {
                   act.statusBubble = '✅ تم التسليم';
                   act.waypoints.shift();
@@ -3440,10 +3698,9 @@
                 const dx = wp.x - act.x;
                 const dy = wp.y - act.y;
                 const dist = Math.hypot(dx, dy);
-                const speed = 2.6;
+                const speed = 2.7;
                 if (dist <= speed) {
-                  act.x = wp.x;
-                  act.y = wp.y;
+                  act.x = wp.x; act.y = wp.y;
                   if (wp.pause) act.waitTimer = wp.pause;
                   else {
                     if (wp.done) {
@@ -3461,90 +3718,59 @@
                 }
               }
             }
+          });
 
-            // رسم المكتب الثابت في مكانه
-            ctx.fillStyle = '#78350f';
-            ctx.strokeStyle = '#451a03';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.roundRect(act.homeX - 30, act.homeY + 8, 60, 14, 4);
-            ctx.fill();
-            ctx.stroke();
+          // ترتيب العمق الحقيقي (Y-Sorting) للمكاتب والموظفين
+          const renderItems = [];
+          Object.values(liveActors).forEach(act => {
+            renderItems.push({ type: 'desk', sortY: act.homeY + 12, act });
+            renderItems.push({ type: 'actor', sortY: act.y, act });
+          });
+          renderItems.sort((a, b) => a.sortY - b.sortY);
 
-            // شاشة اللابتوب على المكتب
-            ctx.fillStyle = '#334155';
-            ctx.fillRect(act.homeX - 11, act.homeY - 2, 22, 11);
-            ctx.fillStyle = act.color;
-            ctx.fillRect(act.homeX - 8, act.homeY, 16, 7);
+          renderItems.forEach(item => {
+            if (item.type === 'desk') drawDesk3D(item.act);
+            else drawActor3D(item.act, chiefReceiving, timeSec);
+          });
 
-            // رسم الموظف (جالساً أو ماشياً)
-            const bob = isMoving ? Math.abs(Math.sin(act.walkPhase)) * 3 : 0;
-            const px = act.x;
-            const py = act.y - bob;
-
-            // الأرجل أثناء المشي
-            if (isMoving) {
-              const swing = Math.sin(act.walkPhase) * 5;
-              ctx.strokeStyle = '#cbd5e1';
-              ctx.lineWidth = 3;
-              ctx.beginPath();
-              ctx.moveTo(px - 4, py + 8); ctx.lineTo(px - 4 + swing, py + 18);
-              ctx.moveTo(px + 4, py + 8); ctx.lineTo(px + 4 - swing, py + 18);
-              ctx.stroke();
-            }
-
-            // الجسم
-            ctx.fillStyle = act.color;
-            ctx.beginPath();
-            ctx.roundRect(px - 11, py - 8, 22, 18, 6);
-            ctx.fill();
-
-            // الرأس
-            ctx.fillStyle = ag.Gender === 'female' ? '#f5cba7' : '#e6b28d';
-            ctx.beginPath();
-            ctx.arc(px, py - 16, 9, 0, Math.PI * 2);
-            ctx.fill();
-
-            // الملف المحمول أثناء الحركة
-            if (act.carryingFile) {
-              ctx.fillStyle = '#fef08a';
-              ctx.strokeStyle = '#ca8a04';
-              ctx.lineWidth = 1.2;
-              ctx.fillRect(px + 11, py - 8, 11, 14);
-              ctx.strokeRect(px + 11, py - 8, 11, 14);
-            }
+          // طبقة الأسماء والوظائف والشارات وفقاعات الحالة فوق الجميع
+          Object.values(liveActors).forEach(act => {
+            const ag = state.agents.find(a => a.Agent_ID === act.id) || { Name: act.id, Role: '' };
 
             // اسم الموظف
-            ctx.fillStyle = '#e2e8f0';
+            ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 11px Cairo, sans-serif';
             ctx.textAlign = 'center';
             const shortName = String(ag.Name || '').split(' ').slice(0, 2).join(' ');
-            ctx.fillText(shortName, act.homeX, act.homeY + 35);
+            ctx.fillText(shortName, act.homeX, act.homeY + 42, 92);
+
+            // وظيفة الموظف تحت اسمه مباشرة
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 9.5px Cairo, sans-serif';
+            const rawRole = String(ag.Role || '').trim();
+            const shortRole = rawRole.length > 22 ? rawRole.slice(0, 21) + '…' : rawRole;
+            ctx.fillText(shortRole, act.homeX, act.homeY + 56, 94);
 
             // شارة المهام المعلقة
             const pendingCount = state.tasks.filter(t => t.Status !== 'Done' && (act.id === 'chief' || t.Agent === act.id)).length;
             if (pendingCount > 0) {
               ctx.fillStyle = '#ef4444';
-              ctx.beginPath();
-              ctx.arc(act.homeX + 26, act.homeY - 14, 9, 0, Math.PI * 2);
-              ctx.fill();
+              ctx.beginPath(); ctx.arc(act.homeX + 27, act.homeY - 12, 9, 0, Math.PI * 2); ctx.fill();
               ctx.fillStyle = '#ffffff';
               ctx.font = 'bold 10px Cairo, sans-serif';
-              ctx.fillText(String(pendingCount), act.homeX + 26, act.homeY - 10);
+              ctx.fillText(String(pendingCount), act.homeX + 27, act.homeY - 8);
             }
 
-            // فقاعة الحالة أثناء الحركة
-            if (act.statusBubble) {
-              ctx.fillStyle = 'rgba(15,23,42,0.92)';
+            // فقاعة الحالة أثناء الحركة أو عند استلام المديرة
+            const bubbleTxt = act.statusBubble || (act.id === 'chief' && chiefReceiving ? '📥 استلام تقرير' : '');
+            if (bubbleTxt) {
+              ctx.fillStyle = 'rgba(15,23,42,0.94)';
               ctx.strokeStyle = act.color;
-              ctx.lineWidth = 1.2;
-              ctx.beginPath();
-              ctx.roundRect(px - 48, py - 46, 96, 18, 6);
-              ctx.fill();
-              ctx.stroke();
+              ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.roundRect(act.x - 50, act.y - 52, 100, 19, 7); ctx.fill(); ctx.stroke();
               ctx.fillStyle = '#fef3c7';
               ctx.font = 'bold 10px Cairo, sans-serif';
-              ctx.fillText(act.statusBubble, px, py - 33);
+              ctx.fillText(bubbleTxt, act.x, act.y - 39, 94);
             }
           });
 
@@ -3552,7 +3778,6 @@
         }
         requestAnimationFrame(tick);
       }
-
       // Boot: استرجاع لحظي من الذاكرة ثم تحديث من السيرفر
       window.addEventListener('DOMContentLoaded', function () {
         hydrateFromLocalCache();
