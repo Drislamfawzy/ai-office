@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>المكتب الافتراضي الذكي - د. إسلام فوزي | AI Virtual Office v5.0</title>
+  <title>المكتب الافتراضي الذكي - د. إسلام فوزي | AI Virtual Office v5.1</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -764,15 +764,6 @@
       text-overflow: ellipsis;
     }
 
-    .svg-body {
-      transform-origin: center bottom;
-      animation: idleFloat 3.4s ease-in-out infinite;
-    }
-    @keyframes idleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
-    }
-
     /* =====================================================================
        11. LIVING 2.5D CARTOON OFFICE ENGINE (CSS GPU ARCHITECTURE)
        ===================================================================== */
@@ -786,7 +777,6 @@
       transition: border-color 0.4s ease, box-shadow 0.4s ease;
     }
 
-    /* Ambient Time-of-Day & Emergency Lighting Themes */
     .living-office-shell[data-ambience="morning"] {
       background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), #0e172a 65%);
     }
@@ -802,7 +792,6 @@
       background: radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.2), #140c18 70%);
     }
 
-    /* Mobile Quick Room Camera Jump Bar */
     .lo-mobile-nav {
       display: none;
       gap: 6px;
@@ -830,7 +819,6 @@
       color: #ffffff;
     }
 
-    /* Open-Plan Floorplan Viewport */
     .lo-viewport {
       position: relative;
       width: 100%;
@@ -845,18 +833,16 @@
       width: 100%;
       min-width: 1060px;
       padding: 18px 18px 22px;
-      /* 2.5D Warm Parquet & Tile Architectural Pattern */
       background-image:
         radial-gradient(circle at 50% 16%, rgba(129, 140, 248, 0.14) 0%, transparent 45%),
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 56px),
         repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 28px);
     }
 
-    /* Corridors & Central Walkway */
     .lo-corridor-h {
       position: relative;
-      height: 46px;
-      margin: 10px 0;
+      height: 48px;
+      margin: 12px 0;
       border-radius: 14px;
       background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.72));
       border: 1px dashed rgba(148, 163, 184, 0.22);
@@ -866,7 +852,6 @@
       padding: 0 18px;
     }
 
-    /* Office Props (Coffee Corner, Ticker Board, Network Printer, Plants) */
     .lo-prop {
       display: inline-flex;
       align-items: center;
@@ -883,33 +868,32 @@
     }
     .lo-coffee-steam {
       display: inline-block;
-      animation: steamRise 2.4s ease-in-out infinite;
+      animation: steamRise 2.2s ease-in-out infinite;
     }
     @keyframes steamRise {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
-      50% { transform: translateY(-3px) scale(1.15); opacity: 1; }
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.75; }
+      50% { transform: translateY(-4px) scale(1.18); opacity: 1; }
     }
     .lo-plant {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       display: inline-block;
       transform-origin: bottom center;
-      animation: plantSway 4.5s ease-in-out infinite;
+      animation: plantSway 4s ease-in-out infinite;
     }
     @keyframes plantSway {
-      0%, 100% { transform: rotate(-2deg); }
-      50% { transform: rotate(2.5deg); }
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3.5deg); }
     }
     .lo-printer.is-printing {
       border-color: #34d399;
       box-shadow: 0 0 14px rgba(52, 211, 153, 0.5);
-      animation: printerShake 0.25s linear infinite;
+      animation: printerShake 0.22s linear infinite;
     }
     @keyframes printerShake {
       0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(1.5px); }
+      50% { transform: translateX(2px); }
     }
 
-    /* Chief Command Suite & Meeting Rug */
     .lo-chief-zone {
       display: flex;
       justify-content: center;
@@ -927,7 +911,6 @@
       border: 1.5px solid rgba(148, 163, 184, 0.2);
       border-top: 3.5px solid var(--room-color, #818cf8);
       box-shadow: 0 12px 28px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .lo-room.is-chief-suite {
       min-width: 470px;
@@ -971,9 +954,8 @@
       gap: 14px;
     }
 
-    /* Meeting Rug in front of Chief Desk */
     .lo-meeting-rug {
-      width: 156px;
+      width: 160px;
       height: 112px;
       border-radius: 18px;
       background: radial-gradient(circle, rgba(99, 102, 241, 0.22), rgba(30, 41, 59, 0.55));
@@ -985,12 +967,13 @@
       text-align: center;
       padding: 8px;
       position: relative;
+      transition: all 0.25s ease;
     }
     .lo-meeting-rug.has-visitor {
       border-style: solid;
       border-color: #fbbf24;
       background: radial-gradient(circle, rgba(245, 158, 11, 0.24), rgba(30, 41, 59, 0.7));
-      box-shadow: 0 0 22px rgba(245, 158, 11, 0.25);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.3);
     }
     .lo-rug-label {
       font-size: 0.68rem;
@@ -998,7 +981,6 @@
       color: #a5b4fc;
     }
 
-    /* Department Wings Grid */
     .lo-wings-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1015,9 +997,7 @@
       gap: 10px;
     }
 
-    /* =====================================================================
-       2.5D CARTOON DESK WORKSTATION & ARTICULATED CHARACTER RIG
-       ===================================================================== */
+    /* Workstation Card */
     .lo-workstation {
       position: relative;
       width: 142px;
@@ -1043,7 +1023,21 @@
       border-color: rgba(129, 140, 248, 0.45);
     }
 
-    /* Task Stack on Desk Corner */
+    /* Mini Custom Photo Badge in corner if Avatar_URL exists */
+    .lo-photo-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--room-color, #818cf8);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      z-index: 6;
+      background: #0f172a;
+    }
+
     .lo-file-stack {
       position: absolute;
       top: 6px;
@@ -1077,7 +1071,6 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
     }
 
-    /* Speech / Activity Thought Bubble above Character */
     .lo-bubble {
       position: absolute;
       top: -14px;
@@ -1113,7 +1106,6 @@
       transform: translateX(50%) scale(1);
     }
 
-    /* Character Seat Slot */
     .lo-seat-slot {
       position: relative;
       width: 96px;
@@ -1144,63 +1136,50 @@
       display: block;
     }
 
-    /* Custom Avatar_URL Portrait Frame behind Desk */
-    .lo-custom-portrait {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      object-fit: cover;
-      border: 2.5px solid var(--room-color, #818cf8);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
-      background: #1e293b;
-      margin-bottom: 6px;
-      animation: charIdleBob 3.2s ease-in-out infinite;
-    }
-
-    /* Articulated Cartoon SVG Animations */
+    /* Articulated Cartoon SVG Animations (Always Visible & Lively) */
     .rig-torso {
       transform-origin: 60px 85px;
-      animation: charIdleBob 3.2s ease-in-out infinite;
+      animation: charIdleBob 2.4s ease-in-out infinite;
     }
     .rig-head {
       transform-origin: 60px 58px;
-      animation: charHeadLook 6.5s ease-in-out infinite;
+      animation: charHeadLook 4.8s ease-in-out infinite;
     }
     .rig-arm-l {
-      transform-origin: 42px 74px;
-      animation: charTypeLeft 0.55s ease-in-out infinite alternate;
+      transform-origin: 31px 75px;
+      animation: charTypeLeft 0.35s ease-in-out infinite alternate;
     }
     .rig-arm-r {
-      transform-origin: 78px 74px;
-      animation: charTypeRight 0.55s ease-in-out infinite alternate;
+      transform-origin: 89px 75px;
+      animation: charTypeRight 0.35s ease-in-out infinite alternate;
     }
     .rig-laptop-glow {
-      animation: screenFlicker 2.8s ease-in-out infinite;
+      animation: screenFlicker 1.8s ease-in-out infinite;
     }
 
-    .lo-workstation:nth-child(even) .rig-head { animation-delay: 1.7s; }
-    .lo-workstation:nth-child(odd) .rig-arm-l { animation-delay: 0.25s; }
-    .lo-workstation:nth-child(3n) .rig-torso { animation-delay: 0.9s; }
+    .lo-workstation:nth-child(even) .rig-head { animation-delay: 1.4s; }
+    .lo-workstation:nth-child(odd) .rig-arm-l { animation-delay: 0.18s; }
+    .lo-workstation:nth-child(3n) .rig-torso { animation-delay: 0.7s; }
 
     @keyframes charIdleBob {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
+      50% { transform: translateY(-3px); }
     }
     @keyframes charHeadLook {
-      0%, 72%, 100% { transform: rotate(0deg); }
-      78% { transform: rotate(-5deg); }
-      88% { transform: rotate(5deg); }
+      0%, 60%, 100% { transform: rotate(0deg); }
+      72% { transform: rotate(-7deg); }
+      86% { transform: rotate(7deg); }
     }
     @keyframes charTypeLeft {
       0% { transform: rotate(0deg) translateY(0); }
-      100% { transform: rotate(-4deg) translateY(-1.5px); }
+      100% { transform: rotate(-9deg) translateY(-2.5px); }
     }
     @keyframes charTypeRight {
-      0% { transform: rotate(0deg) translateY(-1.5px); }
-      100% { transform: rotate(4deg) translateY(0); }
+      0% { transform: rotate(0deg) translateY(-2.5px); }
+      100% { transform: rotate(9deg) translateY(0); }
     }
     @keyframes screenFlicker {
-      0%, 100% { opacity: 0.85; }
+      0%, 100% { opacity: 0.65; }
       50% { opacity: 1; }
     }
 
@@ -1229,9 +1208,7 @@
       text-overflow: ellipsis;
     }
 
-    /* =====================================================================
-       WALKING CHARACTER SPRITE LAYER (60FPS GPU TRANSLATE3D)
-       ===================================================================== */
+    /* Walking Character Sprite Layer */
     .lo-walkers-layer {
       position: absolute;
       inset: 0;
@@ -1243,31 +1220,47 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 78px;
-      height: 92px;
+      width: 82px;
+      height: 96px;
       display: flex;
       flex-direction: column;
       align-items: center;
       will-change: transform;
-      transition: transform 1.15s cubic-bezier(0.34, 1.08, 0.64, 1);
+      transition: transform 1.2s cubic-bezier(0.34, 1.08, 0.64, 1);
     }
     .lo-walker-body {
       position: relative;
-      width: 68px;
-      height: 74px;
+      width: 72px;
+      height: 78px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .lo-walker.is-walking .lo-walker-body {
-      animation: walkerBounce 0.32s ease-in-out infinite alternate;
+      animation: walkerBounce 0.28s ease-in-out infinite alternate;
     }
     @keyframes walkerBounce {
-      0% { transform: translateY(0) rotate(-3deg); }
-      100% { transform: translateY(-5px) rotate(3deg); }
+      0% { transform: translateY(0) rotate(-4deg); }
+      100% { transform: translateY(-6px) rotate(4deg); }
+    }
+    .walk-leg-l {
+      transform-origin: 49px 96px;
+      animation: legSwingL 0.28s ease-in-out infinite alternate;
+    }
+    .walk-leg-r {
+      transform-origin: 70px 96px;
+      animation: legSwingR 0.28s ease-in-out infinite alternate;
+    }
+    @keyframes legSwingL {
+      0% { transform: rotate(-18deg); }
+      100% { transform: rotate(18deg); }
+    }
+    @keyframes legSwingR {
+      0% { transform: rotate(18deg); }
+      100% { transform: rotate(-18deg); }
     }
     .lo-walker-shadow {
-      width: 42px;
+      width: 44px;
       height: 10px;
       border-radius: 50%;
       background: rgba(0, 0, 0, 0.55);
@@ -1275,11 +1268,11 @@
     }
     .lo-walker-prop {
       position: absolute;
-      bottom: 14px;
+      bottom: 16px;
       right: -6px;
-      font-size: 1rem;
-      filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.8));
-      animation: propBob 0.4s ease-in-out infinite alternate;
+      font-size: 1.05rem;
+      filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.85));
+      animation: propBob 0.38s ease-in-out infinite alternate;
     }
     @keyframes propBob {
       0% { transform: translateY(0); }
@@ -1297,7 +1290,6 @@
       white-space: nowrap;
     }
 
-    /* Mobile Responsive Smart Camera Adjustments */
     @media (max-width: 768px) {
       .lo-mobile-nav {
         display: flex;
@@ -1629,7 +1621,7 @@
       .send-btn { height: 42px; padding: 0 0.75rem; font-size: 0.8rem; }
     }
 
-    /* الخصوصية وتصغير عداد الدكتوراه (كمبيوتر وموبايل) */
+    /* الخصوصية وتصغير عداد الدكتوراه */
     .vo-privacy-hide {
       display: none !important;
     }
@@ -1943,6 +1935,10 @@
             <span>⚡</span>
             <span>الإيجاز اليومي</span>
           </button>
+          <button type="button" class="btn" data-action="demo-cartoon-show">
+            <span>🎬</span>
+            <span>عرض حي للمكتب</span>
+          </button>
           <button type="button" class="btn" data-action="open-sim-modal">
             <span>🧮</span>
             <span>محاكي القرار</span>
@@ -2196,7 +2192,7 @@
   <div id="settingsModal" class="modal-backdrop" data-backdrop="settingsModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 class="modal-title">⚙️ إعدادات الربط والصوت (v5.0)</h2>
+        <h2 class="modal-title">⚙️ إعدادات الربط والصوت (v5.1)</h2>
         <button type="button" class="modal-close" data-action="close-modal" data-modal="settingsModal">✕</button>
       </div>
       <div class="modal-body">
@@ -3134,17 +3130,15 @@
       }
 
       // =========================================================================
-      // 5. ARTICULATED CARTOON SVG CHARACTER RENDERER (DESK + WALKING MODES)
+      // 5. ARTICULATED CARTOON SVG CHARACTER RENDERER (ALWAYS ANIMATED RIG)
       // =========================================================================
       function buildDeskSVG(agent, suffix, large = false, mode = 'desk') {
         const avatarUrl = String(agent.Avatar_URL || '').trim();
-        if (avatarUrl && (/^https?:\/\//i.test(avatarUrl) || /^data:image\//i.test(avatarUrl))) {
-          if (mode === 'walk') {
-            return `<img src="${esc(avatarUrl)}" alt="${esc(agent.Name)}" style="width:54px; height:54px; object-fit:cover; border-radius:50%; border:2.5px solid #fbbf24; box-shadow:0 4px 12px rgba(0,0,0,0.6); background:#0f172a;" />`;
-          }
-          const w = large ? '116px' : '74px';
-          const h = large ? '106px' : '68px';
-          return `<img class="lo-custom-portrait" src="${esc(avatarUrl)}" alt="${esc(agent.Name)}" style="width:${w}; height:${h}; object-fit:cover; border-radius:16px; border:2px solid rgba(129,140,248,0.6); display:block; margin:0 auto; background:#0f172a;" />`;
+        // عرض الصورة الحقيقية فقط في بطاقة مديرة المكتب الرئيسية بالأعلى إذا كانت موجودة
+        if (suffix === 'desk' && agent.Agent_ID === 'chief' && avatarUrl && (/^https?:\/\//i.test(avatarUrl) || /^data:image\//i.test(avatarUrl))) {
+          const w = large ? '116px' : '86px';
+          const h = large ? '106px' : '78px';
+          return `<img src="${esc(avatarUrl)}" alt="${esc(agent.Name)}" style="width:${w}; height:${h}; object-fit:cover; border-radius:16px; border:2px solid rgba(129,140,248,0.6); display:block; margin:0 auto; background:#0f172a;" />`;
         }
 
         const gender = agent.Gender === 'female' ? 'female' : 'male';
@@ -3215,15 +3209,17 @@
         const rx = gender === 'female' ? 14 : 16;
         const ry = gender === 'female' ? 16.5 : 18;
 
-        // وضع المشي (Full-Body Walking Sprite بدون مكتب)
+        // وضع المشي (Full-Body Walking Sprite بأرجل متحركة)
         if (mode === 'walk') {
           return `
-            <svg viewBox="0 0 120 126" style="width:68px; height:74px; display:block; overflow:visible;">
+            <svg viewBox="0 0 120 126" style="width:72px; height:78px; display:block; overflow:visible;">
               <g>
-                <rect x="44" y="96" width="11" height="22" rx="5" fill="#1e293b"/>
-                <rect x="65" y="96" width="11" height="22" rx="5" fill="#0f172a"/>
+                <rect class="walk-leg-l" x="44" y="96" width="11" height="24" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="1.2"/>
+                <rect class="walk-leg-r" x="65" y="96" width="11" height="24" rx="5" fill="#0f172a" stroke="#000" stroke-width="1.2"/>
                 <path d="M30 98 C31 76 42 69 60 69 C78 69 89 76 90 98 Z" fill="${pal.outfit}" stroke="#0f172a" stroke-width="1.5"/>
                 ${chest}
+                <rect x="26" y="75" width="11" height="20" rx="5.5" fill="${pal.outfit}" stroke="#0f172a" stroke-width="1.2"/>
+                <rect x="83" y="75" width="11" height="20" rx="5.5" fill="${pal.outfit}" stroke="#0f172a" stroke-width="1.2"/>
                 <rect x="54" y="61" width="12" height="12" rx="4" fill="${neck}"/>
                 ${gender === 'female' ? hairOrHat : ''}
                 <ellipse cx="60" cy="48" rx="${rx}" ry="${ry}" fill="${skin}" stroke="#a16244" stroke-width="1"/>
@@ -3237,8 +3233,8 @@
           `;
         }
 
-        const w = large ? '116px' : '90px';
-        const h = large ? '106px' : '82px';
+        const w = large ? '116px' : '92px';
+        const h = large ? '106px' : '84px';
 
         return `
           <svg viewBox="0 0 120 112" style="width:${w}; height:${h}; display:block; margin:0 auto; overflow:visible;">
@@ -3249,17 +3245,13 @@
                 <stop offset="100%" stop-color="#52321a"/>
               </linearGradient>
             </defs>
-            <!-- Chair Backrest -->
             <rect x="31" y="42" width="58" height="52" rx="13" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-            <!-- Articulated Torso & Arms -->
             <g class="rig-torso svg-body">
               <path d="M26 100 C28 77 41 69 60 69 C79 69 92 77 94 100 Z" fill="${pal.outfit}" stroke="#0f172a" stroke-width="1.4"/>
               ${chest}
-              <!-- Left & Right Typing Arms -->
-              <rect class="rig-arm-l" x="26" y="76" width="12" height="19" rx="6" fill="${pal.outfit}" stroke="#0f172a" stroke-width="1.2"/>
-              <rect class="rig-arm-r" x="82" y="76" width="12" height="19" rx="6" fill="${pal.outfit}" stroke="#0f172a" stroke-width="1.2"/>
+              <rect class="rig-arm-l" x="25" y="75" width="12" height="20" rx="6" fill="${pal.outfit}" stroke="#0f172a" stroke-width="1.2"/>
+              <rect class="rig-arm-r" x="83" y="75" width="12" height="20" rx="6" fill="${pal.outfit}" stroke="#0f172a" stroke-width="1.2"/>
               <rect x="54" y="61" width="12" height="12" rx="4" fill="${neck}"/>
-              <!-- Articulated Head -->
               <g class="rig-head">
                 ${gender === 'female' ? hairOrHat : ''}
                 <ellipse cx="60" cy="48" rx="${rx}" ry="${ry}" fill="${skin}" stroke="#a16244" stroke-width="1"/>
@@ -3272,12 +3264,10 @@
                 ${extraFace}
               </g>
             </g>
-            <!-- 2.5D Wooden Desk -->
             <rect x="6" y="96" width="108" height="10" rx="3.5" fill="url(#desk_${uid})" stroke="#2d1a0d" stroke-width="1.5"/>
             <rect x="12" y="106" width="96" height="6" rx="2" fill="#0f172a" opacity="0.88"/>
-            <!-- Glowing Laptop -->
             <path d="M39 97 L43 75 Q44 72 48 72 L72 72 Q76 72 77 75 L81 97 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.4"/>
-            <circle class="rig-laptop-glow" cx="60" cy="84.5" r="3" fill="${pal.screen}"/>
+            <circle class="rig-laptop-glow" cx="60" cy="84.5" r="3.2" fill="${pal.screen}"/>
           </svg>
         `;
       }
@@ -3413,7 +3403,6 @@
         sendLabel.textContent = 'جاري المعالجة...';
         replyEl.textContent = 'جاري مراجعة البيانات الحية والرد عليك...';
 
-        // تحريك الموظف المختص فوراً نحو مديرة المكتب أثناء المعالجة
         if (window.triggerLiveOfficeWorkflow) {
           window.triggerLiveOfficeWorkflow(null, text);
         }
@@ -4018,6 +4007,11 @@
             closeModal('settingsModal');
             showToast('تم التبديل لوضع المعاينة', 'amber');
             break;
+          case 'demo-cartoon-show':
+            if (window.LivingOfficeEngine) {
+              window.LivingOfficeEngine.runDemoShow();
+            }
+            break;
           case 'test-voice':
             testVoiceNow();
             break;
@@ -4243,6 +4237,10 @@
         const pending = state.tasks.filter(t => t.Status !== 'Done' && (isChief || t.Agent === agentId));
         const count = pending.length;
         const hasUrgent = pending.some(t => t.Priority === 'عاجل');
+        const customUrl = String(ag.Avatar_URL || '').trim();
+        const photoBadgeHtml = (/^https?:\/\//i.test(customUrl) || /^data:image\//i.test(customUrl))
+          ? `<img class="lo-photo-badge" src="${esc(customUrl)}" alt="" onerror="this.style.display='none';" />`
+          : '';
 
         let stackHtml = '';
         if (count > 0) {
@@ -4266,6 +4264,7 @@
                data-agent="${esc(agentId)}"
                style="--room-color:${color};">
             <div class="lo-bubble" id="bubble-${esc(agentId)}"></div>
+            ${photoBadgeHtml}
             ${stackHtml}
             <div class="lo-seat-slot" id="seat-${esc(agentId)}">
               <span class="lo-away-tag">في جولة بالمكتب</span>
@@ -4280,7 +4279,6 @@
       function renderLivingOffice() {
         const mount = document.getElementById('livingOfficeMount');
         if (!mount) return;
-        // تجنب إعادة البناء أثناء حركة شخصية نشطة حتى لا ينقطع المسار
         if (activeWalkersCount > 0 && mount.querySelector('#livingOfficeShell')) return;
 
         const ambience = getAmbientPeriod();
@@ -4376,7 +4374,6 @@
         setTimeout(() => st.classList.remove('has-bubble'), durationMs);
       }
 
-      // تحريك الشخصية مشياً من مكتبها إلى الهدف (مديرة المكتب / ركن القهوة / زميل) ثم العودة
       function dispatchCharacterWalk(agentId, targetSelector, bubbleText, propIcon = '📄', stayMs = 1500) {
         const floor = document.getElementById('loFloorplan');
         const layer = document.getElementById('loWalkersLayer');
@@ -4389,9 +4386,9 @@
         const sRect = startEl.getBoundingClientRect();
         const eRect = endEl.getBoundingClientRect();
 
-        const startX = (sRect.left - fRect.left) + (sRect.width / 2) - 39;
+        const startX = (sRect.left - fRect.left) + (sRect.width / 2) - 41;
         const startY = (sRect.top - fRect.top) + 10;
-        const endX = (eRect.left - fRect.left) + (eRect.width / 2) - 39;
+        const endX = (eRect.left - fRect.left) + (eRect.width / 2) - 41;
         const endY = (eRect.top - fRect.top) + 8;
 
         activeWalkersCount++;
@@ -4417,7 +4414,6 @@
           lbl.style.color = '#fcd34d';
         }
 
-        // تحريك الكاميرا على الموبايل لتتبع الحدث بسلاسة
         if (window.innerWidth <= 768 && targetSelector === '#loMeetingRug') {
           focusRoomOnMobile('chief_room');
         }
@@ -4426,7 +4422,6 @@
           walker.style.transform = `translate3d(${endX}px, ${endY}px, 0)`;
         });
 
-        // الوصول للوجهة
         setTimeout(() => {
           walker.classList.remove('is-walking');
           if (targetSelector === '#loMeetingRug') {
@@ -4436,9 +4431,8 @@
             if (rugLbl) rugLbl.textContent = `📥 تسليم: ${ag.Name}`;
             showDeskBubble('chief', 'تم الاستلام 👍', 1800);
           }
-        }, 1180);
+        }, 1220);
 
-        // رحلة العودة للمكتب
         setTimeout(() => {
           if (targetSelector === '#loMeetingRug') {
             const rug = document.getElementById('loMeetingRug');
@@ -4450,9 +4444,8 @@
           if (bEl) bEl.textContent = '✅ تم';
           walker.classList.add('is-walking');
           walker.style.transform = `translate3d(${startX}px, ${startY}px, 0)`;
-        }, 1180 + stayMs);
+        }, 1220 + stayMs);
 
-        // الجلوس مجدداً
         setTimeout(() => {
           walker.remove();
           startEl.classList.remove('is-away');
@@ -4461,7 +4454,7 @@
             lbl.textContent = '🟢 جميع الموظفين يعملون على مكاتبهم';
             lbl.style.color = '#6ee7b7';
           }
-        }, 2380 + stayMs);
+        }, 2450 + stayMs);
       }
 
       window.triggerLiveOfficeWorkflow = function (trace, promptText) {
@@ -4484,8 +4477,14 @@
         else dispatchCharacterWalk('data_analyst', '#loMeetingRug', '📊 تحليل البيانات', '📄', 1500);
       };
 
-      // حلقة الحياة الذاتية للمكتب (Autonomous Office Life Loop)
       function startAutonomousOfficeLife() {
+        // أول جولة ترحيبية سريعة بعد 3 ثوانٍ من فتح المكتب
+        setTimeout(() => {
+          if (liveViewActive && activeWalkersCount === 0) {
+            dispatchCharacterWalk('prod_mgr', '#loMeetingRug', '📋 جاهزية المصنع', '📋', 1200);
+          }
+        }, 3000);
+
         setInterval(() => {
           if (!liveViewActive || activeWalkersCount > 0 || document.hidden) return;
           const pool = ['inv_ctrl', 'qa_eng', 'oman_sales', 'cheque_acc', 'cost_aud', 'market_watch', 'exec_sec', 'erp_dev', 'data_analyst'];
@@ -4494,13 +4493,13 @@
 
           if (pick === 'market_watch' && roll < 0.5) {
             dispatchCharacterWalk('market_watch', '#loMarketProp', '📈 تحديث الأسعار', '📊', 1300);
-          } else if (roll < 0.45) {
+          } else if (roll < 0.55) {
             dispatchCharacterWalk(pick, '#loCoffeeProp', '☕ استراحة قهوة سريعة', '☕', 1200);
           } else {
             const notes = ['مراجعة الأرقام...', 'تحديث السجل...', 'فحص المؤشرات...', 'مطابقة البيانات...'];
             showDeskBubble(pick, notes[Math.floor(Math.random() * notes.length)], 2400);
           }
-        }, 18000);
+        }, 12000);
       }
 
       window.toggleOfficeViewMode = function () {
@@ -4517,6 +4516,12 @@
         render: renderLivingOffice,
         focusRoom: focusRoomOnMobile,
         walk: dispatchCharacterWalk,
+        runDemoShow: function () {
+          if (!liveViewActive) window.toggleOfficeViewMode();
+          dispatchCharacterWalk('prod_mgr', '#loMeetingRug', '🏭 تقرير الإنتاج', '📋', 1500);
+          setTimeout(() => dispatchCharacterWalk('market_watch', '#loMarketProp', '📈 متابعة برنت والعملات', '📊', 1500), 600);
+          setTimeout(() => dispatchCharacterWalk('oman_partner', '#loCoffeeProp', '☕ استراحة سريعة', '☕', 1500), 1200);
+        },
         pulsePrinter: function () {
           const p = document.getElementById('loPrinterProp');
           if (!p) return;
