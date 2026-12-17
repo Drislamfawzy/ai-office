@@ -1753,9 +1753,118 @@
       75% { transform: rotate(1.5deg) scale(1.02); }
     }
 
-    @keyframes chiefAlertPulse {
+   @keyframes chiefAlertPulse {
       0%, 100% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
       50% { box-shadow: 0 0 26px rgba(239, 68, 68, 0.85); }
+    }
+
+    /* لوحة أسعار البنوك اللحظية (دائمة الظهور) */
+    .bank-led-board {
+      margin: 0 0 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #060b16 0%, #0b1325 100%);
+      border: 2px solid #1e3a5f;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(16, 185, 129, 0.08);
+      overflow: hidden;
+    }
+    .bank-led-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .bank-led-title {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      letter-spacing: 0.02em;
+    }
+    .bank-led-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      padding: 10px 12px;
+    }
+    .bank-led-cell {
+      background: rgba(9, 14, 26, 0.92);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+      border-radius: 12px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .bank-led-cell.is-gold { border-color: rgba(251, 191, 36, 0.45); }
+    .bank-led-label { font-size: 0.68rem; font-weight: 800; color: #94a3b8; }
+    .bank-led-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #34d399;
+      text-shadow: 0 0 8px rgba(52, 211, 153, 0.35);
+      direction: ltr;
+      text-align: right;
+    }
+    .bank-led-cell.is-gold .bank-led-val {
+      color: #fbbf24;
+      text-shadow: 0 0 8px rgba(251, 191, 36, 0.35);
+    }
+    .bank-led-unit { font-size: 0.64rem; color: #64748b; font-weight: 700; }
+    .bank-ticker-wrap {
+      background: #04070f;
+      border-top: 1px solid rgba(51, 65, 85, 0.65);
+      padding: 5px 12px;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .bank-ticker-text {
+      display: inline-block;
+      padding-right: 100%;
+      animation: ledTicker 34s linear infinite;
+    }
+    @keyframes ledTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* الساعة الرملية للدكتوراه وشارة إقامة عُمان */
+    .hourglass-anim {
+      display: inline-block;
+      animation: hgFlip 3.2s ease-in-out infinite;
+    }
+    @keyframes hgFlip {
+      0%, 75% { transform: rotate(0deg); }
+      90%, 100% { transform: rotate(180deg); }
+    }
+
+    /* العناصر التفاعلية في الممر والتنبيهات البصرية على المكاتب */
+    .lo-prop.is-clickable {
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lo-prop.is-clickable:hover {
+      transform: translateY(-2px);
+      border-color: #fbbf24;
+      box-shadow: 0 6px 16px rgba(251, 191, 36, 0.25);
+    }
+    .lo-workstation.is-alert-desk {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
+      animation: deskAlertGlow 1.6s ease-in-out infinite;
+    }
+    @keyframes deskAlertGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 24px rgba(239, 68, 68, 0.8); }
     }
   </style>
   <link rel="manifest" href="./manifest.json">
@@ -1951,6 +2060,9 @@
             <span id="refreshIcon">🔄</span>
             <span>تحديث</span>
           </button>
+          <button type="button" class="btn" id="sfxToggleBtn" data-action="toggle-sfx" title="مؤثرات المكتب الصوتية">
+            <span id="sfxIcon">🔇</span>
+          </button>
           <button type="button" class="btn" data-action="open-settings">
             <span>⚙️</span>
             <span>الإعدادات</span>
@@ -1958,7 +2070,7 @@
         </div>
       </div>
 
-      <!-- 5 Live KPI Cards Bar -->
+      <!-- 5 Live KPI Cards Bar (بدون سيولة الخزانة للخصوصية + إقامة عُمان + الساعة الرملية للدكتوراه) -->
       <div class="kpi-grid">
         <button type="button" class="kpi-card kpi-factory" data-action="open-system-modal" data-system="factory">
           <div class="kpi-info">
@@ -1987,25 +2099,28 @@
           <div class="kpi-icon">🇴🇲</div>
         </button>
 
-        <button type="button" class="kpi-card kpi-treasury" data-action="open-system-modal" data-system="treasury">
+        <button type="button" class="kpi-card kpi-oman" data-action="open-system-modal" data-system="residency">
           <div class="kpi-info">
-            <p class="kpi-label">سيولة الخزانة</p>
-            <p class="kpi-val" id="kpi-treasury">-- ج.م</p>
-            <p class="kpi-sub" id="kpi-treasury-sub">مؤشر الصحة --/100</p>
+            <p class="kpi-label">إقامة عُمان (177 يوم)</p>
+            <p class="kpi-val" id="kpi-residency">-- يوم</p>
+            <p class="kpi-sub" id="kpi-residency-sub">آخر خروج: 6 نوفمبر 2026</p>
           </div>
-          <div class="kpi-icon">💰</div>
+          <div class="kpi-icon">✈️</div>
         </button>
 
         <button type="button" class="kpi-card kpi-phd" data-action="open-system-modal" data-system="phd">
           <div class="kpi-info">
             <p class="kpi-label">إنجاز الدكتوراه</p>
-            <p class="kpi-val" id="kpi-phd">-- يوم</p>
+            <p class="kpi-val" style="display:flex; align-items:center; gap:6px;">
+              <span class="hourglass-anim">⏳</span>
+              <span id="kpi-phd">-- يوم</span>
+            </p>
             <p class="kpi-sub">الهدف 5 يناير 2027</p>
           </div>
           <div class="kpi-icon">🎓</div>
         </button>
       </div>
-    </div>
+        </div>
   </header>
 
   <!-- Main Open-Plan Executive Office Floor -->
@@ -2093,8 +2208,7 @@
                   <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="كم رصيد الكهرباء في مصنع 1 ومصنع 2؟">⚡ رصيد الكهرباء</button>
                   <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="ما هو بيان النقلات والتحميل وكراتين الغطاء القادمة؟">🚚 بيان النقلات</button>
                   <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="كم إجمالي مرتبات الشهر الحالي والشهر السابق وكم رصيد عهدة المصنع؟">💵 المرتبات والعهدة</button>
-                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="ما موقف السيولة وحد الأمان في الخزانة؟">💰 سيولة الخزانة</button>
-                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="ما موقف مستحقات عُمان وميزان الشركاء؟">🇴🇲 مستحقات عُمان</button>
+<button type="button" class="chip-btn" data-action="quick-chip" data-prompt="ما هو رصيد مخزون المصنع الحالي من البريفورم والعبوات وما هي النواقص؟">📦 رصيد مخزون المصنع</button>                  <button type="button" class="chip-btn" data-action="quick-chip" data-prompt="ما موقف مستحقات عُمان وميزان الشركاء؟">🇴🇲 مستحقات عُمان</button>
                 </div>
                 <span id="micHint" style="font-size:0.72rem; color:#94a3b8; font-weight:700;">اضغط الميكروفون للتحدث</span>
               </div>
@@ -2345,6 +2459,27 @@
       </div>
     </div>
   </div>
+  <!-- MODAL 6: INTERACTIVE COFFEE CORNER -->
+  <div id="coffeeModal" class="modal-backdrop" data-backdrop="coffeeModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">☕ ركن القهوة التنفيذي — استراحة وإلهام</h2>
+        <button type="button" class="modal-close" data-action="close-modal" data-modal="coffeeModal">✕</button>
+      </div>
+      <div id="coffeeModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: INSTANT EXECUTIVE REPORT PRINTER -->
+  <div id="printerModal" class="modal-backdrop" data-backdrop="printerModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">🖨️ طابعة التقارير التنفيذية الفورية</h2>
+        <button type="button" class="modal-close" data-action="close-modal" data-modal="printerModal">✕</button>
+      </div>
+      <div id="printerModalBody" class="modal-body"></div>
+    </div>
+  </div>
 
   <!-- Non-blocking Toast Message -->
   <div id="toastBox" class="toast-box">
@@ -2509,8 +2644,14 @@
         },
         lastReply: 'أهلاً بك يا دكتور إسلام. المكتب الافتراضي جاهز بالبيانات الحية؛ اضغط «الإيجاز اليومي» أو اسألني مباشرة.',
         lastSpokenReply: 'المكتب الافتراضي جاهز يا دكتور.',
-        lastSessionId: null,
+       lastSessionId: null,
         lastProposedDecision: '',
+        chatHistory: [],
+        market: { rates: {}, news: [], updatedAt: '--' },
+        omanResidency: { lastExitDate: '2026-11-06', daysOutside: 0, daysLeftToSafe: 136, safeDeadline: '2027-05-02', maxDeadline: '2027-05-05', status: 'safe' },
+        deltas: { oee: null, omanDue: null, totalLiquidity: null },
+        fetchedAt: '--',
+        sfxEnabled: false,
         activeAgentId: null,
         activeAgentTab: 'tasks',
         draftAgent: null
@@ -3002,6 +3143,10 @@
 
       function syncServerData(data) {
         if (!data) return;
+        if (data.market) state.market = data.market;
+        if (data.omanResidency) state.omanResidency = data.omanResidency;
+        if (data.deltas) state.deltas = data.deltas;
+        if (data.fetchedAt) state.fetchedAt = data.fetchedAt;
         const live = data.liveData || data.liveDetails;
         if (live) {
           state.liveDetails = { ...state.liveDetails, ...live };
@@ -3327,21 +3472,31 @@
         el.className = 'status-dot ' + (isOnline ? 'online' : (state.connected ? 'offline' : ''));
       }
 
+     function fmtDelta(val) {
+        if (val === null || val === undefined || isNaN(Number(val))) return '';
+        const n = Number(val);
+        if (n === 0) return '';
+        return n > 0 ? ` ▲${n}%` : ` ▼${Math.abs(n)}%`;
+      }
+
       function renderKPIs() {
         const k = state.kpis;
+        const d = state.deltas || {};
         document.getElementById('kpi-preform').textContent = fmtAr(k.preform29);
-        document.getElementById('kpi-preform-sub').textContent = `OEE ${fmtAr(k.oee)}% • ${fmtAr(k.compressorHours)} ساعة`;
+        document.getElementById('kpi-preform-sub').textContent = `OEE ${fmtAr(k.oee)}%${fmtDelta(d.oee)} • ${fmtAr(k.compressorHours)} ساعة`;
 
         document.getElementById('kpi-bottles').textContent = fmtAr(k.bottles1L);
         document.getElementById('kpi-bottles-sub').textContent = `كهرباء: ${fmtAr(k.elecPlant1)} | ${fmtAr(k.elecPlant2)}`;
 
         const omanVal = fmtAr(k.omanDue);
         document.getElementById('kpi-oman').textContent = omanVal === '--' ? '-- ر.ع' : `${omanVal} ر.ع`;
-        document.getElementById('kpi-oman-sub').textContent = `${fmtAr(k.omanOpenInvoices || 0)} فواتير مفتوحة`;
+        document.getElementById('kpi-oman-sub').textContent = `${fmtAr(k.omanOpenInvoices || 0)} فواتير مفتوحة${fmtDelta(d.omanDue)}`;
 
-        const trVal = fmtAr(k.totalLiquidity);
-        document.getElementById('kpi-treasury').textContent = trVal === '--' ? '-- ج.م' : `${trVal} ج.م`;
-        document.getElementById('kpi-treasury-sub').textContent = `مؤشر الصحة ${fmtAr(k.treasuryHealth)}/100`;
+        const res = state.omanResidency || {};
+        const resEl = document.getElementById('kpi-residency');
+        const resSub = document.getElementById('kpi-residency-sub');
+        if (resEl) resEl.textContent = `${fmtAr(res.daysLeftToSafe)} يوم`;
+        if (resSub) resSub.textContent = `الهدف الآمن: ${res.safeDeadline || '2027-05-02'}`;
 
         document.getElementById('kpi-phd').textContent = `${fmtAr(k.phdDaysLeft)} يوم`;
       }
@@ -3408,7 +3563,13 @@
         }
 
         try {
-          const result = await callBackend({ action: 'processInput', text });
+          const result = await callBackend({ action: 'processInput', text, history: state.chatHistory.slice(-5) });
+          state.chatHistory.push({ role: 'user', text });
+          state.chatHistory.push({ role: 'chief', text: result.chief_reply || '' });
+          if (state.chatHistory.length > 10) state.chatHistory = state.chatHistory.slice(-10);
+          if (Array.isArray(result.huddle) && result.huddle.length >= 2 && window.LivingOfficeEngine) {
+            window.LivingOfficeEngine.runHuddle(result.huddle);
+          }
           state.connected = true;
           syncServerData(result);
 
@@ -3894,11 +4055,22 @@
               ${banks.length ? banks.map(b => `<div class="metric-row"><span>${esc(b.bank)}</span><strong>${fmtAr(b.balance)} ج.م</strong></div>`).join('') : '<p style="margin:0; font-size:0.8rem; color:#94a3b8;">لا توجد بيانات بنوك</p>'}
             </div>
           `;
+        } else if (sysKey === 'residency') {
+          const r = state.omanResidency || {};
+          titleEl.textContent = '✈️ متابعة الإقامة العُمانية (قاعدة الـ 177 يوماً)';
+          bodyEl.innerHTML = `
+            <div class="metric-row"><span>تاريخ آخر خروج من عُمان</span><strong>${esc(r.lastExitDate || '2026-11-06')}</strong></div>
+            <div class="metric-row"><span>الأيام المنقضية خارج عُمان</span><strong>${fmtAr(r.daysOutside)} يوم</strong></div>
+            <div class="metric-row"><span>المتبقي على الهدف الآمن (177 يوماً)</span><strong style="color:${r.status === 'danger' ? '#fca5a5' : '#6ee7b7'}">${fmtAr(r.daysLeftToSafe)} يوم (${esc(r.safeDeadline)})</strong></div>
+            <div class="metric-row"><span>الحد الأقصى القانوني (180 يوماً)</span><strong style="color:#fcd34d">${esc(r.maxDeadline)}</strong></div>
+            <p style="margin:0; font-size:0.78rem; color:#94a3b8;">💡 يمكنك تحديث التاريخ بأمر صوتي: «خرجت من عُمان بتاريخ YYYY-MM-DD».</p>
+          `;
         } else {
           titleEl.textContent = '🎓 متابعة رسالة الدكتوراه';
           bodyEl.innerHTML = `
-            <div class="metric-row"><span>المتبقي على الموعد المستهدف</span><strong>${fmtAr(state.kpis.phdDaysLeft)} يوم</strong></div>
+            <div class="metric-row"><span>المتبقي على الموعد المستهدف</span><strong>⏳ ${fmtAr(state.kpis.phdDaysLeft)} يوم</strong></div>
             <div class="metric-row"><span>التاريخ المستهدف</span><strong>2027-01-05</strong></div>
+            <div class="metric-row"><span>آخر تحديث للبيانات</span><strong>${esc(state.fetchedAt || '--')}</strong></div>
             <p style="margin:0; font-size:0.82rem; color:#cbd5e1;">جامعة مدينة السادات — إدارة الأزمات والمرونة الاستراتيجية في مصانع البلاستيك بمجمع مرغم بالإسكندرية (240 مصنعاً، يعمل منها 180 في نفس المجال).</p>
           `;
         }
@@ -4093,6 +4265,25 @@
             if (window.LivingOfficeEngine) {
               window.LivingOfficeEngine.focusRoom(trigger.getAttribute('data-room'));
             }
+            break;
+            case 'open-coffee':
+            openCoffeeCornerModal();
+            break;
+          case 'open-printer':
+            openExecutivePrinterModal();
+            break;
+          case 'toggle-sfx':
+            state.sfxEnabled = !state.sfxEnabled;
+            const ic = document.getElementById('sfxIcon');
+            if (ic) ic.textContent = state.sfxEnabled ? '🔊' : '🔇';
+            if (state.sfxEnabled) playOfficeSfx('chime');
+            showToast(state.sfxEnabled ? 'تم تفعيل مؤثرات المكتب الخفيفة' : 'تم كتم مؤثرات المكتب', 'emerald');
+            break;
+          case 'copy-exec-report':
+            copyText(buildExecutiveDailyReportText());
+            break;
+          case 'print-exec-report':
+            window.print();
             break;
           case 'run-single-agent':
             (async function () {
@@ -4325,24 +4516,23 @@
                   </div>
                 </div>
 
-                <!-- 2. Central Office Corridor with Live Cartoon Props -->
+                <!-- 2. شاشة المتابعة اللحظية الدائمة (بستايل لوحة أسعار البنوك) -->
+                ${buildBankLedBoardHtml()}
+
+                <!-- 3. Central Office Corridor with Interactive Props -->
                 <div class="lo-corridor-h">
-                  <div class="lo-prop" id="loCoffeeProp">
+                  <div class="lo-prop is-clickable" id="loCoffeeProp" data-action="open-coffee" title="اضغط لفتح ركن القهوة التنفيذي">
                     <span class="lo-coffee-steam">☕</span>
-                    <span>ركن القهوة التنفيذي</span>
+                    <span>ركن القهوة التنفيذي (اضغط للاستراحة)</span>
                   </div>
-                  <div class="lo-prop" id="loMarketProp">
-                    <span>📈</span>
-                    <span>شاشة المتابعة اللحظية</span>
-                  </div>
-                  <div class="lo-prop lo-printer" id="loPrinterProp">
+                  <div class="lo-prop lo-printer is-clickable" id="loPrinterProp" data-action="open-printer" title="اضغط لطباعة أو نسخ التقرير التنفيذي اليومي">
                     <span>🖨️</span>
-                    <span>طابعة المهام</span>
+                    <span>طابعة التقارير الفورية</span>
                   </div>
                   <span class="lo-plant" title="نبات مكتب">🪴</span>
                 </div>
 
-                <!-- 3. Five Specialized Department Wings -->
+                <!-- 4. Five Specialized Department Wings -->
                 <div class="lo-wings-grid">
                   ${wingsHtml}
                 </div>
@@ -4350,8 +4540,151 @@
             </div>
           </div>
         `;
+        applyAmbientDeskAlerts();
       }
 
+      function buildBankLedBoardHtml() {
+        const rates = (state.market && state.market.rates) || {};
+        const findVal = (keys, fallback = '--') => {
+          for (const k of keys) {
+            if (rates[k] && rates[k].value !== undefined && rates[k].value !== '') return rates[k].value;
+          }
+          const found = Object.values(rates).find(r => keys.some(k => String(r.label || '').includes(k)));
+          return found ? found.value : fallback;
+        };
+
+        const items = [
+          { label: 'الدولار الأمريكي (USD)', val: findVal(['USD', 'USD_EGP', 'دولار']), unit: 'ج.م' },
+          { label: 'الريال العُماني (OMR)', val: findVal(['OMR', 'OMR_EGP', 'عماني', 'عُماني']), unit: 'ج.م' },
+          { label: 'الريال السعودي (SAR)', val: findVal(['SAR', 'SAR_EGP', 'سعودي']), unit: 'ج.م' },
+          { label: 'نفط برنت (BRENT)', val: findVal(['BRENT', 'برنت']), unit: 'دولار' },
+          { label: 'مؤشر الشريعة 33', val: findVal(['EGX33', 'شريعة']), unit: 'نقطة' },
+          { label: 'أوقية الذهب عالمياً', val: findVal(['GOLD_USD', 'أوقية', 'الذهب عالم']), unit: 'دولار', gold: true },
+          { label: 'ذهب عيار 24 (مصر)', val: findVal(['GOLD_24_EG', '24', 'ذهب عيار']), unit: 'ج.م', gold: true }
+        ];
+
+        const newsArr = (state.market && Array.isArray(state.market.news) && state.market.news.length)
+          ? state.market.news
+          : ['جاري تحديث شريط أخبار النفط والعملات والذهب وخامات البلاستيك...'];
+
+        return `
+          <div class="bank-led-board" id="loMarketProp">
+            <div class="bank-led-header">
+              <span class="bank-led-title">📈 شاشة الأسعار والأسواق اللحظية — محللة الأسواق</span>
+              <span style="font-size:0.7rem; color:#94a3b8; font-weight:700;">آخر تحديث: ${esc((state.market && state.market.updatedAt) || state.fetchedAt || '--')}</span>
+            </div>
+            <div class="bank-led-grid">
+              ${items.map(it => `
+                <div class="bank-led-cell ${it.gold ? 'is-gold' : ''}">
+                  <span class="bank-led-label">${it.label}</span>
+                  <span class="bank-led-val">${fmtAr(it.val)}</span>
+                  <span class="bank-led-unit">${it.unit}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="bank-ticker-wrap">
+              <div class="bank-ticker-text">📰 ${esc(newsArr.join('   ◆   '))}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function applyAmbientDeskAlerts() {
+        const k = state.kpis || {};
+        const r = state.omanResidency || {};
+        const mark = (id, msg) => {
+          const el = document.querySelector(`.lo-workstation[data-station-id="${id}"]`);
+          if (el) {
+            el.classList.add('is-alert-desk');
+            showDeskBubble(id, msg, 4500);
+          }
+        };
+        if (Number(k.compressorHours) > 0 && Number(k.compressorHours) <= 50) mark('prod_mgr', '🚨 صيانة الكمبروسور!');
+        if (state.liveDetails.oman && Number(state.liveDetails.oman.dangerCount) > 0) mark('oman_sales', '⚠️ فواتير متأخرة!');
+        if (r.daysLeftToSafe !== undefined && Number(r.daysLeftToSafe) <= 30) mark('exec_sec', '✈️ موعد عُمان اقترب!');
+      }
+
+      function playOfficeSfx(type) {
+        if (!state.sfxEnabled) return;
+        try {
+          const ctx = unlockAudio();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          const now = ctx.currentTime;
+          if (type === 'paper') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.08);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.start(now); osc.stop(now + 0.09);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(580, now);
+            osc.frequency.exponentialRampToValueAtTime(860, now + 0.12);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.start(now); osc.stop(now + 0.14);
+          }
+        } catch (e) {}
+      }
+
+      function openCoffeeCornerModal() {
+        playOfficeSfx('chime');
+        const insights = [
+          'المرونة الاستراتيجية لا تعني تغيير الخطة كل يوم، بل امتلاك بدائل جاهزة قبل وقوع الأزمة.',
+          'حماية حد الأمان النقدي (350 ألف ج.م.) هي خط الدفاع الأول لاستمرارية التشغيل في أوقات التقلب.',
+          'كل دقيقة استثمار في الصيانة الوقائية للكمبروسور توفر ساعات من التوقف المفاجئ لخطوط الـ PET.'
+        ];
+        const tip = insights[new Date().getDate() % insights.length];
+        const body = document.getElementById('coffeeModalBody');
+        body.innerHTML = `
+          <div class="form-section" style="border-color:rgba(251,191,36,0.45);">
+            <p class="section-heading">💡 كبسولة القيادة والمرونة الاستراتيجية اليوم</p>
+            <p style="margin:0; font-size:0.86rem; color:#f8fafc; line-height:1.7;">«${tip}»</p>
+          </div>
+          <div class="form-section">
+            <p class="section-heading">✍️ مسودة منشور LinkedIn مقترحة (من محللة البيانات)</p>
+            <p style="margin:0; font-size:0.8rem; color:#cbd5e1; line-height:1.65;">في إدارة المصانع، القرار الأذكى ليس الذي يُتخذ وقت الأزمة، بل الذي يُبنى له نظام إنذار مبكر قبلها. كيف تحمي سيولتك وتتابع كفاءة التشغيل (OEE) لحظياً؟ #الإدارة_الاستراتيجية #إدارة_الأزمات</p>
+            <button type="button" class="btn btn-sm btn-primary" data-action="quick-chip" data-prompt="اكتبي لي مسودة بوست LinkedIn احترافي عن المرونة الاستراتيجية وإدارة الأزمات في المصانع" onclick="document.getElementById('coffeeModal').classList.remove('is-open')">تطوير المسودة مع مديرة المكتب 🚀</button>
+          </div>
+        `;
+        openModal('coffeeModal');
+      }
+
+      function buildExecutiveDailyReportText() {
+        const k = state.kpis || {};
+        const r = state.omanResidency || {};
+        const openTasks = state.tasks.filter(t => t.Status !== 'Done').slice(0, 5);
+        return [
+          `📋 الملخص التنفيذي اليومي — مكتب د. إسلام فوزي (${state.fetchedAt || ''})`,
+          `🏭 المصنع: بريفورم 29 جم (${fmtAr(k.preform29)}) | عبوات 1 لتر (${fmtAr(k.bottles1L)}) | OEE: ${fmtAr(k.oee)}% | كمبروسور: ${fmtAr(k.compressorHours)} ساعة`,
+          `🇴🇲 عُمان: المستحقات (${fmtAr(k.omanDue)} ر.ع) | متبقي على إقامة الـ 177 يوماً: ${fmtAr(r.daysLeftToSafe)} يوم`,
+          `🎓 الدكتوراه: متبقي ${fmtAr(k.phdDaysLeft)} يوم (الهدف 5 يناير 2027)`,
+          `✅ أهم المهام المفتوحة (${openTasks.length}):`,
+          ...openTasks.map((t, i) => `${i + 1}. [${t.Priority || 'عادي'}] ${t.Task}`)
+        ].join('\n');
+      }
+
+      function openExecutivePrinterModal() {
+        playOfficeSfx('paper');
+        const txt = buildExecutiveDailyReportText();
+        const body = document.getElementById('printerModalBody');
+        body.innerHTML = `
+          <div class="form-section">
+            <p class="section-heading">📄 التقرير التنفيذي الجاهز للنسخ أو الطباعة</p>
+            <pre style="margin:0; white-space:pre-wrap; font-family:inherit; font-size:0.82rem; color:#f1f5f9; background:#0b1120; padding:0.85rem; border-radius:12px; border:1px solid #334155; line-height:1.7;">${esc(txt)}</pre>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-emerald" style="flex:1;" data-action="copy-exec-report">📋 نسخ للواتساب</button>
+            <button type="button" class="btn btn-primary" style="flex:1;" data-action="print-exec-report">🖨️ طباعة / PDF</button>
+          </div>
+        `;
+        openModal('printerModal');
+      }
       function focusRoomOnMobile(roomId) {
         const vp = document.getElementById('loViewport');
         const room = document.getElementById(`lo-room-${roomId}`);
@@ -4512,8 +4845,17 @@
         if (btn) btn.textContent = liveViewActive ? '🗂️ العرض الكلاسيكي' : '🏢 المكتب الحي';
       };
 
-      window.LivingOfficeEngine = {
+     window.LivingOfficeEngine = {
         render: renderLivingOffice,
+        runHuddle: function (agentIds) {
+          if (!Array.isArray(agentIds)) return;
+          agentIds.slice(0, 3).forEach((aid, idx) => {
+            setTimeout(() => {
+              playOfficeSfx('paper');
+              dispatchCharacterWalk(aid, '#loMeetingRug', '🤝 تشاور مشترك', '📋', 2000);
+            }, idx * 450);
+          });
+        },
         focusRoom: focusRoomOnMobile,
         walk: dispatchCharacterWalk,
         runDemoShow: function () {
@@ -4531,8 +4873,12 @@
       };
 
       // Boot: استرجاع لحظي من الذاكرة ثم تحديث من السيرفر
-      window.addEventListener('DOMContentLoaded', function () {
+     window.addEventListener('DOMContentLoaded', function () {
         hydrateFromLocalCache();
+        const hr = new Date().getHours();
+        const greet = hr < 12 ? 'صباح الخير يا دكتور إسلام' : (hr < 18 ? 'طاب يومك يا دكتور إسلام' : 'مساء الخير يا دكتور إسلام');
+        const resDays = (state.omanResidency && state.omanResidency.daysLeftToSafe) || '--';
+        state.lastReply = `${greet}. المكتب جاهز بالبيانات الحية؛ لوحة الأسعار محدثة أمامك، ومتبقي ${fmtAr(resDays)} يوماً على موعد عُمان الآمن.`;
         renderAll();
         startAutonomousOfficeLife();
         refreshState(false);
