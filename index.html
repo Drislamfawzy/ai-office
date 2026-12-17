@@ -2666,6 +2666,8 @@
           if (cached.liveDetails) state.liveDetails = { ...state.liveDetails, ...cached.liveDetails };
           if (Array.isArray(cached.agents) && cached.agents.length) state.agents = mergeAgents(cached.agents);
           if (Array.isArray(cached.tasks)) state.tasks = cached.tasks;
+          if (cached.market) state.market = cached.market;
+          if (cached.omanResidency) state.omanResidency = cached.omanResidency;
         } catch (e) {}
       }
 
@@ -2675,7 +2677,9 @@
             kpis: state.kpis,
             liveDetails: state.liveDetails,
             agents: state.agents,
-            tasks: state.tasks.slice(0, 40)
+            tasks: state.tasks.slice(0, 40),
+            market: state.market,
+            omanResidency: state.omanResidency
           }));
         } catch (e) {}
       }
@@ -3432,6 +3436,10 @@
         renderDesks();
         if (window.LivingOfficeEngine) {
           window.LivingOfficeEngine.render();
+        }
+        const marketEl = document.getElementById('loMarketProp');
+        if (marketEl && typeof buildBankLedBoardHtml === 'function') {
+          marketEl.outerHTML = buildBankLedBoardHtml();
         }
         document.getElementById('chiefReplyText').textContent = state.lastReply;
         const vLabel = VOICE_NAMES_MAP[cfg.voiceName] || 'Sarah';
